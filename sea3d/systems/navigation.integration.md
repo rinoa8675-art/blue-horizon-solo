@@ -22,7 +22,7 @@ state.longitude=position.longitude;
 ```js
 import { createLandIndex,formatCoordinates,assessAnchorage,NAVIGATION_NOTICE,
          greatCircleDistanceKm,initialBearingDegrees,advanceToward } from './systems/navigation.mjs';
-// 기존 fetch('./data/ne_110m_land.geojson') 성공 후 한 번만.
+// 기존 fetch('./data/ne_110m_land.json') 성공 후 한 번만.
 let land=null;
 try { land=createLandIndex(data); } catch { /* 지도 없음으로 표시하고 항해 판정 보류 */ }
 document.querySelector('#position').textContent=formatCoordinates(state,2,{locale:'ko'});

@@ -91,7 +91,7 @@ test('reject invalid geometry rather than silently treating it as all ocean',()=
  assert.throws(()=>createLandIndex(polygon([[0,0],[1,0],[1,1],[0,1]])),TypeError);
  assert.throws(()=>createLandIndex(polygon(rect(-180,-91,180,90))),RangeError);
 });
-const bundledMap=new URL('../data/ne_110m_land.geojson',import.meta.url); const actual=process.env.BLUE_HORIZON_LAND_GEOJSON||(existsSync(bundledMap)?bundledMap:null);
+const bundledMap=new URL('../data/ne_110m_land.json',import.meta.url); const actual=process.env.BLUE_HORIZON_LAND_GEOJSON||(existsSync(bundledMap)?bundledMap:null);
 test('existing Natural Earth data: Lisbon, offshore, Atlantic, land traversal, Antarctica', {skip:!actual},()=>{
  const index=createLandIndex(JSON.parse(readFileSync(actual,'utf8')));
  assert.equal(index.polygonCount,127);assert.equal(index.classify(P(38.72,-9.14)),'land');

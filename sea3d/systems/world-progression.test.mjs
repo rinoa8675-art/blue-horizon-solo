@@ -7,7 +7,7 @@ import {DEFAULT_PORT_CATALOG,PORT_PROFILE_FIELDS,createPortEconomy,executePortAc
 import {createVictoryMatch,applyVictoryLobbyAction,getVictoryView,advanceVictory,VICTORY_DAY_MS,validateVictoryProfile} from './victory.mjs';
 import {createWeatherSnapshot} from './weather.mjs';
 import {WORLD_PORT_CATALOG,WORLD_PROFILE_FIELDS,WORLD_ROUTES,WORLD_CHAPTERS,WORLD_CLOCK_RECOMMENDATION,SUGGESTED_SOLO_TARGETS,mergeWorldVictoryProfile,getWorldProgression,getSoloWorldProgression,canUseWorldPort,executeWorldPortAction,getWorldPortContext,validateWorldAtlas,planWorldRoute,referenceTradeHints,WorldProgressionError} from './world-progression.mjs';
-const mapBytes=readFileSync(new URL('../data/ne_110m_land.geojson',import.meta.url)),ix=createLandIndex(JSON.parse(mapBytes.toString('utf8')));
+const mapBytes=readFileSync(new URL('../data/ne_110m_land.json',import.meta.url)),ix=createLandIndex(JSON.parse(mapBytes.toString('utf8')));
 const T=1_000_000,A='captain',byId=id=>WORLD_PORT_CATALOG.find(p=>p.id===id),atlas=validateWorldAtlas(ix);
 const baseProfile={mode:'solo',capacity:1,durationChoices:[7,30],worldStartDay:1,virtualDays:30,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:20},discoveryIds:[...PORT_PROFILE_FIELDS.discoveryIds,'atlantic-mark'],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:structuredClone(PORT_PROFILE_FIELDS.ports),shipClasses:[{id:'caravel',power:10}]};
 let itineraryReport=null;

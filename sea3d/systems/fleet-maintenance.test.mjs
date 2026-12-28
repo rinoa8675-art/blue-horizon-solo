@@ -6,7 +6,7 @@ import {createVictoryMatch,applyVictoryLobbyAction} from './victory.mjs';
 import {createWeatherSnapshot} from './weather.mjs';
 import {DEFAULT_PORT_CATALOG,PORT_PROFILE_FIELDS,createPortEconomy,executePortAction,verifyPortEconomy} from './port-economy.mjs';
 import {quoteFleetPartRepair,planFleetPartRepair} from './fleet-maintenance.mjs';
-const ix=createLandIndex(JSON.parse(readFileSync(new URL('../data/ne_110m_land.geojson',import.meta.url),'utf8')));
+const ix=createLandIndex(JSON.parse(readFileSync(new URL('../data/ne_110m_land.json',import.meta.url),'utf8')));
 const T=1_000_000,actorId='captain',lisbon=DEFAULT_PORT_CATALOG[0].anchor;
 function fixture({balance=1000,dock=true,hull=82}={}){
  const ctx={actorId,navState:{...lisbon,sailing:false,speed:0},landIndex:ix,nowMs:T,motionNowMs:0};

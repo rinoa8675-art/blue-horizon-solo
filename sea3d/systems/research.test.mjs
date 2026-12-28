@@ -3,7 +3,7 @@ import{createLandIndex}from'./navigation.mjs';
 import{createVictoryMatch,applyVictoryLobbyAction,advanceVictory}from'./victory.mjs';
 import{createPortEconomy,DEFAULT_PORT_CATALOG,PORT_PROFILE_FIELDS,verifyPortEconomy}from'./port-economy.mjs';
 import{createResearchState,getResearchView,startResearch,restoreResearchState,researchDurationMs,researchWeatherModifiers}from'./research.mjs';
-const ix=createLandIndex(JSON.parse(readFileSync(new URL('../data/ne_110m_land.geojson',import.meta.url),'utf8'))),T=1000000;
+const ix=createLandIndex(JSON.parse(readFileSync(new URL('../data/ne_110m_land.json',import.meta.url),'utf8'))),T=1000000;
 function fixture(duration=7,gold=1000){let v=createVictoryMatch({mode:'solo',capacity:1,durationChoices:[7,30],worldStartDay:1,virtualDays:30,initialBalance:gold,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:20},discoveryIds:[...PORT_PROFILE_FIELDS.discoveryIds],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:PORT_PROFILE_FIELDS.ports.map(x=>({...x})),shipClasses:[{id:'caravel',power:10}]},{matchId:'research-world',nowMs:T});let a={actorId:'captain',nowMs:T};for(const action of [{type:'register'},{type:'vote',goal:'wealth',durationDays:duration},{type:'ready',ready:true}])v=applyVictoryLobbyAction(v,action,a);
 const economy=createPortEconomy(v,{landIndex:ix}),state=createResearchState(v);return{state,victory:v,economy,ctx:{...a,navState:{...DEFAULT_PORT_CATALOG[0].anchor,sailing:false,speed:0},landIndex:ix}}}
 const view=(f,now=f.ctx.nowMs)=>getResearchView(f.state,f.victory,f.economy,{...f.ctx,nowMs:now});

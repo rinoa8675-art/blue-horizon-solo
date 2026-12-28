@@ -5,7 +5,7 @@ import {createLandIndex,destinationPoint,advanceToward,greatCircleDistanceKm,ass
 import {createVictoryMatch,applyVictoryLobbyAction,applyVerifiedVictoryEvent,advanceVictory,getVictoryView,VICTORY_DAY_MS} from './victory.mjs';
 import {createWeatherSnapshot} from './weather.mjs';
 import {DEFAULT_PORT_CATALOG,PORT_PROFILE_FIELDS,createPortEconomy,executePortAction,recordPortVoyageSegment,getPortContext,getPortMarket,quotePortTrade,quotePortService,applyTrustedPortCapture,verifyPortEconomy,PortEconomyError} from './port-economy.mjs';
-const ix=createLandIndex(JSON.parse(readFileSync(new URL('../data/ne_110m_land.geojson',import.meta.url),'utf8')));
+const ix=createLandIndex(JSON.parse(readFileSync(new URL('../data/ne_110m_land.json',import.meta.url),'utf8')));
 const T=1_000_000,lisbon=DEFAULT_PORT_CATALOG[0].anchor,setubal=DEFAULT_PORT_CATALOG[1].anchor;
 const nav=(p,sailing=false,speed=0)=>({...p,sailing,speed});
 const profile=(mode='solo',initialBalance=1000)=>({mode,capacity:mode==='solo'?1:2,durationChoices:[7,30],worldStartDay:1,virtualDays:30,discoveryMode:'per_player',initialBalance,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:20},discoveryIds:[...PORT_PROFILE_FIELDS.discoveryIds,'atlantic-mark'],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:PORT_PROFILE_FIELDS.ports.map(x=>({...x})),shipClasses:[{id:'caravel',power:10}]});
