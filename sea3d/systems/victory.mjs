@@ -25,12 +25,15 @@ const uniqueIds=(v,max,min=0)=>Array.isArray(v)&&v.length>=min&&v.length<=max&&v
 const powerList=(v,max,min,powerMin)=>Array.isArray(v)&&v.length>=min&&v.length<=max&&v.every(x=>own(x,['id','power'])&&id(x.id)&&int(x.power,powerMin,1e6))&&new Set(v.map(x=>x.id)).size===v.length;
 const sum=(list,fn)=>list.reduce((n,x)=>n+fn(x),0);
 export function validateVictoryProfile(p){
- const profileKeys=['mode','capacity','durationChoices','worldStartDay','virtualDays','initialBalance','soloTargets','discoveryIds','tradeItemIds','ports','shipClasses'];
+ const profileKeys=['mode','capacity','durationChoices','worldStartDay','virtualDays','initialBalance','discoveryIds','tradeItemIds','ports','shipClasses'];
+ if(!plain(p))return false;
+ if(p.mode==='solo'||Object.hasOwn(p,'soloTargets'))profileKeys.push('soloTargets');
  if(!own(p,profileKeys)&&!own(p,[...profileKeys,'discoveryMode']))return false;
  if(Object.hasOwn(p,'discoveryMode')&&!Object.values(DISCOVERY_MODES).includes(p.discoveryMode))return false;
  if(!['solo','competition'].includes(p.mode)||(p.mode==='solo'?p.capacity!==1:!int(p.capacity,2,MAX_VICTORY_PLAYERS)))return false;
  if(!Array.isArray(p.durationChoices)||p.durationChoices.length<1||p.durationChoices.length>2||new Set(p.durationChoices).size!==p.durationChoices.length||p.durationChoices.some(d=>![7,30].includes(d))||!int(p.worldStartDay,-3652500,3652500)||!int(p.virtualDays,1,36525))return false;
  if(!int(p.initialBalance,0,MAX_MONEY)||!uniqueIds(p.discoveryIds,512,1)||!uniqueIds(p.tradeItemIds,64,1)||!powerList(p.ports,64,1,0)||!powerList(p.shipClasses,32,1,1))return false;
+ if(p.mode==='competition'&&!Object.hasOwn(p,'soloTargets'))return true;
  if(!own(p.soloTargets,GOALS)||!int(p.soloTargets.wealth,p.initialBalance+1,MAX_MONEY)||!int(p.soloTargets.discovery,1,p.discoveryIds.length)||!int(p.soloTargets.trade_profit,1,MAX_MONEY))return false;
  return int(p.soloTargets.naval_power,1,MAX_SHIPS*Math.max(...p.shipClasses.map(c=>c.power))+sum(p.ports,x=>x.power));
 }

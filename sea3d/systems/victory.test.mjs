@@ -135,3 +135,23 @@ test('eight participant trade-profit competition winner uses realized net result
  assert.equal(result.standings.length,8);assert.deepEqual(result.winners,[a]);assert.equal(result.standings[0].score,80);
  assert.equal(result.standings.find(x=>x.participantId==='captain-2').score,0);assert.equal(result.standings.find(x=>x.participantId==='captain-3').score,50);
 });
+
+
+test('competition needs no target, ignores legacy target caps, highest score only at deadline',()=>{
+ const p=profile('competition',2);delete p.soloTargets;
+ assert.ok(validateVictoryProfile(p));
+ const solo=profile();delete solo.soloTargets;assert.equal(validateVictoryProfile(solo),false);
+ let s=createVictoryMatch(p,{matchId:'no-cap',nowMs:T});
+ for(const actorId of [a,b]){
+  for(const action of [{type:'register'},{type:'vote',goal:'wealth',durationDays:7},{type:'ready',ready:true}])
+   s=applyVictoryLobbyAction(s,action,{actorId,nowMs:T});
+ }
+ s=applyVerifiedVictoryEvent(s,{seq:1,kind:'wallet',revision:1,balance:50000},{actorId:a,nowMs:T+DAY});
+ s=applyVerifiedVictoryEvent(s,{seq:2,kind:'wallet',revision:1,balance:70000},{actorId:b,nowMs:T+2*DAY});
+ const before=getVictoryView(s,{actorId:a,nowMs:T+6*DAY});
+ assert.equal(before.target,null);assert.equal(before.goalReached,null);assert.equal(before.won,null);
+ assert.ok(before.goals.every(g=>!Object.hasOwn(g,'target')));
+ const final=getVictoryView(restoreVictoryState(JSON.stringify(s)),{actorId:b,nowMs:T+7*DAY});
+ assert.equal(final.won,true);assert.deepEqual(final.result.winners,[b]);
+ assert.equal(final.result.target,null);assert.equal(final.result.standings[0].score,70000);
+});
