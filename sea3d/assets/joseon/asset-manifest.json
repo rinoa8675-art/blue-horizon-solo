@@ -1,0 +1,147 @@
+{
+  "schema": "original-game-visual-candidate-v1",
+  "verified": {
+    "blender": "4.3.2",
+    "three": "170",
+    "actualBlenderRender": true,
+    "actualThreeLoaderParse": true,
+    "actualGameIntegration": false,
+    "mobileFpsMeasured": false
+  },
+  "coordinateSystem": {
+    "bow": "-Z",
+    "up": "+Y",
+    "waterlineY": 0,
+    "units": "art units, not historical dimensions"
+  },
+  "ships": [
+    {
+      "id": "geobukseon",
+      "catalogId": "turtle_ship",
+      "displayNameKo": "거북선",
+      "region": "joseon",
+      "candidateHistoricalUnlockYear": 1592,
+      "yearGateSource": "existing global-catalog proposal; gameplay authoritative data separate",
+      "lod": {
+        "0": {
+          "filename": "geobukseon_lod0.glb",
+          "bytes": 739888,
+          "sha256": "13ee70741bf7a90c6f57334c4ce046737f8fbcdd96024242f83abdc6b06f89b1",
+          "triangles": 22160,
+          "drawPrimitives": 3,
+          "degenerate": 0,
+          "glTF_up": "Y",
+          "boundsMin": [
+            -4.7576189041137695,
+            -1.1995238065719604,
+            -10.420000076293945
+          ],
+          "boundsMax": [
+            4.7576189041137695,
+            9.970000267028809,
+            8.890000343322754
+          ],
+          "size": [
+            9.515237808227539,
+            11.169524073600769,
+            19.3100004196167
+          ],
+          "externalResources": 0,
+          "materialCount": 3,
+          "vertexColor": true
+        },
+        "1": {
+          "filename": "geobukseon_lod1.glb",
+          "bytes": 344656,
+          "sha256": "72efb0776a430fdadb9ed75ca10c4fe45cd9aa7cff0935219292477b95320234",
+          "triangles": 9528,
+          "drawPrimitives": 3,
+          "degenerate": 0,
+          "glTF_up": "Y",
+          "boundsMin": [
+            -4.7576189041137695,
+            -1.1995238065719604,
+            -10.390633583068848
+          ],
+          "boundsMax": [
+            4.7576189041137695,
+            9.970000267028809,
+            8.890000343322754
+          ],
+          "size": [
+            9.515237808227539,
+            11.169524073600769,
+            19.2806339263916
+          ],
+          "externalResources": 0,
+          "materialCount": 3,
+          "vertexColor": true
+        }
+      }
+    },
+    {
+      "id": "panokseon",
+      "catalogId": "panokseon",
+      "displayNameKo": "판옥선",
+      "region": "joseon",
+      "candidateHistoricalUnlockYear": 1555,
+      "yearGateSource": "existing global-catalog proposal; gameplay authoritative data separate",
+      "lod": {
+        "0": {
+          "filename": "panokseon_lod0.glb",
+          "bytes": 710776,
+          "sha256": "8380e32d017891ea4c2e941e46a142b909a1c5d8e78858759cdc16c9beeaa9b4",
+          "triangles": 19426,
+          "drawPrimitives": 3,
+          "degenerate": 0,
+          "glTF_up": "Y",
+          "boundsMin": [
+            -4.7576189041137695,
+            -1.1995238065719604,
+            -8.890000343322754
+          ],
+          "boundsMax": [
+            4.7576189041137695,
+            9.970000267028809,
+            8.890000343322754
+          ],
+          "size": [
+            9.515237808227539,
+            11.169524073600769,
+            17.780000686645508
+          ],
+          "externalResources": 0,
+          "materialCount": 3,
+          "vertexColor": true
+        },
+        "1": {
+          "filename": "panokseon_lod1.glb",
+          "bytes": 330288,
+          "sha256": "e650e11d09f8f1aa4058af787230304ed15cb5b9d93684aa7c1364fa260a70d6",
+          "triangles": 8538,
+          "drawPrimitives": 3,
+          "degenerate": 0,
+          "glTF_up": "Y",
+          "boundsMin": [
+            -4.7576189041137695,
+            -1.1995238065719604,
+            -8.890000343322754
+          ],
+          "boundsMax": [
+            4.7576189041137695,
+            9.970000267028809,
+            8.890000343322754
+          ],
+          "size": [
+            9.515237808227539,
+            11.169524073600769,
+            17.780000686645508
+          ],
+          "externalResources": 0,
+          "materialCount": 3,
+          "vertexColor": true
+        }
+      }
+    }
+  ]
+}

@@ -34,12 +34,15 @@ import {prepareGlobalCampaign,globalLocalLobby,globalVoyagePlan,globalAdjacentRo
 import {mountGlobalModeControls,mountGlobalRoutePicker,mountGlobalShipPreview} from './systems/global-mode-view.mjs';
 import {createGlobalPortSearch} from './systems/global-port-search.mjs';
 import {canUseSoloCheckpoint} from './systems/campaign-save-policy.mjs';
+import {createGlobalShipyardState,getGlobalShipyardView,quoteGlobalShipyard,commitGlobalShipyard} from './systems/global-shipyard.mjs';
+import {mountGlobalShipyard} from './systems/global-shipyard-view.mjs';
+import {loadJoseonModel,disposeModel} from './systems/joseon-model.mjs';
 const $=s=>document.querySelector(s),canvas=$('#scene'),world=$('#world');let data=null,landIndex=null,sailing=false,steer=0,navWarning='',lastRiskCheck=0;
 const state=initialFleet(),start={latitude:state.latitude,longitude:state.longitude};let lastWater={...start};
 const actor='solo-captain',discoveryTarget={latitude:38.65,longitude:-9.85};let target={...discoveryTarget},targetName='대서양 표식 (가상 발견 목표)',portEconomy=null,locationRevision=0,portModalOpen=false,travelLog=[],territoryView=null,territorySeq=0,territoryReceipts=[],territoryActive=null;
 const profile={mode:'solo',capacity:1,durationChoices:[7,30],worldStartDay:1,virtualDays:30,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:40},discoveryIds:['atlantic-mark',...PORT_PROFILE_FIELDS.discoveryIds],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:PORT_PROFILE_FIELDS.ports.map(p=>({...p})),shipClasses:[{id:'caravel',power:10}]};
 let extendedWorld=false,atlasView=null,activeRoute=null,routeAuto=false,routeIndex=0;
-let globalWorld=false,globalCampaign=null,globalLoading=false,globalAtlas=null,globalShipCatalog=null,globalShipView=null;
+let globalWorld=false,globalCampaign=null,globalLoading=false,globalAtlas=null,globalShipCatalog=null,globalShipView=null,globalShipyard=null;
 const usesRouteAtlas=()=>extendedWorld||globalWorld;
 const globalRead=async path=>{const r=await fetch('./data/global-atlas/'+path);if(!r.ok)throw Error('global_data_missing');return r.json()};
 async function selectGlobalCampaign(options={}){
@@ -119,7 +122,7 @@ function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(
 const shipFactory=createShipModelFactory(THREE,{quality:slowMode()?'low':'medium',textureSize:slowMode()?256:512});
 function makeShip(scale=1,flag='#a94231'){return shipFactory.createShip(scale,flag,{quality:slowMode()?'low':scale===1?'high':'medium',shadows:!slowMode()})}
 const fleet=new THREE.Group();scene.add(fleet);const ships=[makeShip(1),makeShip(.68,'#b79149'),makeShip(.68,'#6d8e9b')];ships.forEach(s=>fleet.add(s));
-import('./systems/optional-visuals.mjs').then(({mountOptionalVisuals})=>mountOptionalVisuals({THREE,ships})).catch(error=>console.warn('Optional visuals unavailable',error));
+let optionalVisualControls=null;import('./systems/optional-visuals.mjs').then(({mountOptionalVisuals})=>{optionalVisualControls=mountOptionalVisuals({THREE,ships});}).catch(error=>console.warn('Optional visuals unavailable',error));
 const ocean=createOcean(THREE,{quality:slowMode()?'low':'medium',radius:1380,nearRadius:48,seaState:1,sunDirection:sun.position.clone().normalize(),horizonColor:'#a7c7cb',zenithColor:'#477da2',fogColor:'#a0b9b7',fogDensity:.0035,deepColor:'#0a405c',shallowColor:'#34a99b'});
 scene.add(ocean.mesh);
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,ocean.performanceBudget.pixelRatio));
@@ -177,6 +180,7 @@ function dispatch(a){
  npcLoot=createNpcLootState(portEconomy,match);
   researchState=createResearchState(match);
  publishFleetSnapshot();
+ if(globalWorld)globalShipyard=createGlobalShipyardState(match);
  if(globalWorld)setPortDestination(globalCampaign.startPortId);else if(extendedWorld)setPortDestination('lisbon');else if(a.goal!=='discovery')setPortDestination('setubal');
  state.heading=initialBearingDegrees(state,target)*Math.PI/180;
  }else if(a.type==='openMap'){if(usesRouteAtlas()&&portEconomy){openAtlas();return {ok:true};}if(!data)return {ok:false,message:'지도 준비 중입니다.'};$('#mapPanel').hidden=false;renderWorld();}
@@ -287,7 +291,20 @@ function locationDispatch(a){
  if(a.action==='research'){locationMenu.close();openResearch();return {ok:true};}
   if(a.action==='chart'){locationMenu.close();if(globalWorld){openAtlas();return {ok:true};}$('#mapPanel').hidden=false;renderWorld();return {ok:true};}
  if(['rest','market','portActivities'].includes(a.action)){locationMenu.close();portView.open(a.action==='market'?'market':a.action==='rest'?'rest':'overview');return {ok:true};}
- if(a.action==='shipCatalog'&&globalWorld&&dockedHarbor()){locationMenu.close();const close=()=>{globalShipView?.destroy();globalShipView=null;$('#voyage-ui').inert=false;ui.update();};const info=globalYearInfo();globalShipView=mountGlobalShipPreview({root:document.body,title:dockedHarbor().name,yearLabel:info.yearLabel,ships:globalShipPreview(globalCampaign,globalShipCatalog,dockedHarbor().id,info.elapsedYears),onClose:close});$('#voyage-ui').inert=true;return {ok:true};}
+ if(a.action==='shipCatalog'&&globalWorld&&dockedHarbor()){locationMenu.close();const close=()=>{globalShipView?.destroy();globalShipView=null;$('#voyage-ui').inert=false;ui.update();};const info=globalYearInfo(),dock=dockedHarbor(),allShips=globalShipPreview(globalCampaign,globalShipCatalog,dock.id,info.elapsedYears);
+ if(globalShipyard&&['yeosu','busan'].includes(dock.id)){
+  const args=()=>[globalShipyard,match,portEconomy,researchState,globalCampaign,globalShipCatalog,portCtx()];
+  globalShipView=mountGlobalShipyard({root:document.body,portName:dock.name,yearLabel:info.yearLabel,allShips,getView:()=>getGlobalShipyardView(...args()),onQuote:request=>quoteGlobalShipyard(...args(),request),onCommit:async quote=>{
+   let model=null;try{
+    if(quote.type==='purchase')model=await loadJoseonModel(quote.target,{mobile:slowMode()});
+    const result=commitGlobalShipyard(...args(),quote,{modelReady:!!model});
+    globalShipyard=result.state;match=result.victory;portEconomy=result.economy;
+    if(model){optionalVisualControls?.reset();const old=ships[0];fleet.remove(old);ships[0]=model;fleet.add(model);if(old.userData?.asset==='joseon-original-game-art')disposeModel(old);}
+    ui.update();return result;
+   }catch(e){if(model)disposeModel(model);throw e;}
+  },onClose:close,mobile:slowMode()});
+ }else globalShipView=mountGlobalShipPreview({root:document.body,title:dock.name,yearLabel:info.yearLabel,ships:allShips,onClose:close});
+ $('#voyage-ui').inert=true;return {ok:true};}
  if(a.action==='fleet')return {ok:true,panel:{title:'실제 함대 상태',lines:e.ships.map(s=>s.label+' · 선체 '+s.hull+'% · 보급 '+s.supplies+' · 돛 '+(s.parts.sailMilli/1000).toFixed(1)+'% · 조타 '+(s.parts.steeringMilli/1000).toFixed(1)+'%')}};
  if(a.action==='inventory')return {ok:true,panel:{title:'현재 화물',lines:['선창 '+e.cargoUsed+'/'+e.cargoCapacity,...match.players.find(x=>x.id===actor).lots.map(x=>x.item+' '+x.qty)]}};
  if(a.action==='journal')return {ok:true,panel:{title:'항해 기록',lines:travelLog.length?travelLog.slice(-8).map(x=>(x.type==='dock'?'입항 ':'출항 ')+(x.port??'')+' · '+Math.floor(x.time/3600000)+'시간') : ['아직 입항·출항 기록이 없습니다.']}};
@@ -305,7 +322,7 @@ function openResearch(){
 function publishFleetSnapshot(){
  if(match.phase!=='running'||clockMs()>=match.endsAtMs)return;
  const p=match.players.find(x=>x.id===actor);
- const fleet=weather.ships.map(x=>({shipId:x.id,classId:'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
+ const fleet=weather.ships.map(x=>({shipId:x.id,classId:globalWorld&&x.id==='flagship'?(globalShipyard?.flagshipClass??'caravel'):'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
  if(JSON.stringify(p.fleet)===JSON.stringify(fleet))return;
  match=applyVerifiedVictoryEvent(match,{seq:match.eventSeq+1,kind:'fleet',revision:p.fleetRevision+1,ships:fleet},{actorId:actor,nowMs:clockMs()});
 }
@@ -391,7 +408,7 @@ function settleBattle(ended){
  let nextMatch=advanceVictory(match,at),nextLoot=npcLoot,claim=null;
  if(nextMatch.phase==='running'){
   const p=nextMatch.players.find(x=>x.id===actor);
-  const fleet=plan.fleet.map(x=>({shipId:x.id,classId:'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
+  const fleet=plan.fleet.map(x=>({shipId:x.id,classId:globalWorld&&x.id==='flagship'?(globalShipyard?.flagshipClass??'caravel'):'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
   if(JSON.stringify(p.fleet)!==JSON.stringify(fleet))nextMatch=applyVerifiedVictoryEvent(nextMatch,{seq:nextMatch.eventSeq+1,kind:'fleet',revision:p.fleetRevision+1,ships:fleet},{actorId:actor,nowMs:at});
  }
  const ctx=lootContext(settlementClock,nextReceipts,plan.fleet,plan.partsById,at);
@@ -470,15 +487,15 @@ function setWorldVisualMode(active){
  worldVisualActive=active;
 }
 function renderWorldVoyage(now){
- const frame=worldDisplay.sample(),progress=frame.progress??0,names=new Map(WORLD_PORT_CATALOG.map(p=>[p.id,p.name]));const name=id=>names.get(id)??id??'—';
- const label=frame.phase==='travelling'?`${name(frame.from)} → ${name(frame.to)} · 항해 표시 ${Math.round(progress*100)}%`:frame.phase==='awaiting-arrival'?'예상 항해시간 종료 · 서버 도착 확인 대기':frame.phase==='confirmed-port'?`${name(frame.port)} · 서버가 정박 확인`:frame.phase==='disconnected'?'연결 끊김 · 마지막 서버 위치에서 표시 정지':frame.phase==='unknown-route'?'이 항로의 지도 자료를 준비 중입니다':'서버 항해 상태 확인 중';
- worldControls?.setVisualStatus(`${label} · 후보 화면 · 전투·연구·보급 미지원`);
+ const frame=worldDisplay.sample(),progress=frame.progress??0,bearing=frame.legFrom&&frame.legTo?initialBearingDegrees(frame.legFrom,frame.legTo):null,names=new Map(WORLD_PORT_CATALOG.map(p=>[p.id,p.name]));const name=id=>names.get(id)??id??'—';
+ const label=frame.phase==='travelling'?`${name(frame.from)} → ${name(frame.to)} · 항해 표시 ${Math.round(progress*100)}%`:frame.phase==='awaiting-arrival'?'예상 항해시간 종료 · 서버 도착 확인 대기':frame.phase==='confirmed-port'?`${name(frame.port)} · 서버가 정박 확인`:frame.phase==='disconnected'?'연결 끊김 · 마지막 표시 위치 고정':frame.phase==='reconnecting'?'재연결 중 · 마지막 표시 위치에서 서버 상태 대기':frame.phase==='unknown-route'?'이 항로의 지도 자료를 준비 중입니다':'서버 항해 상태 확인 중';
+ const coord=frame.position?` · 표시 좌표${frame.phase==="confirmed-port"?"(게임 항구)":"(추정)"} ${Math.abs(frame.position.latitude).toFixed(3)}°${frame.position.latitude>=0?"N":"S"} ${Math.abs(frame.position.longitude).toFixed(3)}°${frame.position.longitude>=0?"E":"W"}`:'';const course=Number.isFinite(bearing)?` · 표시 방위 ${String(Math.round(bearing)%360).padStart(3,'0')}°`:'';worldControls?.setVisualStatus(`${label}${coord}${course} · 후보 화면 · 전투·연구·보급 미지원`);
  if(frame.phase==='awaiting-arrival'){const key=`${frame.worldId}:${frame.from}:${frame.to}:${frame.endsAt}`;if(key!==worldAutoRefreshKey){worldAutoRefreshKey=key;worldControls?.refresh();}}
- const visible=!!frame.position;fleet.visible=visible;fleet.position.set((progress-.5)*18,0,0);const heading=frame.path&&frame.position?initialBearingDegrees(frame.position,frame.path.at(-1))*Math.PI/180:0;fleet.rotation.y=Number.isFinite(heading)?heading:0;
+ const visible=!!frame.position;fleet.visible=visible;fleet.position.set((progress-.5)*18,0,0);const heading=Number.isFinite(bearing)?bearing*Math.PI/180:0;fleet.rotation.y=Number.isFinite(heading)?heading:0;
  const offsets=formationOffsets('line');ships[0].position.set(0,0,0);ships[1].position.set(offsets[0][0],0,offsets[0][1]);ships[2].position.set(offsets[1][0],0,offsets[1][1]);ships.forEach(s=>{s.visible=true;s.rotation.set(0,0,0)});port.visible=false;terrain.visible=false;
- if(frame.phase==='confirmed-port'){const visual=selectHarborVisual(frame.position,WORLD_PORT_CATALOG,frame.port);if(visual){port.visible=terrain.visible=true;genericPort.visible=!visual.detail;harborDetail.group.visible=!!visual.detail;port.position.set(visual.x,0,visual.z);terrain.position.set(visual.terrainX,visual.detail?-14:-7,visual.terrainZ);terrain.scale.set(visual.detail?130:200,visual.detail?23:33,visual.detail?55:65);}}
+ if(frame.phase==='confirmed-port'||frame.lastPhase==='confirmed-port'){const visual=selectHarborVisual(frame.position,WORLD_PORT_CATALOG,frame.port);if(visual){port.visible=terrain.visible=true;genericPort.visible=!visual.detail;harborDetail.group.visible=!!visual.detail;port.position.set(visual.x,0,visual.z);terrain.position.set(visual.terrainX,visual.detail?-14:-7,visual.terrainZ);terrain.scale.set(visual.detail?130:200,visual.detail?23:33,visual.detail?55:65);}}
  const t=now/1000;ocean.setCoast(null);ocean.update(t,{center:[fleet.position.x,fleet.position.z],seaState:1});ocean.setWakes([]);scene.fog.density=.0035;camera.position.set(fleet.position.x+26,20,42);camera.lookAt(fleet.position.x,4,-7);renderer.render(scene,camera);
- if(data){if(!worldMap3d){worldMap3d=createWorldVoyageMap3D(THREE,data);worldMap3d.setPorts(worldVisiblePorts);}worldMap3d.update(frame);worldMap3d.render(renderer,innerWidth,innerHeight);}
+ if(data){if(!worldMap3d){worldMap3d=createWorldVoyageMap3D(THREE,data,WORLD_PORT_CATALOG);worldMap3d.setPorts(worldVisiblePorts);}worldMap3d.update(frame);worldMap3d.render(renderer,innerWidth,innerHeight);}
 }
 if(window.parent!==window&&typeof window.createFableMeldBridge==='function'){
  const worldBridge=new WorldBridge({window,onState:s=>worldControls?.connection(s)});
@@ -504,6 +521,7 @@ function loop(now){
   if(step.travel.headingDriftRadians)state.heading+=step.travel.headingDriftRadians;
  }
  const components=operationalVoyagePartModifiers(weather.ships,battlePartsById);
+ if(globalWorld&&globalShipyard&&globalShipyard.flagshipClass!=='caravel'){const selected=globalShipCatalog.ships.find(x=>x.id===globalShipyard.flagshipClass);if(selected){components.moveMultiplier*=selected.balance.speed/88;components.turnMultiplier*=selected.balance.handling/88;}}
  if(!components.operationalShips){sailing=false;steer=0;state.speed=0;}
  updateFleet(state,dt,nextRouteSteering(dt,components),sailing,{speedMultiplier:wx.speedMultiplier*components.moveMultiplier,steeringMultiplier:components.turnMultiplier,routeDistanceMultiplier:wx.routeDistanceMultiplier});
  if(landIndex&&sailing&&now-lastRiskCheck>900){

@@ -19,7 +19,7 @@ export async function prepareGlobalCampaign(atlas,{scenarioId='early_1480',start
  const all=(await Promise.all(regions.map(r=>atlas.getRegion(r.id)))).flatMap(r=>r.ports);
  const ports=all.filter(x=>allowed.has(x.id)).map(x=>structuredClone(x.enginePort));
  const start=ports.find(x=>x.id===startPortId);if(!start||ports.length>128)throw Error('global_catalog_invalid');
- const profile={mode:'solo',capacity:1,catalogScope:GLOBAL_LOCAL_SCOPE,durationChoices:[7,30],worldStartDay:1,virtualDays:7300,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:3000,discovery:2,trade_profit:300,naval_power:40},discoveryIds:ports.filter(p=>p.id!==startPortId).map(p=>p.id),tradeItemIds:[...new Set(ports.flatMap(p=>p.goods.map(g=>g.id)))],ports:ports.map(p=>({id:p.id,power:p.power})),shipClasses:[{id:'caravel',power:10}]};
+ const profile={mode:'solo',capacity:1,catalogScope:GLOBAL_LOCAL_SCOPE,durationChoices:[7,30],worldStartDay:1,virtualDays:7300,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:3000,discovery:2,trade_profit:300,naval_power:40},discoveryIds:ports.filter(p=>p.id!==startPortId).map(p=>p.id),tradeItemIds:[...new Set(ports.flatMap(p=>p.goods.map(g=>g.id)))],ports:ports.map(p=>({id:p.id,power:p.power})),shipClasses:[{id:'caravel',power:10},{id:'panokseon',power:14},{id:'turtle_ship',power:15}]};
  if(!validateVictoryProfile(profile))throw Error('global_profile_invalid');
  return {scenario,startPortId,startAnchor:{...start.anchor},ports,profile,availableIds:[...allowed],atlas};
 }
