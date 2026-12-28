@@ -1,3 +1,4 @@
+import {bankWalletDelta} from './bank.mjs';
 import {restoreFleetBattleState,planFleetBattleSettlement} from './fleet-battle.mjs';
 import {advanceVictory,applyVerifiedVictoryEvent,restoreVictoryState} from './victory.mjs';
 import {verifyPortEconomy} from './port-economy.mjs';
@@ -26,7 +27,7 @@ function validateLoot(s,v){
 export function verifyNpcLootLedger(state,port,victory){
  const v=restoreVictoryState(victory);validateLoot(state,v);verifyPortEconomy(port,v);
  const claimedCoins=state.encounters.reduce((n,e)=>n+e.initialCoins-e.remainingCoins,0);
- need(port.totalCoins===state.baseCoins+claimedCoins,'loot_coin_conservation');
+ need(port.totalCoins===state.baseCoins+claimedCoins+v.players.reduce((n,p)=>n+bankWalletDelta(p.bank),0),'loot_coin_conservation');
  for(const item of v.profile.tradeItemIds){const moved=state.encounters.reduce((n,e)=>n+(e.goods.find(g=>g.item===item)?.initial??0)-(e.goods.find(g=>g.item===item)?.remaining??0),0);need((port.totalItems[item]??0)===(state.baseItems[item]??0)+moved,'loot_item_conservation');}
  return true;
 }

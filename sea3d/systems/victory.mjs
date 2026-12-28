@@ -1,3 +1,4 @@
+import {bankDay,validateBank,bankNetWorth,applyBankChoice} from './bank.mjs';
 /**
  * Blue Horizon victory rules, LOCAL SIMULATION candidate.
  * No network/API, identity, anti-cheat, storage or authentication implementation.
@@ -6,7 +7,7 @@
  */
 export const VICTORY_VERSION=1, VICTORY_DAY_MS=86400000, MAX_VICTORY_PLAYERS=8;
 export const VICTORY_GOALS=Object.freeze({
- wealth:{label:'재산',meaning:'실제 가상 잔액',unit:'금화'},
+ wealth:{label:'재산',meaning:'가상 순자산 (지갑 + 예금 − 채무)',unit:'금화'},
  discovery:{label:'발견',meaning:'참가자별 최초 고유 장소 방문',unit:'개'},
  trade_profit:{label:'교역 수익',meaning:'실제 순매도 대금 − FIFO 매입 원가',unit:'금화'},
  naval_power:{label:'해상 세력',meaning:'보유 운용 선박 전력 + 현재 지배 항구 전력',unit:'점'}
@@ -48,9 +49,9 @@ export function createVictoryMatch(profile,{matchId,nowMs}){
 }
 function validPlayer(p,s){
  const prof=s.profile;
- if(!own(p,['id','voteGoal','voteDuration','ready','balance','ledgerRevision','tradeProfit','lots','fleet','fleetRevision'])||!id(p.id)||typeof p.ready!=='boolean'||!(p.voteGoal===null||GOALS.includes(p.voteGoal))||!(p.voteDuration===null||prof.durationChoices.includes(p.voteDuration))||(p.ready&&(p.voteGoal===null||p.voteDuration===null))||!int(p.balance,0,MAX_MONEY)||!int(p.ledgerRevision,0,Number.MAX_SAFE_INTEGER-1)||!int(p.tradeProfit,-MAX_MONEY,MAX_MONEY)||!int(p.fleetRevision,0,Number.MAX_SAFE_INTEGER-1))return false;
+ if(!own(p,['id','voteGoal','voteDuration','ready','balance','ledgerRevision','tradeProfit','lots','fleet','fleetRevision',...(Object.hasOwn(p,'bank')?['bank']:[])])||!id(p.id)||typeof p.ready!=='boolean'||!(p.voteGoal===null||GOALS.includes(p.voteGoal))||!(p.voteDuration===null||prof.durationChoices.includes(p.voteDuration))||(p.ready&&(p.voteGoal===null||p.voteDuration===null))||!int(p.balance,0,MAX_MONEY)||!int(p.ledgerRevision,0,Number.MAX_SAFE_INTEGER-1)||!int(p.tradeProfit,-MAX_MONEY,MAX_MONEY)||!int(p.fleetRevision,0,Number.MAX_SAFE_INTEGER-1))return false;
  if(!Array.isArray(p.lots)||p.lots.length>MAX_LOTS||p.lots.some(x=>(!own(x,['item','qty','cost'])&&!(own(x,['item','qty','cost','source'])&&x.source==='loot'&&x.cost===0))||!prof.tradeItemIds.includes(x.item)||!int(x.qty,1,MAX_QTY)||!int(x.cost,0,MAX_MONEY)))return false;
- return validFleet(p.fleet,prof);
+ if(Object.hasOwn(p,'bank')&&(prof.mode!=='solo'||s.phase==='lobby'||!validateBank(p.bank,bankDay(s),prof.virtualDays)))return false; return validFleet(p.fleet,prof);
 }
 function validFleet(ships,prof){
  return Array.isArray(ships)&&ships.length<=MAX_SHIPS&&ships.every(x=>own(x,['shipId','classId','hullBps','active'])&&id(x.shipId)&&prof.shipClasses.some(c=>c.id===x.classId)&&int(x.hullBps,0,10000)&&typeof x.active==='boolean'&&(!x.active||x.hullBps>0))&&new Set(ships.map(x=>x.shipId)).size===ships.length;
@@ -81,7 +82,7 @@ function snapshotClock(s,nowMs){
  return {serverNowMs:nowMs,startAtMs:s.startedAtMs,endAtMs:s.endsAtMs,durationDays:s.durationDays,worldDay:s.profile.worldStartDay+days,virtualElapsedDays:days,virtualDays:s.profile.virtualDays,remainingMs:s.endsAtMs===null?null:Math.max(0,s.endsAtMs-nowMs)};
 }
 function score(s,p,goal){
- if(goal==='wealth')return p.balance;
+ if(goal==='wealth')return bankNetWorth(p,s);
  if(goal==='discovery')return s.discoveries.filter(x=>x.participantId===p.id).length;
  if(goal==='trade_profit')return p.tradeProfit;
  if(goal==='naval_power'){
@@ -153,7 +154,7 @@ function updateTrade(s,p,e,buy){
 export function applyVerifiedVictoryEvent(state,event,{actorId,nowMs}){
  const s=advanceVictory(state,nowMs);need(s.phase==='running','match_not_running');const p=actor(s,actorId);
  need(plain(event)&&typeof event.kind==='string'&&s.eventSeq<Number.MAX_SAFE_INTEGER-1&&int(event.seq,s.eventSeq+1,s.eventSeq+1),'event_sequence_conflict');
- if(event.kind==='wallet'){
+ if(event.kind==='bank'){need(s.profile.mode==='solo'&&own(event,['seq','kind','command']),'bank_event_invalid');const r=applyBankChoice(p,s,event.command);p.bank=r.bank;p.balance=r.balance;p.ledgerRevision++;}else if(event.kind==='wallet'){
   need(own(event,['seq','kind','revision','balance'])&&int(event.revision,p.ledgerRevision+1,Number.MAX_SAFE_INTEGER-1)&&int(event.balance,0,MAX_MONEY),'invalid_wallet_snapshot');
   p.balance=event.balance;p.ledgerRevision=event.revision;
  }else if(event.kind==='npc_loot'){

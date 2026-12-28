@@ -1,3 +1,6 @@
+import {getBankView} from './systems/bank.mjs';
+import {executeBankAtPort} from './systems/bank-integration.mjs';
+import {mountBank} from './systems/bank-view.mjs';
 import * as THREE from './vendor/three.module.min.mjs';
 import {createOcean} from './systems/ocean.mjs';
 import {createShipModelFactory} from './systems/ship-model.mjs';
@@ -56,7 +59,7 @@ async function selectGlobalCampaign(options={}){
 const globalYearInfo=()=>{if(!globalCampaign)return null;const v=getVictoryView(match,{actorId:actor,nowMs:clockMs()}),days=v.clock?.virtualElapsedDays??0;return {elapsedYears:days/365,yearLabel:(globalCampaign.scenario.yearGates?'세계 시간 ':'가상 시대 · ')+(globalCampaign.scenario.startYear+Math.floor(days/365))+'년 '+(days%365+1)+'일 / 20년',scenarioId:globalCampaign.scenario.id,startPortId:globalCampaign.startPortId,portCount:globalCampaign.ports.length,loading:globalLoading};};
 let battleView=null,battleStartClock=0,battleStartLocal=0,battlePaused=false,battleIdSeq=0,battleReceipts=[],quickEnded=null,battleChoosing=false;
 let npcLoot=null,pendingLoot=null,npcLootView=null;
-let researchState=null,researchPanel=null;
+let researchState=null,researchPanel=null,bankPanel=null;
 let cloudControls=null,cloudBridge=null,cloudBusy=false,cloudModal=false,globalSaveContext=null,globalSaveContextPending=null,globalSaveContextError='';
 const makeLobby=(expanded=false)=>applyVictoryLobbyAction(createVictoryMatch(expanded?mergeWorldVictoryProfile({...profile,durationChoices:[30]},{soloTargets:SUGGESTED_SOLO_TARGETS[30]}):profile,{matchId:expanded?'blue-horizon-world-campaign':'blue-horizon-3d-test',nowMs:0}),{type:'register'},{actorId:actor,nowMs:0});
 let match=makeLobby(),discovered=false;
@@ -283,14 +286,14 @@ function locationSnapshot(){
  return {actorId:actor,location:{id:c.portId??'at-sea',kind:port?'port':'sea',label:c.portName??(globalWorld?'세계 항해 중':'대서양 항해 중'),revision:locationRevision,confirmed:true},
  ownership:c.owner&&p?{status:'owned',ownerId:actor,locationId:c.portId,revision:p.captureRevision,confirmed:true}:null,
  summary:[{label:'금화',value:e.balance},{label:'실현 교역 손익',value:e.tradeProfit},{label:'선창',value:e.cargoUsed+'/'+e.cargoCapacity}],
- capabilities:{territoryContest:cap(port&&active&&!c.owner&&weatherFleetStatus(weather).some(x=>x.hull>0),'자기 도시 또는 항해 중에는 시작할 수 없습니다.'),chart:cap(!!data),journal:cap(true),fleet:cap(true),shipCatalog:cap(globalWorld&&port&&active),inventory:cap(true),repair:cap(false,'선내 수리는 지원하지 않습니다. 입항 후 수리하세요.'),research:cap(active&&!!researchState,'연구는 항해 시작 후 가능합니다.'),rest:cap(port&&active),hiring:cap(false,'고용 시스템 준비 중'),rumours:cap(port),market:cap(port&&active),portActivities:cap(port&&active),management:cap(c.owner),holdings:cap(c.owner),taxes:cap(false,'세금 시스템 준비 중'),development:cap(false,'개발 시스템 준비 중')}};
+ capabilities:{territoryContest:cap(port&&active&&!c.owner&&weatherFleetStatus(weather).some(x=>x.hull>0),'자기 도시 또는 항해 중에는 시작할 수 없습니다.'),chart:cap(!!data),journal:cap(true),fleet:cap(true),bank:cap(port&&active),shipCatalog:cap(globalWorld&&port&&active),inventory:cap(true),repair:cap(false,'선내 수리는 지원하지 않습니다. 입항 후 수리하세요.'),research:cap(active&&!!researchState,'연구는 항해 시작 후 가능합니다.'),rest:cap(port&&active),hiring:cap(false,'고용 시스템 준비 중'),rumours:cap(port),market:cap(port&&active),portActivities:cap(port&&active),management:cap(c.owner),holdings:cap(c.owner),taxes:cap(false,'세금 시스템 준비 중'),development:cap(false,'개발 시스템 준비 중')}};
 }
 function locationDispatch(a){
  const snap=locationSnapshot(),r=resolveLocationMenu(snap);
  if(!r||a.type!=='locationMenu'||a.context?.locationId!==r.locationId||a.context?.locationRevision!==r.locationRevision||!allowedLocationActions(snap).some(x=>x.id===a.action&&x.available))return {ok:false,message:'현재 위치 또는 권한을 다시 확인하세요.'};
  const e=economySnapshot();
  if(a.action==='territoryContest'){locationMenu.close();try{openTerritoryContest();return {ok:true};}catch(e){return {ok:false,message:e.message||'도시 점령전을 시작할 수 없습니다.'};}}
- if(a.action==='research'){locationMenu.close();openResearch();return {ok:true};}
+ if(a.action==='bank'&&dockedHarbor()){locationMenu.close();document.querySelector('#voyage-ui').inert=true;bankPanel=mountBank({root:document.body,getView:()=>getBankView(match.players.find(p=>p.id===actor),match,clockMs()),onCommit:command=>{const r=executeBankAtPort(match,portEconomy,npcLoot,command,portCtx());match=r.victory;portEconomy=r.economy;ui.update();},onClose:()=>{bankPanel.destroy();bankPanel=null;document.querySelector('#voyage-ui').inert=false;ui.update();}});return {ok:true};} if(a.action==='research'){locationMenu.close();openResearch();return {ok:true};}
   if(a.action==='chart'){locationMenu.close();if(globalWorld){openAtlas();return {ok:true};}$('#mapPanel').hidden=false;renderWorld();return {ok:true};}
  if(['rest','market','portActivities'].includes(a.action)){locationMenu.close();portView.open(a.action==='market'?'market':a.action==='rest'?'rest':'overview');return {ok:true};}
  if(a.action==='shipCatalog'&&globalWorld&&dockedHarbor()){locationMenu.close();const close=()=>{globalShipView?.destroy();globalShipView=null;$('#voyage-ui').inert=false;ui.update();};const info=globalYearInfo(),dock=dockedHarbor(),allShips=globalShipPreview(globalCampaign,globalShipCatalog,dock.id,info.elapsedYears);
@@ -462,7 +465,7 @@ function saveContext(mode=extendedWorld?'extended':'classic'){return landIndex?{
 function selectedSaveContext(){if(!globalWorld)return saveContext();if(!globalSaveContext&&landIndex&&!globalSaveContextPending&&!globalSaveContextError){const candidate=globalCampaign;const pending=createGlobalSaveContext({campaign:candidate,shipCatalog:globalShipCatalog,landIndex,actorId:actor}).then(ctx=>{if(globalWorld&&globalCampaign===candidate)globalSaveContext=ctx;}).catch(()=>{if(globalWorld&&globalCampaign===candidate)globalSaveContextError='세계 저장 자료를 준비하지 못했습니다. 시대 또는 출발지를 다시 선택하세요.';}).finally(()=>{if(globalSaveContextPending===pending)globalSaveContextPending=null;});globalSaveContextPending=pending;}return globalSaveContext;}
 const globalContextCache=new Map();async function resolveGlobalSaveContext(meta){if(!landIndex)throw Error('checkpoint_global_context_invalid');const key=JSON.stringify([meta?.scenarioId,meta?.startPortId,meta?.rulesVersion,meta?.dataFingerprint]);if(!globalContextCache.has(key)){globalAtlas??=await loadGlobalAtlas(globalRead);globalShipCatalog??=await globalRead('ships.json');const campaign=await prepareGlobalCampaign(globalAtlas,{scenarioId:meta?.scenarioId,startPortId:meta?.startPortId}),ctx=await createGlobalSaveContext({campaign,shipCatalog:globalShipCatalog,landIndex,actorId:actor});if(ctx.globalRulesVersion!==meta?.rulesVersion||ctx.dataFingerprint!==meta?.dataFingerprint)throw Error('checkpoint_global_data_mismatch');globalContextCache.set(key,ctx);}return globalContextCache.get(key);}
 function saveBoundary(){return {battleView:!!battleView,battleChoosing:!!battleChoosing,quickEnded:!!quickEnded,pendingLoot:!!pendingLoot,npcLootView:!!npcLootView,territoryView:!!territoryView,territoryActive:!!territoryActive,researchPanel:!!researchPanel,portModalOpen:!$('#port-economy-root .pem-panel').hidden,locationMenuVisible:!!locationMenu.visible,sailing:!!sailing};}
-function safeCheckpoint(){return canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive})&&!globalShipView&&!atlasView&&!routeAuto&&['running','finished'].includes(match.phase)&&!!portEconomy&&state.speed===0&&assessCheckpointBoundary(saveBoundary()).ok;}
+function safeCheckpoint(){return canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive})&&!bankPanel&&!globalShipView&&!atlasView&&!routeAuto&&['running','finished'].includes(match.phase)&&!!portEconomy&&state.speed===0&&assessCheckpointBoundary(saveBoundary()).ok;}
 function captureCloudCheckpoint(){
  if(!safeCheckpoint())throw Error('checkpoint_active');
  // Settle actual prior exposure before snapping position/clock; no rollback or offline advancement.
@@ -516,8 +519,8 @@ function loop(now){
  if(cloudBusy||cloudModal){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(territoryView){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(battleView){if(!battlePaused)battleView.update(dt);battleView.render();requestAnimationFrame(loop);return;}
- portModalOpen=!$('#port-economy-root .pem-panel').hidden;$('#voyage-ui').inert=portModalOpen||locationMenu.visible||!!researchPanel||!!atlasView||!!globalShipView;
- if(battleChoosing||quickEnded||pendingLoot||portModalOpen||locationMenu.visible||atlasView||globalShipView){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
+ portModalOpen=!$('#port-economy-root .pem-panel').hidden;$('#voyage-ui').inert=portModalOpen||locationMenu.visible||!!researchPanel||!!atlasView||!!globalShipView||!!bankPanel;
+ if(battleChoosing||quickEnded||pendingLoot||portModalOpen||locationMenu.visible||atlasView||globalShipView||bankPanel){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(match.phase==='running')gameClock=Math.min(match.endsAtMs,gameClock+dt*CLOCK_RATE*1000);
  if(gameClock-lastWeatherAt>=900000||wx.weather.regionId!==weatherContext().region.id){
   const step=advanceWeather(weather,{nowMs:nextResearchBoundary(weather.cursorMs,Math.floor(gameClock)),...weatherContext(weather.cursorMs),maxSegments:8});
