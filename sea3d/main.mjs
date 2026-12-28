@@ -85,6 +85,7 @@ function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(
 const shipFactory=createShipModelFactory(THREE,{quality:slowMode()?'low':'medium',textureSize:slowMode()?256:512});
 function makeShip(scale=1,flag='#a94231'){return shipFactory.createShip(scale,flag,{quality:slowMode()?'low':scale===1?'high':'medium',shadows:!slowMode()})}
 const fleet=new THREE.Group();scene.add(fleet);const ships=[makeShip(1),makeShip(.68,'#b79149'),makeShip(.68,'#6d8e9b')];ships.forEach(s=>fleet.add(s));
+import('./systems/optional-visuals.mjs').then(({mountOptionalVisuals})=>mountOptionalVisuals({THREE,ships})).catch(error=>console.warn('Optional visuals unavailable',error));
 const ocean=createOcean(THREE,{quality:slowMode()?'low':'medium',radius:1380,nearRadius:48,seaState:1,sunDirection:sun.position.clone().normalize(),horizonColor:'#a7c7cb',zenithColor:'#477da2',fogColor:'#a0b9b7',fogDensity:.0035,deepColor:'#0a405c',shallowColor:'#34a99b'});
 scene.add(ocean.mesh);
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,ocean.performanceBudget.pixelRatio));
