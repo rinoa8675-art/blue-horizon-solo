@@ -1,2 +1,5 @@
-# blue-horizon-solo
-Independently developed original sailing game solo prototype
+# 푸른 수평선
+
+독립적으로 새로 개발하는 항해 게임의 초기 싱글 시제품입니다. KOEI 제품과 관련이 없으며 원작 코드, 그래픽, 음악, 데이터 또는 저장 파일을 포함하지 않습니다.
+
+현재 화면은 2D 기능 시제품입니다. 3D 그래픽과 멀티플레이는 아직 개발되지 않았습니다.
