@@ -39,7 +39,7 @@ export class WorldBridge {
   request(op, payload = {}) {
     if (!this.#ready) return Promise.reject(new Error('World service is not ready'));
     if (this.#pending) return Promise.reject(new Error('A world request is already pending'));
-    if (!['discover','create','join','status','vote','ready','leave','task','economyQuote','economy','travel','cancelTravel','resupply'].includes(op)) return Promise.reject(new TypeError('Unsupported operation'));
+    if (!['discover','create','join','status','vote','ready','leave','task','economyQuote','economy','travel','cancelTravel','resupply','battleOpen','battleReady','battleAct','battleStatus'].includes(op)) return Promise.reject(new TypeError('Unsupported operation'));
     if (this.#seq >= 120) return Promise.reject(new Error('Connection request limit reached'));
     const seq = ++this.#seq;
     return new Promise((resolve, reject) => {
