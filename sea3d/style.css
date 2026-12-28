@@ -5,3 +5,9 @@
 body>[hidden]{display:none!important}#voyage-ui{position:absolute;inset:0}#mapPanel{z-index:10}
 
 #battle-root{position:absolute;inset:0;pointer-events:none;z-index:7}#battle-choice,#battle-quick-result{position:absolute;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,480px);max-height:90vh;overflow:auto;background:#102b37f8;border:1px solid #cfb787;border-radius:14px;padding:16px;box-shadow:0 12px 50px #0009}#battle-choice button,#battle-quick-result button{min-height:48px;margin:4px}#battle-pause-panel{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;pointer-events:auto}#battle-pause{font-size:12px;min-height:44px;padding:6px 12px}
+
+#location-menu-root,#port-economy-root{position:absolute;inset:0;pointer-events:none;z-index:15}#port-economy-root{z-index:16}#location-menu-root>*,#port-economy-root>*{pointer-events:auto}#location-menu-root>[hidden],#port-economy-root>[hidden]{display:none!important}
+
+#port-economy-root .pem-header{position:static;inset:auto;background:none;text-shadow:none;padding:0;display:flex;width:auto;}
+
+#territory-root{position:absolute;inset:0;z-index:21;pointer-events:auto;background:#0a2534d9}#territory-root header{position:static;inset:auto;text-shadow:none;background:none;}
