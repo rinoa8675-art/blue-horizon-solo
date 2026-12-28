@@ -1,0 +1,1967 @@
+{
+  "version": 1,
+  "regionId": "americas",
+  "name": "신대륙·태평양",
+  "featured": [
+    "cacao",
+    "silver",
+    "sugar",
+    "dye"
+  ],
+  "imports": [
+    "cloth",
+    "iron",
+    "ceramics",
+    "wine"
+  ],
+  "ports": [
+    {
+      "id": "san_juan",
+      "region": "americas",
+      "name": {
+        "ko": "산후안",
+        "en": "San Juan"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/285/",
+        "historyNote": "카르타헤나·아바나·산후안 해상 교류 역사.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 18.47,
+          "longitude": -66.12
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 8.13,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "san_juan",
+        "name": "산후안",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 18.55687,
+          "longitude": -66.09545000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 14,
+        "treasury": 24964,
+        "services": {
+          "rest": 14,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 28,
+            "stock": 93,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 34,
+            "stock": 100,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 2
+          },
+          {
+            "id": "sugar",
+            "price": 31,
+            "stock": 103,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 23,
+            "stock": 77,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 51,
+            "stock": 26,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 47,
+            "stock": 48,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 2
+          },
+          {
+            "id": "ceramics",
+            "price": 54,
+            "stock": 47,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 60,
+            "stock": 33,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 63,
+            "stock": 22,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 53,
+            "stock": 52,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 64,
+            "stock": 33,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-san_juan",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "산후안의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "카리브 교역로의 항해일지",
+        "summary": "섬과 대륙을 연결한 역사에 관한 기록.",
+        "source": "https://whc.unesco.org/en/list/285/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "havana",
+      "region": "americas",
+      "name": {
+        "ko": "아바나",
+        "en": "Havana"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/204/",
+        "historyNote": "아바나 항구 유산.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 23.14,
+          "longitude": -82.35000000000002
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 8.83,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "havana",
+        "name": "아바나",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 23.21788,
+          "longitude": -82.39893000000001
+        },
+        "arrivalRadiusKm": 5,
+        "power": 30,
+        "treasury": 22100,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 32,
+            "stock": 84,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 30,
+            "stock": 75,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 35,
+            "stock": 94,
+            "minPrice": 21,
+            "maxPrice": 70,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 25,
+            "stock": 88,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 52,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 47,
+            "stock": 23,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 50,
+            "stock": 40,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 60,
+            "stock": 43,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 63,
+            "stock": 32,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 53,
+            "stock": 27,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 60,
+            "stock": 43,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-havana",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "아바나의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "카리브 관문의 항해 장부",
+        "summary": "역사적 항구 도시의 변화에 관한 기록.",
+        "source": "https://whc.unesco.org/en/list/204/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "santo_domingo",
+      "region": "americas",
+      "name": {
+        "ko": "산토도밍고",
+        "en": "Santo Domingo"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 18.48,
+          "longitude": -69.88999999999999
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 8.15,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "santo_domingo",
+        "name": "산토도밍고",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 18.3451,
+          "longitude": -69.88999999999999
+        },
+        "arrivalRadiusKm": 5,
+        "power": 23,
+        "treasury": 31798,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 34,
+            "stock": 84,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 34,
+            "stock": 86,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 2
+          },
+          {
+            "id": "sugar",
+            "price": 15,
+            "stock": 94,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 25,
+            "stock": 73,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 57,
+            "stock": 52,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 51,
+            "stock": 29,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 48,
+            "stock": 49,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 64,
+            "stock": 49,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 45,
+            "stock": 38,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 57,
+            "stock": 33,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 64,
+            "stock": 54,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-santo_domingo",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "산토도밍고의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "veracruz",
+      "region": "americas",
+      "name": {
+        "ko": "베라크루스",
+        "en": "Veracruz"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 19.2,
+          "longitude": -96.13999999999999
+        },
+        "offsetKm": 5,
+        "mapCoastKm": 9.7,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "veracruz",
+        "name": "베라크루스",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 19.22248,
+          "longitude": -96.09875999999997
+        },
+        "arrivalRadiusKm": 5,
+        "power": 25,
+        "treasury": 24855,
+        "services": {
+          "rest": 10,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 21,
+            "stock": 88,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 23,
+            "stock": 94,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 24,
+            "stock": 98,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 32,
+            "stock": 102,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 44,
+            "stock": 21,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 64,
+            "stock": 21,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 49,
+            "stock": 40,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 55,
+            "stock": 41,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 58,
+            "stock": 30,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 48,
+            "stock": 25,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 53,
+            "stock": 27,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-veracruz",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "베라크루스의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "cartagena",
+      "region": "americas",
+      "name": {
+        "ko": "카르타헤나",
+        "en": "Cartagena"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/285/",
+        "historyNote": "카르타헤나·아바나·산후안 해상 교류 역사.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 10.4,
+          "longitude": -75.50999999999999
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 8.04,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "cartagena",
+        "name": "카르타헤나",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 10.42326,
+          "longitude": -75.59833000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 18,
+        "treasury": 25883,
+        "services": {
+          "rest": 18,
+          "reupplyUnit": 3,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 17,
+            "stock": 88,
+            "minPrice": 10,
+            "maxPrice": 34,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 33,
+            "stock": 80,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 20,
+            "stock": 98,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 18,
+            "stock": 99,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 62,
+            "stock": 21,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 50,
+            "stock": 33,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 55,
+            "stock": 38,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 63,
+            "stock": 53,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 44,
+            "stock": 42,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 56,
+            "stock": 37,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 63,
+            "stock": 48,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-cartagena",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "카르타헤나의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "카르타헤나의 교류 기록",
+        "summary": "카리브 해상 무역과 식민 역사에 대해 알아보세요.",
+        "source": "https://whc.unesco.org/en/list/285/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "portobelo",
+      "region": "americas",
+      "name": {
+        "ko": "포르토벨로",
+        "en": "Portobelo"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 9.55,
+          "longitude": -79.65999999999997
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 11.17,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1597,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "portobelo",
+        "name": "포르토벨로",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 9.61359,
+          "longitude": -79.72450000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 16,
+        "treasury": 34635,
+        "services": {
+          "rest": 10,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 15,
+            "stock": 87,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 21,
+            "stock": 97,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 18,
+            "stock": 97,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 16,
+            "stock": 90,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 60,
+            "stock": 20,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 2
+          },
+          {
+            "id": "iron",
+            "price": 56,
+            "stock": 26,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 53,
+            "stock": 28,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 47,
+            "stock": 46,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 50,
+            "stock": 35,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 62,
+            "stock": 30,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 51,
+            "stock": 30,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-portobelo",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "포르토벨로의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "santa_marta",
+      "region": "americas",
+      "name": {
+        "ko": "산타마르타",
+        "en": "Santa Marta"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 11.24,
+          "longitude": -74.20999999999998
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 8.51,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "santa_marta",
+        "name": "산타마르타",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 11.26326,
+          "longitude": -74.29856999999998
+        },
+        "arrivalRadiusKm": 5,
+        "power": 26,
+        "treasury": 19168,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 18,
+            "stock": 98,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 20,
+            "stock": 77,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 21,
+            "stock": 73,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 33,
+            "stock": 95,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 63,
+            "stock": 31,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 53,
+            "stock": 35,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 44,
+            "stock": 34,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 2
+          },
+          {
+            "id": "wine",
+            "price": 44,
+            "stock": 20,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 47,
+            "stock": 44,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 59,
+            "stock": 39,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 50,
+            "stock": 45,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-santa_marta",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "산타마르타의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "salvador",
+      "region": "americas",
+      "name": {
+        "ko": "사우바도르",
+        "en": "Salvador"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/309/",
+        "historyNote": "1549년 사우바도르 건립.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -12.97,
+          "longitude": -38.5
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 11.73,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1549,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "salvador",
+        "name": "사우바도르",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": -13.14986,
+          "longitude": -38.5
+        },
+        "arrivalRadiusKm": 5,
+        "power": 27,
+        "treasury": 24881,
+        "services": {
+          "rest": 21,
+          "reupplyUnit": 3,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 23,
+            "stock": 83,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 21,
+            "stock": 105,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 26,
+            "stock": 93,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 2
+          },
+          {
+            "id": "dye",
+            "price": 18,
+            "stock": 89,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 46,
+            "stock": 51,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 60,
+            "stock": 39,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 45,
+            "stock": 29,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 51,
+            "stock": 24,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 54,
+            "stock": 48,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 2
+          },
+          {
+            "id": "salt",
+            "price": 44,
+            "stock": 43,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 51,
+            "stock": 38,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-salvador",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "사우바도르의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "바이아의 여러 문화",
+        "summary": "식민화와 강제 이주로 변화한 도시의 역사를 기록합니다.",
+        "source": "https://whc.unesco.org/en/list/309/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "recife",
+      "region": "americas",
+      "name": {
+        "ko": "헤시피",
+        "en": "Recife"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -8.06,
+          "longitude": -34.879999999999995
+        },
+        "offsetKm": 5,
+        "mapCoastKm": 7.42,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "recife",
+        "name": "헤시피",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": -8.07164,
+          "longitude": -34.836130000000026
+        },
+        "arrivalRadiusKm": 5,
+        "power": 13,
+        "treasury": 21363,
+        "services": {
+          "rest": 13,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 21,
+            "stock": 87,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 21,
+            "stock": 97,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 24,
+            "stock": 97,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 26,
+            "stock": 73,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 44,
+            "stock": 20,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 2
+          },
+          {
+            "id": "iron",
+            "price": 64,
+            "stock": 47,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 45,
+            "stock": 35,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 55,
+            "stock": 32,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 58,
+            "stock": 21,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 48,
+            "stock": 51,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 51,
+            "stock": 30,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-recife",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "헤시피의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "rio",
+      "region": "americas",
+      "name": {
+        "ko": "리우데자네이루",
+        "en": "Rio de Janeiro"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -22.91,
+          "longitude": -43.170000000000016
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 11.3,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1565,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "rio",
+        "name": "리우데자네이루",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": -23.08373,
+          "longitude": -43.119399999999985
+        },
+        "arrivalRadiusKm": 5,
+        "power": 19,
+        "treasury": 22719,
+        "services": {
+          "rest": 19,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 23,
+            "stock": 79,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 23,
+            "stock": 77,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 26,
+            "stock": 89,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 26,
+            "stock": 89,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 46,
+            "stock": 47,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 52,
+            "stock": 49,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 65,
+            "stock": 36,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 65,
+            "stock": 34,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 46,
+            "stock": 23,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 58,
+            "stock": 53,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 53,
+            "stock": 45,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-rio",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "리우데자네이루의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "buenos_aires",
+      "region": "americas",
+      "name": {
+        "ko": "부에노스아이레스",
+        "en": "Buenos Aires"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -34.6,
+          "longitude": -58.379999999999995
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 7.13,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1580,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "buenos_aires",
+        "name": "부에노스아이레스",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": -34.50456,
+          "longitude": -58.264250000000004
+        },
+        "arrivalRadiusKm": 5,
+        "power": 29,
+        "treasury": 35476,
+        "services": {
+          "rest": 11,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 30,
+            "stock": 83,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 28,
+            "stock": 78,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 33,
+            "stock": 93,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 2
+          },
+          {
+            "id": "dye",
+            "price": 21,
+            "stock": 105,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 53,
+            "stock": 51,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 47,
+            "stock": 43,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 62,
+            "stock": 49,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 60,
+            "stock": 28,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 63,
+            "stock": 52,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 53,
+            "stock": 47,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 58,
+            "stock": 46,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-buenos_aires",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "부에노스아이레스의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "callao",
+      "region": "americas",
+      "name": {
+        "ko": "카야오",
+        "en": "Callao"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/tentativelists/6647/",
+        "historyNote": "16세기 이후 카야오 항구와 역사 유산.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -12.06,
+          "longitude": -77.13999999999999
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 9.86,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "callao",
+        "name": "카야오",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": -12.12742,
+          "longitude": -77.25949000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 15,
+        "treasury": 22625,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 3,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 33,
+            "stock": 103,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 29,
+            "stock": 87,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 14,
+            "stock": 78,
+            "minPrice": 8,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 20,
+            "stock": 104,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 56,
+            "stock": 36,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 48,
+            "stock": 46,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 63,
+            "stock": 42,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 61,
+            "stock": 31,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 64,
+            "stock": 20,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 2
+          },
+          {
+            "id": "salt",
+            "price": 54,
+            "stock": 50,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 59,
+            "stock": 20,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-callao",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "카야오의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "태평양 항구의 기록",
+        "summary": "태평양 교역 거점의 역사에 관한 기록.",
+        "source": "https://whc.unesco.org/en/tentativelists/6647/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "guayaquil",
+      "region": "americas",
+      "name": {
+        "ko": "과야킬",
+        "en": "Guayaquil"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -2.19,
+          "longitude": -79.88
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 8.68,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "guayaquil",
+        "name": "과야킬",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": -2.3847,
+          "longitude": -79.99250999999998
+        },
+        "arrivalRadiusKm": 5,
+        "power": 22,
+        "treasury": 19335,
+        "services": {
+          "rest": 10,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 31,
+            "stock": 87,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 33,
+            "stock": 82,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "sugar",
+            "price": 34,
+            "stock": 97,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 18,
+            "stock": 85,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 54,
+            "stock": 20,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 2
+          },
+          {
+            "id": "iron",
+            "price": 54,
+            "stock": 21,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 47,
+            "stock": 44,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 45,
+            "stock": 41,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 48,
+            "stock": 30,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 60,
+            "stock": 25,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 63,
+            "stock": 50,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-guayaquil",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "과야킬의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "acapulco",
+      "region": "americas",
+      "name": {
+        "ko": "아카풀코",
+        "en": "Acapulco"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 16.86,
+          "longitude": -99.88
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 11.81,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "acapulco",
+        "name": "아카풀코",
+        "regionId": "americas-coast",
+        "anchor": {
+          "latitude": 16.70421,
+          "longitude": -99.97388999999998
+        },
+        "arrivalRadiusKm": 5,
+        "power": 16,
+        "treasury": 22125,
+        "services": {
+          "rest": 10,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cacao",
+            "price": 25,
+            "stock": 103,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 15,
+            "stock": 93,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 2
+          },
+          {
+            "id": "sugar",
+            "price": 28,
+            "stock": 78,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 34,
+            "stock": 89,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 48,
+            "stock": 36,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 44,
+            "stock": 27,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 2
+          },
+          {
+            "id": "ceramics",
+            "price": 51,
+            "stock": 38,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 57,
+            "stock": 47,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 60,
+            "stock": 36,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 50,
+            "stock": 31,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 45,
+            "stock": 26,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-acapulco",
+        "chapter": "신대륙·태평양 · 항해 장부",
+        "hook": "아카풀코의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    }
+  ]
+}

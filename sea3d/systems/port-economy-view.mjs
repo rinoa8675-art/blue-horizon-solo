@@ -3,7 +3,7 @@
  * Sends intents, never accesses/mutates game state, sets prices, balances,
  * arrival/owner results, or generates simulated success.
  */
-const ITEM_NAMES={wine:'포도주',timber:'목재',fish:'건조 생선',olive_oil:'올리브유',citrus:'감귤',ceramics:'도자기',dye:'염료',copper:'구리',spice:'향신료',cloth:'직물',salt:'소금'};
+const ITEM_NAMES={wine:'포도주',timber:'목재',fish:'건조 생선',olive_oil:'올리브유',citrus:'감귤',ceramics:'도자기',dye:'염료',copper:'구리',spice:'향신료',cloth:'직물',salt:'소금',wool:'양모',iron:'철',glass:'유리',gold:'금',coconut:'야자',cotton:'면화',incense:'향료',silver:'은',rice:'쌀',silk:'비단',tea:'차',paper:'종이',pepper:'후추',cacao:'카카오',sugar:'설탕'};
 const SERVICE_NAMES={rest:'휴식',reupply:'보급',repair:'수리'};
 const PLACE_NAMES={captain:'선장실',inn:'여관',manor:'저택'};
 const ERRORS={stale_part_repair_quote:'부품 상태·잔액이 바뀌었습니다. 다시 견적을 확인하세요.',part_repair_world_deadline:'남은 게임 시간이 부족합니다.',invalid_part_repair:'부품 수리 요청이 올바르지 않습니다.',invalid_voyage_parts:'부품 상태를 확인할 수 없습니다.',invalid_quantity:'수량이 적재 한도를 초과했습니다.',invalid_port_command:'거래 요청이 올바르지 않습니다.',stale_quote:'시세 또는 잔고가 바뀌었습니다. 최신 견적을 다시 확인하세요.',stale_service_quote:'보급·수리 상태가 바뀌었습니다. 견적을 다시 확인하세요.',insufficient_gold:'금화가 부족합니다.',cargo_full:'선창 여유가 부족합니다.',insufficient_cargo:'보유 물량이 부족합니다.',market_stock_unavailable:'항구 재고가 부족합니다.',market_funds_unavailable:'상인의 금화가 부족합니다.',docked_port_required:'입항한 항구에서 이용할 수 있습니다.',arrival_range_or_water_required:'입항 가능 위치에서 완전히 정지하세요.',nothing_to_recover:'회복할 항목이 없습니다.',disabled_ship_requires_separate_recovery:'침몰·운항 불능 함선은 별도 복구가 필요합니다.',ship_not_owned:'해당 함선을 이용할 수 없습니다.',match_not_running:'게임이 종료되었거나 아직 시작하지 않았습니다.',navigation_sync_required:'항해 위치를 확인 중입니다.',land_map_unavailable:'지도 검증을 준비 중입니다.'};

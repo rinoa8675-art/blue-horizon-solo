@@ -1,0 +1,1339 @@
+{
+  "version": 1,
+  "regionId": "east_africa",
+  "name": "동·남아프리카",
+  "featured": [
+    "copper",
+    "fish",
+    "coconut",
+    "dye"
+  ],
+  "imports": [
+    "cloth",
+    "ceramics",
+    "spice",
+    "glass"
+  ],
+  "ports": [
+    {
+      "id": "table_bay",
+      "region": "east_africa",
+      "name": {
+        "ko": "테이블만",
+        "en": "Table Bay"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -33.9,
+          "longitude": 18.420000000000073
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 11.18,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "table_bay",
+        "name": "테이블만",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -33.95791,
+          "longitude": 18.158180000000016
+        },
+        "arrivalRadiusKm": 5,
+        "power": 21,
+        "treasury": 25496,
+        "services": {
+          "rest": 21,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 24,
+            "stock": 82,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 15,
+            "stock": 92,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 18,
+            "stock": 91,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 15,
+            "stock": 91,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 47,
+            "stock": 30,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 60,
+            "stock": 26,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 55,
+            "stock": 51,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 47,
+            "stock": 51,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 57,
+            "stock": 35,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 54,
+            "stock": 23,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-table_bay",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "테이블만의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "mossel_bay",
+      "region": "east_africa",
+      "name": {
+        "ko": "모셀만",
+        "en": "Mossel Bay"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -34.17,
+          "longitude": 22.149999999999977
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 14.49,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "mossel_bay",
+        "name": "모셀만",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -34.17,
+          "longitude": 22.149999999999977
+        },
+        "arrivalRadiusKm": 5,
+        "power": 17,
+        "treasury": 35491,
+        "services": {
+          "rest": 11,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 25,
+            "stock": 102,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 26,
+            "stock": 94,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 15,
+            "stock": 89,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 24,
+            "stock": 98,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 52,
+            "stock": 54,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 49,
+            "stock": 46,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 60,
+            "stock": 40,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 52,
+            "stock": 40,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 46,
+            "stock": 37,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 55,
+            "stock": 43,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-mossel_bay",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "모셀만의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "delagoa",
+      "region": "east_africa",
+      "name": {
+        "ko": "델라고아만",
+        "en": "Delagoa Bay"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -25.96,
+          "longitude": 32.59000000000003
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 11.81,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "delagoa",
+        "name": "델라고아만",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -25.92501,
+          "longitude": 32.734879999999976
+        },
+        "arrivalRadiusKm": 5,
+        "power": 24,
+        "treasury": 26018,
+        "services": {
+          "rest": 18,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 24,
+            "stock": 102,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 27,
+            "stock": 98,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 34,
+            "stock": 95,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 21,
+            "stock": 95,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 61,
+            "stock": 47,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 48,
+            "stock": 20,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 2
+          },
+          {
+            "id": "spice",
+            "price": 47,
+            "stock": 33,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 61,
+            "stock": 33,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 47,
+            "stock": 41,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 54,
+            "stock": 43,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-delagoa",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "델라고아만의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "mozambique",
+      "region": "east_africa",
+      "name": {
+        "ko": "모잠비크섬",
+        "en": "Island of Mozambique"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/599/",
+        "historyNote": "인도양 교역 연결의 역사.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -15.03,
+          "longitude": 40.74000000000001
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 10.52,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "mozambique",
+        "name": "모잠비크섬",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -15.03,
+          "longitude": 40.74000000000001
+        },
+        "arrivalRadiusKm": 5,
+        "power": 17,
+        "treasury": 30223,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 31,
+            "stock": 85,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 32,
+            "stock": 76,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 23,
+            "stock": 75,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 14,
+            "stock": 77,
+            "minPrice": 8,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 60,
+            "stock": 42,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 65,
+            "stock": 51,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 46,
+            "stock": 28,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 60,
+            "stock": 28,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 52,
+            "stock": 54,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 61,
+            "stock": 26,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-mozambique",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "모잠비크섬의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "인도양의 만남",
+        "summary": "여러 지역의 상인과 도시 건축 전통이 만난 기록을 찾으세요.",
+        "source": "https://whc.unesco.org/en/list/599/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "kilwa",
+      "region": "east_africa",
+      "name": {
+        "ko": "킬와",
+        "en": "Kilwa Kisiwani"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/144/",
+        "historyNote": "스와힐리 해안 상업과 도시의 역사.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -8.96,
+          "longitude": 39.51999999999998
+        },
+        "offsetKm": 5,
+        "mapCoastKm": 11.64,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "kilwa",
+        "name": "킬와",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -8.93751,
+          "longitude": 39.559420000000046
+        },
+        "arrivalRadiusKm": 5,
+        "power": 19,
+        "treasury": 34797,
+        "services": {
+          "rest": 22,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 23,
+            "stock": 106,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 14,
+            "stock": 94,
+            "minPrice": 8,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 17,
+            "stock": 99,
+            "minPrice": 10,
+            "maxPrice": 34,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 18,
+            "stock": 72,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 60,
+            "stock": 38,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 45,
+            "stock": 50,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 46,
+            "stock": 24,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 60,
+            "stock": 24,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 56,
+            "stock": 37,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 49,
+            "stock": 36,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-kilwa",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "킬와의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "스와힐리 해안의 옛 도시",
+        "summary": "과거 교역로에서 남겨진 유적에 대한 기록.",
+        "source": "https://whc.unesco.org/en/list/144/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "zanzibar",
+      "region": "east_africa",
+      "name": {
+        "ko": "잔지바르",
+        "en": "Zanzibar"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/173/",
+        "historyNote": "스와힐리 교역 도시의 유산.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -6.16,
+          "longitude": 39.190000000000055
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 21.68,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "zanzibar",
+        "name": "잔지바르",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -6.15995,
+          "longitude": 38.96386000000007
+        },
+        "arrivalRadiusKm": 5,
+        "power": 11,
+        "treasury": 26326,
+        "services": {
+          "rest": 11,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 28,
+            "stock": 72,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 33,
+            "stock": 93,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 2
+          },
+          {
+            "id": "coconut",
+            "price": 28,
+            "stock": 97,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 33,
+            "stock": 85,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 50,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 60,
+            "stock": 49,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 63,
+            "stock": 36,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 55,
+            "stock": 36,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 53,
+            "stock": 36,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 54,
+            "stock": 37,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-zanzibar",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "잔지바르의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "바람과 정원",
+        "summary": "해안 도시의 문화가 교류한 이야기.",
+        "source": "https://whc.unesco.org/en/list/173/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "mombasa",
+      "region": "east_africa",
+      "name": {
+        "ko": "몸바사",
+        "en": "Mombasa"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/1295/",
+        "historyNote": "16세기 몸바사 항구의 교역 유산.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -4.05,
+          "longitude": 39.67000000000007
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 7.67,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "mombasa",
+        "name": "몸바사",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -4.07327,
+          "longitude": 39.75709000000006
+        },
+        "arrivalRadiusKm": 5,
+        "power": 10,
+        "treasury": 22533,
+        "services": {
+          "rest": 13,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 29,
+            "stock": 89,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 22,
+            "stock": 103,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 27,
+            "stock": 78,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 30,
+            "stock": 80,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 64,
+            "stock": 50,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 61,
+            "stock": 31,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 50,
+            "stock": 36,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 64,
+            "stock": 36,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 64,
+            "stock": 46,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 59,
+            "stock": 30,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-mombasa",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "몸바사의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "바닷길의 교차점",
+        "summary": "인도양을 오간 다양한 공동체의 흔적을 기록하세요.",
+        "source": "https://whc.unesco.org/en/list/1295/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "lamu",
+      "region": "east_africa",
+      "name": {
+        "ko": "라무",
+        "en": "Lamu"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/1055/",
+        "historyNote": "동아프리카의 스와힐리 해안 정착과 교역.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -2.27,
+          "longitude": 40.89999999999998
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 12.06,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "lamu",
+        "name": "라무",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": -2.27,
+          "longitude": 40.89999999999998
+        },
+        "arrivalRadiusKm": 5,
+        "power": 27,
+        "treasury": 34148,
+        "services": {
+          "rest": 18,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 26,
+            "stock": 93,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 19,
+            "stock": 102,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 20,
+            "stock": 100,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 2
+          },
+          {
+            "id": "dye",
+            "price": 19,
+            "stock": 82,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 32,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 50,
+            "stock": 25,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 63,
+            "stock": 53,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 55,
+            "stock": 53,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 61,
+            "stock": 45,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 56,
+            "stock": 34,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-lamu",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "라무의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "섬의 나무 문양",
+        "summary": "오래된 해안 도시의 건축 문화에 관한 기록.",
+        "source": "https://whc.unesco.org/en/list/1055/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "mogadishu",
+      "region": "east_africa",
+      "name": {
+        "ko": "모가디슈",
+        "en": "Mogadishu"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 2.04,
+          "longitude": 45.34000000000003
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 11.72,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "mogadishu",
+        "name": "모가디슈",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": 1.84529,
+          "longitude": 45.45246999999995
+        },
+        "arrivalRadiusKm": 5,
+        "power": 15,
+        "treasury": 31190,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 22,
+            "stock": 93,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 31,
+            "stock": 72,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 2
+          },
+          {
+            "id": "coconut",
+            "price": 24,
+            "stock": 95,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 23,
+            "stock": 88,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 63,
+            "stock": 28,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 52,
+            "stock": 31,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 49,
+            "stock": 49,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 63,
+            "stock": 49,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 51,
+            "stock": 50,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 52,
+            "stock": 34,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-mogadishu",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "모가디슈의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "berbera",
+      "region": "east_africa",
+      "name": {
+        "ko": "베르베라",
+        "en": "Berbera"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 10.44,
+          "longitude": 45.00999999999999
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 8.24,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "berbera",
+        "name": "베르베라",
+        "regionId": "east_africa-coast",
+        "anchor": {
+          "latitude": 10.61373,
+          "longitude": 44.962639999999965
+        },
+        "arrivalRadiusKm": 5,
+        "power": 16,
+        "treasury": 26760,
+        "services": {
+          "rest": 10,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 20,
+            "stock": 103,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 23,
+            "stock": 84,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 28,
+            "stock": 105,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 27,
+            "stock": 79,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 33,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 54,
+            "stock": 42,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 63,
+            "stock": 54,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "glass",
+            "price": 55,
+            "stock": 54,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 65,
+            "stock": 27,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 46,
+            "stock": 33,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-berbera",
+        "chapter": "동·남아프리카 · 항해 장부",
+        "hook": "베르베라의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    }
+  ]
+}

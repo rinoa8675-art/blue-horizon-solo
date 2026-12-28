@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "mapSha256": "3d34c10cebfdba17f5f97180dd7c5100c8c5e05f2f583061aa8de2e9f942a904",
+  "attemptedNew": 91,
+  "legacy": 10,
+  "total": 98,
+  "routes": 125,
+  "failed": [
+    {
+      "id": "ribeira_grande",
+      "reason": "map_no_near_coast_game_anchor_within_160km"
+    },
+    {
+      "id": "sao_tome",
+      "reason": "map_no_near_coast_game_anchor_within_160km"
+    },
+    {
+      "id": "naha",
+      "reason": "map_no_near_coast_game_anchor_within_160km"
+    }
+  ],
+  "historySourceLinked": 24,
+  "coordinateReviewRequired": 88,
+  "notice": "Geospatial game verification only.",
+  "offshoreProxy": [
+    {
+      "id": "amsterdam",
+      "offsetKm": 50
+    },
+    {
+      "id": "valletta",
+      "offsetKm": 75
+    },
+    {
+      "id": "smyrna",
+      "offsetKm": 65
+    },
+    {
+      "id": "guangzhou",
+      "offsetKm": 100
+    },
+    {
+      "id": "jeju",
+      "offsetKm": 75
+    },
+    {
+      "id": "sakai",
+      "offsetKm": 45
+    }
+  ],
+  "coordinateSourceAttempt": {
+    "url": "https://vcps.nga.mil/nauticalpubs-feature/rest/services/WPI/World_Port_Index_Viewer/FeatureServer/0?f=pjson",
+    "status": "HTTP 503; seed coordinates not independently NGA-verified"
+  },
+  "historicalNote": "Source links support a site or region’s historical importance, not exact year/coordinates/market prices for all ports. Exact chronology still needs review.",
+  "legs": 266,
+  "alternativeAdded": [
+    "coruna-plymouth",
+    "plymouth-le_havre",
+    "vlissingen-bergen",
+    "valencia-marseille",
+    "goree-elmina",
+    "arguin-recife",
+    "lisbon-san_juan",
+    "elmina-benguela",
+    "mossel_bay-mozambique",
+    "mozambique-goa",
+    "kilwa-calicut",
+    "mombasa-calicut",
+    "mogadishu-diu",
+    "aden-goa",
+    "diu-goa",
+    "nagapattinam-aceh",
+    "hoi_an-quanzhou",
+    "quanzhou-busan",
+    "quanzhou-nagasaki",
+    "ningbo-busan",
+    "jeju-busan",
+    "goree-recife",
+    "santa_marta-portobelo",
+    "callao-acapulco",
+    "acapulco-nagasaki"
+  ],
+  "alternativeRejected": [
+    "brest-southampton",
+    "st_malo-southampton",
+    "amsterdam-copenhagen",
+    "cadiz-algiers",
+    "malaga-barcelona",
+    "barcelona-genoa",
+    "marseille-palermo",
+    "genoa-tunis",
+    "tunis-candia",
+    "algiers-valletta",
+    "candia-alexandria",
+    "ragusa-candia",
+    "lisbon-goree",
+    "agadir-goree",
+    "arguin-axim",
+    "benguela-mossel_bay",
+    "mozambique-mombasa",
+    "lamu-muscat",
+    "muscat-surat",
+    "goa-cochin",
+    "calicut-galle",
+    "galle-aceh",
+    "chittagong-melaka",
+    "aceh-banten",
+    "melaka-makassar",
+    "sunda_kelapa-brunei",
+    "gresik-brunei",
+    "makassar-manila",
+    "pattani-manila",
+    "macao-ningbo",
+    "busan-nagasaki",
+    "hirado-sakai",
+    "arguin-salvador",
+    "san_juan-cartagena",
+    "havana-cartagena",
+    "havana-portobelo",
+    "san_juan-recife",
+    "recife-rio",
+    "acapulco-manila"
+  ]
+}

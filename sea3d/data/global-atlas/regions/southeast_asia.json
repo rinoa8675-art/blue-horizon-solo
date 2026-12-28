@@ -1,0 +1,1321 @@
+{
+  "version": 1,
+  "regionId": "southeast_asia",
+  "name": "동남아·해협",
+  "featured": [
+    "spice",
+    "coconut",
+    "timber",
+    "rice"
+  ],
+  "imports": [
+    "silk",
+    "ceramics",
+    "silver",
+    "cloth"
+  ],
+  "ports": [
+    {
+      "id": "aceh",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "아체",
+        "en": "Aceh"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 5.56,
+          "longitude": 95.31999999999994
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 9.09,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "aceh",
+        "name": "아체",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": 5.56,
+          "longitude": 95.31999999999994
+        },
+        "arrivalRadiusKm": 5,
+        "power": 14,
+        "treasury": 18742,
+        "services": {
+          "rest": 17,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 15,
+            "stock": 86,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 2
+          },
+          {
+            "id": "coconut",
+            "price": 20,
+            "stock": 90,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 32,
+            "stock": 99,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 34,
+            "stock": 77,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 48,
+            "stock": 40,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 44,
+            "stock": 54,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 62,
+            "stock": 27,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 59,
+            "stock": 48,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 45,
+            "stock": 22,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 57,
+            "stock": 52,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-aceh",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "아체의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "melaka",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "말라카",
+        "en": "Melaka"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/1223/",
+        "historyNote": "말라카의 15세기 이후 해협 교역 역사(조지타운과 혼동하지 않음).",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 2.2,
+          "longitude": 102.25
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 8.53,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "melaka",
+        "name": "말라카",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": 2.12212,
+          "longitude": 102.20499999999993
+        },
+        "arrivalRadiusKm": 5,
+        "power": 27,
+        "treasury": 31280,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 23,
+            "stock": 84,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 32,
+            "stock": 80,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 18,
+            "stock": 87,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 30,
+            "stock": 105,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 44,
+            "stock": 33,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 60,
+            "stock": 32,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 48,
+            "stock": 50,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 45,
+            "stock": 46,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 63,
+            "stock": 50,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 53,
+            "stock": 45,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-melaka",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "말라카의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "두 바다를 잇는 장부",
+        "summary": "해협 무역의 서로 다른 언어와 상품을 기록하세요.",
+        "source": "https://whc.unesco.org/en/list/1223/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "banten",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "반텐",
+        "en": "Banten"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -6.03,
+          "longitude": 106.14999999999998
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 10.61,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "banten",
+        "name": "반텐",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": -5.80517,
+          "longitude": 106.14999999999998
+        },
+        "arrivalRadiusKm": 5,
+        "power": 26,
+        "treasury": 27949,
+        "services": {
+          "rest": 14,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 20,
+            "stock": 96,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 27,
+            "stock": 89,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 23,
+            "stock": 94,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 21,
+            "stock": 86,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 2
+          },
+          {
+            "id": "silk",
+            "price": 57,
+            "stock": 49,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 49,
+            "stock": 46,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 53,
+            "stock": 22,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 64,
+            "stock": 23,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 54,
+            "stock": 31,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 44,
+            "stock": 26,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-banten",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "반텐의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "sunda_kelapa",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "순다클라파",
+        "en": "Sunda Kelapa"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -6.13,
+          "longitude": 106.80999999999995
+        },
+        "offsetKm": 30,
+        "mapCoastKm": 8.07,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "sunda_kelapa",
+        "name": "순다클라파",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": -5.8602,
+          "longitude": 106.80999999999995
+        },
+        "arrivalRadiusKm": 5,
+        "power": 27,
+        "treasury": 21437,
+        "services": {
+          "rest": 12,
+          "reupplyUnit": 3,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 22,
+            "stock": 90,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 31,
+            "stock": 91,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 15,
+            "stock": 81,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 21,
+            "stock": 103,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 57,
+            "stock": 31,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 53,
+            "stock": 37,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 45,
+            "stock": 44,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 44,
+            "stock": 52,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 54,
+            "stock": 48,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 2
+          },
+          {
+            "id": "salt",
+            "price": 44,
+            "stock": 43,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-sunda_kelapa",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "순다클라파의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "gresik",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "그레식",
+        "en": "Gresik"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -7.16,
+          "longitude": 112.64999999999998
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 11.81,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "gresik",
+        "name": "그레식",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": -7.07004,
+          "longitude": 112.80696
+        },
+        "arrivalRadiusKm": 5,
+        "power": 16,
+        "treasury": 21882,
+        "services": {
+          "rest": 22,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 27,
+            "stock": 94,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 22,
+            "stock": 72,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 34,
+            "stock": 98,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 18,
+            "stock": 88,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 54,
+            "stock": 51,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 54,
+            "stock": 41,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 64,
+            "stock": 26,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 49,
+            "stock": 21,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 51,
+            "stock": 33,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 63,
+            "stock": 28,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-gresik",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "그레식의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "makassar",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "마카사르",
+        "en": "Makassar"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -5.14,
+          "longitude": 119.39999999999998
+        },
+        "offsetKm": 5,
+        "mapCoastKm": 9.4,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "makassar",
+        "name": "마카사르",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": -5.12836,
+          "longitude": 119.35639000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 20,
+        "treasury": 20488,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 23,
+            "stock": 79,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 2
+          },
+          {
+            "id": "coconut",
+            "price": 30,
+            "stock": 83,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 32,
+            "stock": 78,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 18,
+            "stock": 74,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 54,
+            "stock": 37,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 56,
+            "stock": 47,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 62,
+            "stock": 41,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 45,
+            "stock": 41,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 51,
+            "stock": 54,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 63,
+            "stock": 49,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-makassar",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "마카사르의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "brunei",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "브루나이",
+        "en": "Brunei"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 4.89,
+          "longitude": 114.94000000000005
+        },
+        "offsetKm": 30,
+        "mapCoastKm": 8.58,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "brunei",
+        "name": "브루나이",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": 5.12364,
+          "longitude": 114.80456000000004
+        },
+        "arrivalRadiusKm": 5,
+        "power": 24,
+        "treasury": 21626,
+        "services": {
+          "rest": 21,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 25,
+            "stock": 83,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 14,
+            "stock": 88,
+            "minPrice": 8,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 26,
+            "stock": 79,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 2
+          },
+          {
+            "id": "rice",
+            "price": 24,
+            "stock": 97,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 60,
+            "stock": 25,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 54,
+            "stock": 41,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 56,
+            "stock": 42,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 47,
+            "stock": 45,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 57,
+            "stock": 42,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 47,
+            "stock": 37,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-brunei",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "브루나이의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "manila",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "마닐라",
+        "en": "Manila"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 14.59,
+          "longitude": 120.97000000000003
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 9.63,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "manila",
+        "name": "마닐라",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": 14.52252,
+          "longitude": 120.84932000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 12,
+        "treasury": 30215,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 3,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 32,
+            "stock": 92,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 15,
+            "stock": 75,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 27,
+            "stock": 94,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 29,
+            "stock": 95,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 65,
+            "stock": 23,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 49,
+            "stock": 39,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 57,
+            "stock": 22,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 54,
+            "stock": 54,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 62,
+            "stock": 40,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 52,
+            "stock": 35,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-manila",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "마닐라의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "hoi_an",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "호이안",
+        "en": "Hoi An"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/948/",
+        "historyNote": "15~19세기 동남아 무역항.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 15.88,
+          "longitude": 108.32999999999993
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 7.08,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "hoi_an",
+        "name": "호이안",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": 15.94742,
+          "longitude": 108.45150000000001
+        },
+        "arrivalRadiusKm": 5,
+        "power": 25,
+        "treasury": 27219,
+        "services": {
+          "rest": 19,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 22,
+            "stock": 105,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 15,
+            "stock": 91,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 33,
+            "stock": 78,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 19,
+            "stock": 105,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 55,
+            "stock": 33,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 59,
+            "stock": 47,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 63,
+            "stock": 41,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 44,
+            "stock": 32,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 52,
+            "stock": 50,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 64,
+            "stock": 45,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-hoi_an",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "호이안의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "강어귀의 상인들",
+        "summary": "여러 나라 상인이 교류한 도시의 기억을 모으세요.",
+        "source": "https://whc.unesco.org/en/list/948/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "pattani",
+      "region": "southeast_asia",
+      "name": {
+        "ko": "파타니",
+        "en": "Pattani"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 6.87,
+          "longitude": 101.25
+        },
+        "offsetKm": 5,
+        "mapCoastKm": 11.29,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "pattani",
+        "name": "파타니",
+        "regionId": "southeast_asia-coast",
+        "anchor": {
+          "latitude": 6.91343,
+          "longitude": 101.26171999999997
+        },
+        "arrivalRadiusKm": 5,
+        "power": 23,
+        "treasury": 19798,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 33,
+            "stock": 90,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "coconut",
+            "price": 18,
+            "stock": 79,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 22,
+            "stock": 89,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "rice",
+            "price": 18,
+            "stock": 95,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "silk",
+            "price": 54,
+            "stock": 23,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 48,
+            "stock": 36,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 52,
+            "stock": 52,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 52,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 51,
+            "stock": 40,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 63,
+            "stock": 35,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-pattani",
+        "chapter": "동남아·해협 · 항해 장부",
+        "hook": "파타니의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    }
+  ]
+}

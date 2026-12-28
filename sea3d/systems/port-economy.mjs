@@ -36,8 +36,8 @@ const catalogPort=(s,p)=>{const x=get(s.ports,p);need(x,'unknown_port',404);retu
 const marketItem=(p,i)=>{const x=get(p.goods,i);need(x,'unknown_item',404);return x;};
 function checkClock(s,v,t){need(int(t,Math.max(s.lastNowMs,v.lastNowMs),253402300799999-30*86400000),'clock_rollback',409);return t;}
 function profileCovers(v,ports){need(ports.every(p=>v.profile.ports.some(x=>x.id===p.id&&x.power===p.power)&&p.goods.every(g=>v.profile.tradeItemIds.includes(g.id))),'victory_profile_missing_port_or_item',409);}
-function checkCatalog(ports,ix){
- requireIndex(ix);need(Array.isArray(ports)&&ports.length>=2&&ports.length<=32&&new Set(ports.map(p=>p?.id)).size===ports.length,'invalid_catalog');
+function checkCatalog(ports,ix,maxPorts=32){
+ requireIndex(ix);need(Array.isArray(ports)&&ports.length>=2&&ports.length<=maxPorts&&new Set(ports.map(p=>p?.id)).size===ports.length,'invalid_catalog');
  const out={};for(const x of ports){
   need(exact(x,['id','name','regionId','anchor','arrivalRadiusKm','power','treasury','services','goods'])&&id(x.id)&&typeof x.name==='string'&&x.name.length>0&&x.name.length<=48&&id(x.regionId)&&num(x.arrivalRadiusKm,1,25)&&int(x.power,0,1e6)&&int(x.treasury,0,MAX_COIN),'invalid_port');
   const anchor=position(x.anchor);const assessed=assessAnchorage(ix,anchor,{nearCoastKm:25});need(assessed.status==='near_coast'&&ix.classify(anchor)==='water','invalid_game_anchor',409);
@@ -87,7 +87,7 @@ function verifyState(s,v){
 }
 export function createPortEconomy(victory,{landIndex,ports=DEFAULT_PORT_CATALOG,startPortId='lisbon',cargoCapacity=60,motionNowMs=0}={}){
  const v=restoreVictoryState(victory);need(v.phase==='running'&&v.players.every(p=>p.balance===v.profile.initialBalance&&p.ledgerRevision===0&&p.lots.length===0),'new_running_match_required',409);
- need(int(cargoCapacity,1,1000),'invalid_cargo_capacity');need(int(motionNowMs,0,MAX_SEQ),'invalid_motion_clock');const catalog=checkCatalog(ports,landIndex);profileCovers(v,ports);
+ need(int(cargoCapacity,1,1000),'invalid_cargo_capacity');need(int(motionNowMs,0,MAX_SEQ),'invalid_motion_clock');const catalog=checkCatalog(ports,landIndex,v.profile.catalogScope==='global_solo_v1'&&v.profile.mode==='solo'?128:32);profileCovers(v,ports);
  const start=get(catalog,startPortId);need(start,'unknown_start_port');assertOpeningRoute(landIndex,catalog,start);
  const players=Object.fromEntries(v.players.map(p=>[p.id,{mode:'sea',portId:null,position:copy(start.anchor),seq:0,receipts:[],travelSeq:0,travelReceipt:null,lastTravelAtMs:v.lastNowMs,lastMotionAtMs:motionNowMs,fatigueBps:0,fatigueCarry:0}]));
  const totalCoins=safeMoney(sum(v.players,p=>p.balance)+sum(Object.values(catalog),p=>p.treasury)),totalItems={};
