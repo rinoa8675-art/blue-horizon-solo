@@ -6,7 +6,11 @@ import {createWeatherSnapshot,weatherRegionForPosition,evaluateWeather,advanceWe
 import {mountVoyageUI} from './systems/voyage-ui.mjs';
 import {PORT_PROFILE_FIELDS,DEFAULT_PORT_CATALOG,createPortEconomy,getPortContext,getPortMarket,quotePortTrade,quotePortService,executePortAction,recordPortVoyageSegment,applyTrustedPortCapture} from './systems/port-economy.mjs';
 import {mountPortEconomyView} from './systems/port-economy-view.mjs';
+import {quoteFleetPartRepair,planFleetPartRepair} from './systems/fleet-maintenance.mjs';
+import {operationalVoyagePartModifiers} from './systems/voyage-parts.mjs';
 import {mountLocationMenu,allowedLocationActions,resolveLocationMenu} from './systems/location-menu.mjs';
+import {createResearchState,getResearchView,startResearch,researchWeatherModifiers} from './systems/research.mjs';
+import {mountResearchView} from './systems/research-view.mjs';
 import {mountTerritoryView} from './systems/territory-view.mjs';
 import {createTerritoryContest,createTerritoryResult,planTerritoryResultApplication} from './systems/territory-turns.mjs';
 import {createFleetBattle,prepareBattleFleetFromVoyage,resolveQuickNpcBattle,planFleetBattleSettlement,BATTLE_TICK_MS} from './systems/fleet-battle.mjs';
@@ -21,16 +25,18 @@ const actor='solo-captain',discoveryTarget={latitude:38.65,longitude:-9.85};let 
 const profile={mode:'solo',capacity:1,durationChoices:[7,30],worldStartDay:1,virtualDays:30,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:40},discoveryIds:['atlantic-mark',...PORT_PROFILE_FIELDS.discoveryIds],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:PORT_PROFILE_FIELDS.ports.map(p=>({...p})),shipClasses:[{id:'caravel',power:10}]};
 let battleView=null,battleStartClock=0,battleStartLocal=0,battlePaused=false,battleIdSeq=0,battleReceipts=[],quickEnded=null,battleChoosing=false;
 let npcLoot=null,pendingLoot=null,npcLootView=null;
+let researchState=null,researchPanel=null;
 let match=applyVictoryLobbyAction(createVictoryMatch(profile,{matchId:'blue-horizon-3d-test',nowMs:0}),{type:'register'},{actorId:actor,nowMs:0}),discovered=false;
 let strategy='normal',gameClock=0,lastWeatherAt=0,region=weatherRegionForPosition(state.latitude,state.longitude,{coastal:true,reefRisk:0,currentRisk:.35,nearSafeHarbor:false});
 let weather=createWeatherSnapshot({seed:'blue-horizon-voyage-11',nowMs:0,ships:[{id:'flagship',hull:100,supplies:100,resistance:.15},{id:'escort_1',hull:100,supplies:100},{id:'escort_2',hull:100,supplies:100}]});
 let battlePartsById=Object.fromEntries(weather.ships.map(ship=>[ship.id,{sailMilli:100000,steeringMilli:100000}]));
 // Harbor shelter comes only from the verified local port reducer, not from map proximity or a UI setting.
 function dockedHarbor(){const dock=portEconomy?.players[actor];return dock?.mode==='docked'&&portEconomy?.ports[dock.portId]?portEconomy.ports[dock.portId]:null;}
-function weatherContext(){const harbor=dockedHarbor();return {region:harbor?weatherRegionForPosition(harbor.anchor.latitude,harbor.anchor.longitude,{coastal:true,reefRisk:0,currentRisk:0,nearSafeHarbor:true}):region,navigation:{sailing:harbor?false:sailing,strategy:harbor?'shelter':strategy,formation:state.formation,headingRadians:state.heading,navigationSkill:0,lookout:0}};}
+function weatherContext(atMs=weather.cursorMs){const harbor=dockedHarbor();return {region:harbor?weatherRegionForPosition(harbor.anchor.latitude,harbor.anchor.longitude,{coastal:true,reefRisk:0,currentRisk:0,nearSafeHarbor:true}):region,navigation:{sailing:harbor?false:sailing,strategy:harbor?'shelter':strategy,formation:state.formation,headingRadians:state.heading,...(researchState?researchWeatherModifiers(researchState,match,{actorId:actor,nowMs:Math.max(clockMs(),atMs),effectAtMs:atMs}):{navigationSkill:0,lookout:0})}};}
 const nav=()=>weatherContext().navigation;
 // Flush the old context at a dock/depart boundary, so arrival never erases earlier sea exposure.
-function settleWeatherBoundary(){const target=clockMs(),ctx=weatherContext();let candidate=weather,step=null;for(let i=0;candidate.cursorMs<target&&i<64;i++){step=advanceWeather(candidate,{...ctx,nowMs:target,maxSegments:32});candidate=step.snapshot;}if(candidate.cursorMs!==target)throw Error('weather_boundary_incomplete');weather=candidate;lastWeatherAt=weather.cursorMs;wx=evaluateWeather(weather,{...ctx,nowMs:weather.cursorMs});publishFleetSnapshot();}
+function nextResearchBoundary(from,target){const records=researchState?.players.find(p=>p.id===actor)?.records??[];return records.reduce((end,r)=>r.finishAtMs>from&&r.finishAtMs<end?r.finishAtMs:end,target);}
+function settleWeatherBoundary(){const target=clockMs();let candidate=weather,step=null;for(let i=0;candidate.cursorMs<target&&i<64;i++){step=advanceWeather(candidate,{...weatherContext(candidate.cursorMs),nowMs:nextResearchBoundary(candidate.cursorMs,target),maxSegments:32});candidate=step.snapshot;}if(candidate.cursorMs!==target)throw Error('weather_boundary_incomplete');weather=candidate;lastWeatherAt=weather.cursorMs;wx=evaluateWeather(weather,{...weatherContext(weather.cursorMs),nowMs:weather.cursorMs});publishFleetSnapshot();}
 
 let wx=evaluateWeather(weather,{...weatherContext(),nowMs:0});
 const slowMode=()=>innerWidth<900||innerHeight<550||matchMedia('(pointer: coarse)').matches;
@@ -72,7 +78,7 @@ function snapshot(){
  return {victory:getVictoryView(match,{actorId:actor,nowMs:clockMs()}), mode:match.phase==='finished'?'finished':battleView?'combat':portEconomy?.players[actor]?.mode==='docked'?'port':sailing?'sailing':'anchored',
  position:{latitude:state.latitude,longitude:state.longitude},headingRadians:state.heading,
  speedKnots:Math.max(0,state.speed*1.33/1.852),weather:wx,forecast:forecastWeather({seed:weather.seed,slotMs:weather.slotMs,region:weatherContext().region,nowMs:weather.cursorMs,slots:4}),
- ships:status.map(x=>({...x,label:labels[x.id],supplyCapacity:100})),flagshipId:'flagship',strategy,formation:state.formation,
+ ships:status.map(x=>({...x,label:labels[x.id],supplyCapacity:100,parts:{...battlePartsById[x.id]}})),flagshipId:'flagship',strategy,formation:state.formation,
  route:{destinationName:targetName,distanceKm:greatCircleDistanceKm(state,target),bearingDeg:initialBearingDegrees(state,target),anchorStatus:assessAnchorage(landIndex,state).status,blocked:!!navWarning&&navWarning.includes('육지')},
  capabilities:{goals:landIndex?['discovery','wealth','trade_profit','naval_power']:[],goalReasons:{wealth:'지도·경제 준비 중',trade_profit:'지도·경제 준비 중',naval_power:'항구 지배 미연결'},sailing:!!landIndex&&status.some(x=>x.hull>0),steering:status.some(x=>x.hull>0),formation:true,map:!!data,location:!!portEconomy,port:!!portEconomy,combat:match.phase==='running'&&portEconomy?.players[actor]?.mode!=='docked'&&status.some(x=>x.hull>0),strategies:['normal','reef-sails','detour','anchor']}};
 }
@@ -86,6 +92,7 @@ function dispatch(a){
  match=applyVictoryLobbyAction(match,{type:'ready',ready:true},{actorId:actor,nowMs:clockMs()});
  portEconomy=createPortEconomy(match,{landIndex,motionNowMs:motionNowMs()});
  npcLoot=createNpcLootState(portEconomy,match);
+  researchState=createResearchState(match);
  publishFleetSnapshot();
  if(a.goal!=='discovery')setPortDestination('setubal');
  state.heading=initialBearingDegrees(state,target)*Math.PI/180;
@@ -146,7 +153,7 @@ function economySnapshot(){
  if(!portEconomy)return {context:null,market:null,ships:[]};
  const c=getPortContext(portEconomy,match,portCtx()),p=match.players.find(x=>x.id===actor),ep=portEconomy.players[actor];
  let market=null;if(c.portId)try{market=getPortMarket(portEconomy,match,portCtx());}catch{}
- return {context:c,market,balance:p.balance,tradeProfit:p.tradeProfit,cargoUsed:p.lots.reduce((n,x)=>n+x.qty,0),cargoCapacity:portEconomy.cargoCapacity,ships:weatherFleetStatus(weather).map(x=>({...x,label:labels[x.id]})),fatigueBps:ep.fatigueBps};
+ return {context:c,market,balance:p.balance,tradeProfit:p.tradeProfit,cargoUsed:p.lots.reduce((n,x)=>n+x.qty,0),cargoCapacity:portEconomy.cargoCapacity,ships:weatherFleetStatus(weather).map(x=>({...x,label:labels[x.id],parts:{...battlePartsById[x.id]}})),fatigueBps:ep.fatigueBps,portActionSeq:ep.seq,gameClockMs:clockMs()};
 }
 function economyDispatch(a){
  try{
@@ -154,6 +161,13 @@ function economyDispatch(a){
  if(a.type==='dock'){syncPortVoyage();return {ok:true,result:commitPort({type:'dock',seq:nextPortSeq(),portId:a.portId})};}
  if(a.type==='depart')return {ok:true,result:commitPort({type:'depart',seq:nextPortSeq()})};
  if(a.type==='quoteTrade')return {ok:true,quote:quotePortTrade(portEconomy,match,{...portCtx(),side:a.side,item:a.item,qty:a.qty})};
+ if(a.type==='quotePartRepair')return {ok:true,quote:quoteFleetPartRepair(portEconomy,match,weather,battlePartsById,{shipId:a.shipId,zone:a.zone,units:a.units},portCtx())};
+ if(a.type==='commitPartRepair'){
+  const r=planFleetPartRepair(portEconomy,match,weather,battlePartsById,a.quote,portCtx());
+  // Exact parts, service treasury, wallet ledger, and game time committed together.
+  portEconomy=r.state;match=r.victory;weather=r.weather;battlePartsById=r.partsById;gameClock=r.nextClockMs;
+  locationRevision++;return {ok:true,result:{...r.result,nextClockMs:r.nextClockMs}};
+ }
  if(a.type==='quoteService'){const q=quotePortService(portEconomy,match,weather,{...portCtx(),type:a.service,shipId:a.shipId,units:a.units});return {ok:true,quote:{...q,service:a.service}};}
  if(a.type==='commitTrade'){
  const q=a.quote;if(!['buy','sell'].includes(q?.side))return {ok:false,code:'invalid_port_command'};
@@ -174,21 +188,27 @@ function locationSnapshot(){
  return {actorId:actor,location:{id:c.portId??'at-sea',kind:port?'port':'sea',label:c.portName??'대서양 항해 중',revision:locationRevision,confirmed:true},
  ownership:c.owner&&p?{status:'owned',ownerId:actor,locationId:c.portId,revision:p.captureRevision,confirmed:true}:null,
  summary:[{label:'금화',value:e.balance},{label:'실현 교역 손익',value:e.tradeProfit},{label:'선창',value:e.cargoUsed+'/'+e.cargoCapacity}],
- capabilities:{territoryContest:cap(port&&active&&!c.owner&&weatherFleetStatus(weather).some(x=>x.hull>0),'자기 도시 또는 항해 중에는 시작할 수 없습니다.'),chart:cap(!!data),journal:cap(true),fleet:cap(true),inventory:cap(true),repair:cap(false,'선내 수리는 지원하지 않습니다. 입항 후 수리하세요.'),research:cap(false,'연구 시스템 준비 중'),rest:cap(port&&active),hiring:cap(false,'고용 시스템 준비 중'),rumours:cap(port),market:cap(port&&active),portActivities:cap(port&&active),management:cap(c.owner),holdings:cap(c.owner),taxes:cap(false,'세금 시스템 준비 중'),development:cap(false,'개발 시스템 준비 중')}};
+ capabilities:{territoryContest:cap(port&&active&&!c.owner&&weatherFleetStatus(weather).some(x=>x.hull>0),'자기 도시 또는 항해 중에는 시작할 수 없습니다.'),chart:cap(!!data),journal:cap(true),fleet:cap(true),inventory:cap(true),repair:cap(false,'선내 수리는 지원하지 않습니다. 입항 후 수리하세요.'),research:cap(active&&!!researchState,'연구는 항해 시작 후 가능합니다.'),rest:cap(port&&active),hiring:cap(false,'고용 시스템 준비 중'),rumours:cap(port),market:cap(port&&active),portActivities:cap(port&&active),management:cap(c.owner),holdings:cap(c.owner),taxes:cap(false,'세금 시스템 준비 중'),development:cap(false,'개발 시스템 준비 중')}};
 }
 function locationDispatch(a){
  const snap=locationSnapshot(),r=resolveLocationMenu(snap);
  if(!r||a.type!=='locationMenu'||a.context?.locationId!==r.locationId||a.context?.locationRevision!==r.locationRevision||!allowedLocationActions(snap).some(x=>x.id===a.action&&x.available))return {ok:false,message:'현재 위치 또는 권한을 다시 확인하세요.'};
  const e=economySnapshot();
  if(a.action==='territoryContest'){locationMenu.close();try{openTerritoryContest();return {ok:true};}catch(e){return {ok:false,message:e.message||'도시 점령전을 시작할 수 없습니다.'};}}
- if(a.action==='chart'){locationMenu.close();$('#mapPanel').hidden=false;renderWorld();return {ok:true};}
+ if(a.action==='research'){locationMenu.close();openResearch();return {ok:true};}
+  if(a.action==='chart'){locationMenu.close();$('#mapPanel').hidden=false;renderWorld();return {ok:true};}
  if(['rest','market','portActivities'].includes(a.action)){locationMenu.close();portView.open(a.action==='market'?'market':a.action==='rest'?'rest':'overview');return {ok:true};}
- if(a.action==='fleet')return {ok:true,panel:{title:'실제 함대 상태',lines:e.ships.map(s=>s.label+' · 선체 '+s.hull+'% · 보급 '+s.supplies)}};
+ if(a.action==='fleet')return {ok:true,panel:{title:'실제 함대 상태',lines:e.ships.map(s=>s.label+' · 선체 '+s.hull+'% · 보급 '+s.supplies+' · 돛 '+(s.parts.sailMilli/1000).toFixed(1)+'% · 조타 '+(s.parts.steeringMilli/1000).toFixed(1)+'%')}};
  if(a.action==='inventory')return {ok:true,panel:{title:'현재 화물',lines:['선창 '+e.cargoUsed+'/'+e.cargoCapacity,...match.players.find(x=>x.id===actor).lots.map(x=>x.item+' '+x.qty)]}};
  if(a.action==='journal')return {ok:true,panel:{title:'항해 기록',lines:travelLog.length?travelLog.slice(-8).map(x=>(x.type==='dock'?'입항 ':'출항 ')+(x.port??'')+' · '+Math.floor(x.time/3600000)+'시간') : ['아직 입항·출항 기록이 없습니다.']}};
  if(a.action==='rumours')return {ok:true,panel:{title:'실제 항구 항로 정보',lines:DEFAULT_PORT_CATALOG.filter(p=>p.id!==e.context.portId).map(p=>p.name+' · 약 '+greatCircleDistanceKm(state,p.anchor).toFixed(1)+' km')}};
  if(['management','holdings'].includes(a.action)&&e.context.owner)return {ok:true,panel:{title:'확정 점령 지역',lines:[e.context.portName,'소유권 확인됨 · 시설 및 세금은 준비 중']}};
  return {ok:false,message:'이 기능은 아직 연결되지 않았습니다.'};
+}
+function openResearch(){
+ if(researchPanel||!researchState)return;steer=0;settleWeatherBoundary();sailing=false;state.speed=0;syncPortVoyage();
+ const host=$('#research-root');host.hidden=false;$('#voyage-ui').inert=true;
+ researchPanel=mountResearchView(host,{getView:()=>getResearchView(researchState,match,portEconomy,{actorId:actor,nowMs:clockMs()}),start:command=>{const r=startResearch(researchState,match,portEconomy,command,portCtx());researchState=r.state;match=r.victory;portEconomy=r.economy;ui.update();},onClose:()=>{researchPanel.destroy();researchPanel=null;host.hidden=true;$('#voyage-ui').inert=false;ui.update();}});
 }
 // True local fleet/city outcome integration. No client-supplied owner or
 // victory points. Future multiplayer must compute this on the trusted server.
@@ -276,7 +296,7 @@ function settleBattle(ended){
  // Compute all effects before replacing authoritative local references.
  const nextClock=Math.min(match.endsAtMs,battleStartClock+plan.time.advanceVirtualMs);
  const at=Math.floor(nextClock),nextWeather={...weather,ships:plan.fleet};
- const nextWx=evaluateWeather(nextWeather,{...weatherContext(),nowMs:nextWeather.cursorMs});
+ const nextWx=evaluateWeather(nextWeather,{...weatherContext(nextWeather.cursorMs),nowMs:nextWeather.cursorMs});
  const nextReceipts=[...battleReceipts,plan.settlementKey];
  let nextMatch=advanceVictory(match,at),nextLoot=npcLoot,claim=null;
  if(nextMatch.phase==='running'){
@@ -332,15 +352,17 @@ function loop(now){
  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  if(territoryView){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(battleView){if(!battlePaused)battleView.update(dt);battleView.render();requestAnimationFrame(loop);return;}
- portModalOpen=!$('#port-economy-root .pem-panel').hidden;$('#voyage-ui').inert=portModalOpen||locationMenu.visible;
+ portModalOpen=!$('#port-economy-root .pem-panel').hidden;$('#voyage-ui').inert=portModalOpen||locationMenu.visible||!!researchPanel;
  if(battleChoosing||quickEnded||pendingLoot||portModalOpen||locationMenu.visible){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(match.phase==='running')gameClock=Math.min(match.endsAtMs,gameClock+dt*3600000);
  if(gameClock-lastWeatherAt>=900000||wx.weather.regionId!==weatherContext().region.id){
-  const step=advanceWeather(weather,{nowMs:Math.floor(gameClock),...weatherContext(),maxSegments:8});
-  weather=step.snapshot;wx=step.current;lastWeatherAt=weather.cursorMs;publishFleetSnapshot();
+  const step=advanceWeather(weather,{nowMs:nextResearchBoundary(weather.cursorMs,Math.floor(gameClock)),...weatherContext(weather.cursorMs),maxSegments:8});
+  weather=step.snapshot;wx=evaluateWeather(weather,{...weatherContext(weather.cursorMs),nowMs:weather.cursorMs});lastWeatherAt=weather.cursorMs;publishFleetSnapshot();
   if(step.travel.headingDriftRadians)state.heading+=step.travel.headingDriftRadians;
  }
- updateFleet(state,dt,steer,sailing,{speedMultiplier:wx.speedMultiplier,routeDistanceMultiplier:wx.routeDistanceMultiplier});
+ const components=operationalVoyagePartModifiers(weather.ships,battlePartsById);
+ if(!components.operationalShips){sailing=false;steer=0;state.speed=0;}
+ updateFleet(state,dt,steer,sailing,{speedMultiplier:wx.speedMultiplier*components.moveMultiplier,steeringMultiplier:components.turnMultiplier,routeDistanceMultiplier:wx.routeDistanceMultiplier});
  if(landIndex&&sailing&&now-lastRiskCheck>900){
   lastRiskCheck=now;
   const info=landIndex.classify(state),route=landIndex.checkRoute(lastWater,state);

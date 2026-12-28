@@ -6,8 +6,8 @@
 const ITEM_NAMES={spice:'향신료',cloth:'직물',salt:'소금'};
 const SERVICE_NAMES={rest:'휴식',reupply:'보급',repair:'수리'};
 const PLACE_NAMES={captain:'선장실',inn:'여관',manor:'저택'};
-const ERRORS={invalid_quantity:'수량이 적재 한도를 초과했습니다.',invalid_port_command:'거래 요청이 올바르지 않습니다.',stale_quote:'시세 또는 잔고가 바뀌었습니다. 최신 견적을 다시 확인하세요.',stale_service_quote:'보급·수리 상태가 바뀌었습니다. 견적을 다시 확인하세요.',insufficient_gold:'금화가 부족합니다.',cargo_full:'선창 여유가 부족합니다.',insufficient_cargo:'보유 물량이 부족합니다.',market_stock_unavailable:'항구 재고가 부족합니다.',market_funds_unavailable:'상인의 금화가 부족합니다.',docked_port_required:'입항한 항구에서 이용할 수 있습니다.',arrival_range_or_water_required:'입항 가능 위치에서 완전히 정지하세요.',nothing_to_recover:'회복할 항목이 없습니다.',disabled_ship_requires_separate_recovery:'침몰·운항 불능 함선은 별도 복구가 필요합니다.',ship_not_owned:'해당 함선을 이용할 수 없습니다.',match_not_running:'게임이 종료되었거나 아직 시작하지 않았습니다.',navigation_sync_required:'항해 위치를 확인 중입니다.',land_map_unavailable:'지도 검증을 준비 중입니다.'};
-const allowedSections=['overview','market','rest','reupply','repair','region'];
+const ERRORS={stale_part_repair_quote:'부품 상태·잔액이 바뀌었습니다. 다시 견적을 확인하세요.',part_repair_world_deadline:'남은 게임 시간이 부족합니다.',invalid_part_repair:'부품 수리 요청이 올바르지 않습니다.',invalid_voyage_parts:'부품 상태를 확인할 수 없습니다.',invalid_quantity:'수량이 적재 한도를 초과했습니다.',invalid_port_command:'거래 요청이 올바르지 않습니다.',stale_quote:'시세 또는 잔고가 바뀌었습니다. 최신 견적을 다시 확인하세요.',stale_service_quote:'보급·수리 상태가 바뀌었습니다. 견적을 다시 확인하세요.',insufficient_gold:'금화가 부족합니다.',cargo_full:'선창 여유가 부족합니다.',insufficient_cargo:'보유 물량이 부족합니다.',market_stock_unavailable:'항구 재고가 부족합니다.',market_funds_unavailable:'상인의 금화가 부족합니다.',docked_port_required:'입항한 항구에서 이용할 수 있습니다.',arrival_range_or_water_required:'입항 가능 위치에서 완전히 정지하세요.',nothing_to_recover:'회복할 항목이 없습니다.',disabled_ship_requires_separate_recovery:'침몰·운항 불능 함선은 별도 복구가 필요합니다.',ship_not_owned:'해당 함선을 이용할 수 없습니다.',match_not_running:'게임이 종료되었거나 아직 시작하지 않았습니다.',navigation_sync_required:'항해 위치를 확인 중입니다.',land_map_unavailable:'지도 검증을 준비 중입니다.'};
+const allowedSections=['overview','market','rest','reupply','repair','parts','region'];
 const safeNum=x=>typeof x==='number'&&Number.isFinite(x);
 const int=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
 const fmt=x=>safeNum(x)?Math.floor(x).toLocaleString('ko-KR'):'—';
@@ -19,7 +19,7 @@ function node(doc,tag,cls,text){const e=doc.createElement(tag);if(cls)e.classNam
 // Original line pictograms; adjacent text remains the accessible button name.
 const pemIconPaths={"map":"M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2Z M9 3v15 M15 6v15","market":"M4 9h16l-2-5H6Z M5 9v12h14V9 M8 21v-7h5v7 M15 14h2","rest":"M3 19V7 M3 14h18v5 M3 17h18 M8 14v-3a3 3 0 0 1 6 0v3 M14 11h4a3 3 0 0 1 3 3","inventory":"M3 8l9-5 9 5v12H3Z M3 8l9 5 9-5 M12 13v7 M8 5l9 5","repair":"M4 20l8-8 M13 3a6 6 0 0 0-5 7l-5 5 4 4 5-5a6 6 0 0 0 7-5l-4 1-3-3Z","management":"M4 21h16 M6 21V9l6-5 6 5v12 M9 12h6 M10 16h4v5 M12 4V2","close":"M6 6l12 12 M18 6L6 18","sail":"M12 3v15 M11 4L4 16h7 M14 6l6 10h-6 M3 19l3 2h12l3-2","quote":"M5 4h14v16H5Z M8 8h8 M8 12h6 M8 16h4","check":"M4 12l5 5L20 6","arrow":"M9 6l6 6-6 6","anchor":"M12 5v15 M8 7h8 M4 12v3c0 3 4 5 8 5s8-2 8-5v-3 M4 12l-2 2 M20 12l2 2 M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4Z","wealth":"M5 7c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7-1-7-3Z M5 7v5c0 2 3 3 7 3s7-1 7-3V7 M5 12v5c0 2 3 3 7 3s7-1 7-3v-5","trade_profit":"M4 7h15 M15 3l4 4-4 4 M20 17H5 M9 13l-4 4 4 4","cargo":"M3 8l9-5 9 5v12H3Z M3 8l9 5 9-5 M12 13v7 M8 5l9 5","battery":"M3 7h16v10H3Z M19 10h2v4h-2 M6 10h3 M6 14h3"};
 function pemIcon(id,cls='pem-icon',doc=document){const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class',cls);svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const p=doc.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',pemIconPaths[id]||pemIconPaths.arrow);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.65');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.append(p);return svg}
-const pemRoles={close:'close','tab-overview':'map','tab-market':'market','tab-rest':'rest','tab-reupply':'inventory','tab-repair':'repair','tab-region':'management',depart:'sail','trade-quote-button':'quote','trade-commit':'check','service-quote-button':'quote','service-commit':'check'};
+const pemRoles={close:'close','tab-overview':'map','tab-market':'market','tab-rest':'rest','tab-reupply':'inventory','tab-repair':'repair','tab-parts':'repair','tab-region':'management',depart:'sail','trade-quote-button':'quote','trade-commit':'check','service-quote-button':'quote','service-commit':'check'};
 const btn=(doc,text,role)=>{const b=node(doc,'button','pem-btn');b.type='button';if(role)b.dataset.role=role;b.append(pemIcon(pemRoles[role]||(role?.startsWith('dock')?'anchor':'arrow'),'pem-icon',doc),node(doc,'span','pem-btn-label',text));return b;};
 function label(doc,text,control){const e=node(doc,'label','pem-label');e.append(node(doc,'span','',text),control);return e;}
 function show(e,v){e.hidden=!v;}
@@ -42,7 +42,7 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
   const metricLabel=node(doc,'span','pem-metric-label',labelText);metricLabel.prepend(pemIcon(({balance:'wealth',profit:'trade_profit',cargo:'cargo',fatigue:'battery'})[key],'pem-metric-icon',doc));box.append(metricLabel,v);metrics.append(box);metricVals[key]=v;
  }
  const tabs=node(doc,'nav','pem-tabs'),tabButtons={};
- for(const [id,text] of [['overview','위치'],['market','시장'],['rest','휴식'],['reupply','보급'],['repair','수리'],['region','점령지']]){
+ for(const [id,text] of [['overview','위치'],['market','시장'],['rest','휴식'],['reupply','보급'],['repair','선체 수리'],['parts','부품 수리'],['region','점령지']]){
   const b=btn(doc,text,'tab-'+id);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>open(id));tabs.append(b);tabButtons[id]=b;
  }
  const status=node(doc,'p','pem-status');status.dataset.role='status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
@@ -61,10 +61,17 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
  const svcShip=label(doc,'함선',ship),svcUnits=label(doc,'수량 / 회복량',units),svcForm=node(doc,'div','pem-form');svcForm.append(svcShip,svcUnits);
  const svcText=node(doc,'p','pem-quote-text','실제 비용 견적을 확인하세요.');svcText.dataset.role='service-quote';const svcQuoteBtn=btn(doc,'비용 확인','service-quote-button'),svcCommit=btn(doc,'실행','service-commit');svcCommit.classList.add('pem-primary');
  const svcBox=node(doc,'div','pem-quote');svcBox.append(svcText,svcQuoteBtn,svcCommit);servicePane.append(svcTitle,svcDesc,svcForm);
+ const partPane=node(doc,'section','pem-section pem-part-pane'),partTitle=node(doc,'h3','','부품 수리'),partList=node(doc,'div','pem-market-list pem-parts-list'),partShip=doc.createElement('select'),partZone=doc.createElement('select'),partUnits=doc.createElement('input');
+ partShip.dataset.role='part-ship';partZone.dataset.role='part-zone';partUnits.dataset.role='part-units';partUnits.type='number';partUnits.min='1';partUnits.max='100';partUnits.step='1';partUnits.inputMode='numeric';partUnits.value='10';
+ for(const [id,name] of [['sail','돛'],['steering','조타']]){const opt=node(doc,'option','',name);opt.value=id;partZone.append(opt);}
+ const partForm=node(doc,'div','pem-form pem-parts-form');partForm.append(label(doc,'함선',partShip),label(doc,'부품',partZone),label(doc,'수리 요청량(%)',partUnits));
+ partPane.append(partTitle,partList,partForm,node(doc,'p','pem-note','부품 수리만 적용되며 선체 회복은 별도 선체 수리에서 진행합니다.'));
+ const partBox=node(doc,'div','pem-quote'),partText=node(doc,'p','pem-quote-text','부품 상태와 실제 비용·시간 견적을 확인하세요.');partText.dataset.role='part-quote';
+ const partQuoteBtn=btn(doc,'비용·시간 확인','part-quote-button'),partCommit=btn(doc,'수리 확정','part-commit');partCommit.classList.add('pem-primary');partBox.append(partText,partQuoteBtn,partCommit);
  const regionPane=node(doc,'section','pem-section'),regionText=node(doc,'p','pem-description');regionText.dataset.role='region-overview';regionPane.append(regionText);
  const foot=node(doc,'p','pem-note','가상의 게임 금화·시장입니다. 시세와 보유량은 실제 게임 상태로 검증되며 시세가 바뀌면 다시 견적을 요청해야 합니다.');
- const content=node(doc,'div','pem-content');content.append(overview,marketPane,servicePane,regionPane,foot);const actions=node(doc,'div','pem-actions');actions.append(quoteBox,svcBox);panel.append(header,metrics,tabs,status,content,actions);container.append(panel);
- let section='overview',tradeQuote=null,serviceQuote=null,busy=false,opener=null,dead=false,snapshot=null,rowKey='',dockKey='',shipKey='',itemKey='',notice='',noticeError=false;
+ const content=node(doc,'div','pem-content');content.append(overview,marketPane,servicePane,partPane,regionPane,foot);const actions=node(doc,'div','pem-actions');actions.append(quoteBox,svcBox,partBox);panel.append(header,metrics,tabs,status,content,actions);container.append(panel);
+ let section='overview',tradeQuote=null,serviceQuote=null,partQuote=null,partKey='',partShipKey='',busy=false,opener=null,dead=false,snapshot=null,rowKey='',dockKey='',shipKey='',itemKey='',notice='',noticeError=false;
  function read(){
   try{const s=adapter.getSnapshot();return plain(s)&&plain(s.context)?s:null;}catch{return null;}
  }
@@ -72,13 +79,16 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
  const atPort=()=>['inn','manor'].includes(snapshot?.context?.place);
  const marketGood=()=>snapshot?.market?.goods?.find(x=>x.id===item.value);
  const selectedShip=()=>snapshot?.ships?.find(x=>x.id===ship.value);
- function allowSection(s,c){if(s==='overview')return true;if(s==='region')return c?.place==='manor'&&c.owner===true&&available('region_overview',c);return ['inn','manor'].includes(c?.place)&&available(s,c);}
+ function allowSection(s,c){if(s==='overview')return true;if(s==='region')return c?.place==='manor'&&c.owner===true&&available('region_overview',c);if(s==='parts')return ['inn','manor'].includes(c?.place)&&available('repair',c);return ['inn','manor'].includes(c?.place)&&available(s,c);}
  function setStatus(text='',error=false){notice=String(text);noticeError=error;status.textContent=notice;status.classList.toggle('pem-error',error);show(status,!!notice);}
  function describeError(e){const code=e?.code??e?.error?.code??'';return ERRORS[code]??(typeof e?.message==='string'?e.message:'요청이 거절되었습니다.');}
  function setOptions(select,items,key,name,keep=select.value){const values=items.filter(x=>plain(x)&&typeof x[key]==='string');select.replaceChildren();for(const x of values){const o=node(doc,'option','',name(x));o.value=x[key];select.append(o);}if(values.some(x=>x[key]===keep))select.value=keep;}
  function clearTrade(){tradeQuote=null;quoteText.textContent='수량을 선택하고 실제 견적을 확인하세요.';}
  function clearService(){serviceQuote=null;svcText.textContent='실제 비용 견적을 확인하세요.';}
- function invalidate(){clearTrade();clearService();}
+ function clearPart(){partQuote=null;partText.textContent='부품 상태와 실제 비용·시간 견적을 확인하세요.';}
+ function invalidate(){clearTrade();clearService();clearPart();}
+ const partCondition=(selected,zone)=>zone==='sail'?selected?.parts?.sailMilli:zone==='steering'?selected?.parts?.steeringMilli:null;
+ const partValid=(q,id,zone,n)=>plain(q)&&Object.keys(q).length===10&&q.shipId===id&&q.zone===zone&&q.units===n&&typeof q.portId==='string'&&int(q.expectedPartMilli,0,99999)&&int(q.expectedLedgerRevision,0,Number.MAX_SAFE_INTEGER)&&int(q.expectedPortActionSeq,0,Number.MAX_SAFE_INTEGER)&&int(q.restoredMilli,1,100000)&&int(q.cost,1,1e12)&&int(q.durationMs,1,Number.MAX_SAFE_INTEGER);
  function refresh(){
   if(dead||panel.hidden)return;snapshot=read();
   const c=snapshot?.context,market=snapshot?.market;
@@ -92,7 +102,7 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
   metricVals.fatigue.textContent=safeNum(snapshot?.fatigueBps)?(snapshot.fatigueBps/100).toFixed(1)+'%':'—';
   if(!allowSection(section,c)){section='overview';invalidate();}
   for(const [key,b] of Object.entries(tabButtons)){const ok=allowSection(key,c);b.disabled=!ok||busy;b.classList.toggle('pem-active',key===section);b.setAttribute('aria-pressed',String(key===section));}
-  show(overview,section==='overview');show(marketPane,section==='market');show(servicePane,['rest','reupply','repair'].includes(section));show(regionPane,section==='region');show(quoteBox,section==='market');show(svcBox,['rest','reupply','repair'].includes(section));show(actions,['market','rest','reupply','repair'].includes(section));
+  show(overview,section==='overview');show(marketPane,section==='market');show(servicePane,['rest','reupply','repair'].includes(section));show(partPane,section==='parts');show(regionPane,section==='region');show(quoteBox,section==='market');show(svcBox,['rest','reupply','repair'].includes(section));show(partBox,section==='parts');show(actions,['market','rest','reupply','repair','parts'].includes(section));
   const candidates=Array.isArray(c?.dockCandidates)?c.dockCandidates:[];
   overDesc.textContent=!c?'게임을 시작하고 지도 상태가 준비되면 항해 경제를 이용할 수 있습니다.':c.reason?'현재 위치를 검증 중입니다. 이동 또는 정박 상태를 확인하세요.':c.readOnly?'현재 경기가 종료되었거나 아직 시작하지 않았습니다.':c.place==='captain'?'해상에서는 선장실을 이용합니다. 항구의 입항 범위에서 완전히 정지해야 입항할 수 있습니다.':c.place==='manor'?'확정 점령 결과를 확인한 저택입니다. 시장과 항구 서비스, 점령지 개요를 이용할 수 있습니다.':'입항한 항구의 여관입니다. 시장, 휴식, 보급 및 수리를 이용할 수 있습니다.';
   const nextDockKey=JSON.stringify(candidates.map(x=>[x.id,x.name,x.distanceKm]));
@@ -110,6 +120,21 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
   const nextItems=JSON.stringify(goods.map(g=>g.id));if(nextItems!==itemKey){itemKey=nextItems;setOptions(item,goods,'id',x=>nameItem(x.id));clearTrade();}
   const ships=Array.isArray(snapshot?.ships)?snapshot.ships:[];
   const nextShips=JSON.stringify(ships.map(x=>x.id));if(nextShips!==shipKey){shipKey=nextShips;setOptions(ship,ships,'id',x=>x.label??x.id);clearService();}
+  const nextPartShips=JSON.stringify(ships.map(x=>[x.id,x.hull,x.parts]));
+  if(nextPartShips!==partKey){partKey=nextPartShips;partList.replaceChildren();for(const x of ships){
+   const row=node(doc,'div','pem-row'),desc=node(doc,'div','pem-row-title'),vals=node(doc,'div','pem-row-values');
+   row.dataset.partShip=x.id;desc.append(node(doc,'strong','',x.label??x.id),node(doc,'small','',x.hull>0?'선체 '+fmt(x.hull)+'%':'침몰·운항 불능'));
+   for(const [z,n] of [['sail','돛'],['steering','조타']]){const v=partCondition(x,z),stat=node(doc,'span','',n+' '+(int(v,0,100000)?fmtUnit(v/1000)+'%':'—'));stat.dataset.partCondition=z;stat.dataset.milli=String(v??'');vals.append(stat);}
+   row.append(desc,vals);partList.append(row);
+  }}
+  const operational=ships.filter(x=>x.hull>0&&!x.disabled&&int(partCondition(x,'sail'),0,100000)&&int(partCondition(x,'steering'),0,100000));
+  const partKeys=JSON.stringify(operational.map(x=>x.id));if(partShipKey!==partKeys){partShipKey=partKeys;setOptions(partShip,operational,'id',x=>x.label??x.id);clearPart();}
+  const chosenPartShip=operational.find(x=>x.id===partShip.value),chosenCondition=partCondition(chosenPartShip,partZone.value),pn=Number(partUnits.value);
+  const partInput=section==='parts'&&atPort()&&available('repair',c)&&!!chosenPartShip&&int(chosenCondition,0,99999)&&int(pn,1,100);
+  if(partQuote&&(!partValid(partQuote,partShip.value,partZone.value,pn)||partQuote.portId!==c?.portId||partQuote.expectedPartMilli!==chosenCondition||partQuote.expectedLedgerRevision!==market?.ledgerRevision||partQuote.expectedPortActionSeq!==snapshot?.portActionSeq)){clearPart();if(section==='parts')setStatus('부품 상태가 바뀌었습니다. 다시 견적을 확인하세요.',true);}
+  let partReason='';if(partQuote){const q=partQuote;if(safeNum(balance)&&q.cost>balance)partReason='금화 부족';partText.textContent=(q.zone==='sail'?'돛':'조타')+' '+fmtUnit(q.restoredMilli/1000)+'% 회복 · '+fmt(q.cost)+' 금화 · 게임 시간 '+fmtUnit(q.durationMs/60000)+'분'+(partReason?' · '+partReason:'');}
+  for(const input of [partShip,partZone,partUnits])input.disabled=busy||section!=='parts'||!atPort();
+  partQuoteBtn.disabled=busy||!partInput;partCommit.disabled=busy||!partInput||!partQuote||!!partReason;
   const g=marketGood(),qtyN=Number(qty.value);
   if(tradeQuote&&(!quoteTradeValid(tradeQuote,side.value,item.value,qtyN)||tradeQuote.expectedRevision!==g?.revision||tradeQuote.expectedLedgerRevision!==market?.ledgerRevision)){
    clearTrade();setStatus('거래 상태가 변경되었습니다. 최신 견적을 다시 확인하세요.',true);
@@ -161,6 +186,9 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
  depart.addEventListener('click',()=>doSimple({type:'depart'},'출항 결과'));
  for(const el of [side,item,qty])el.addEventListener('input',()=>{clearTrade();setStatus('');refresh();});
  for(const el of [ship,units])el.addEventListener('input',()=>{clearService();setStatus('');refresh();});
+ for(const el of [partShip,partZone,partUnits])el.addEventListener('input',()=>{clearPart();setStatus('');refresh();});
+ partQuoteBtn.addEventListener('click',()=>{const shipId=partShip.value,zone=partZone.value,n=Number(partUnits.value);clearPart();request({type:'quotePartRepair',shipId,zone,units:n},r=>{if(!partValid(r.quote,shipId,zone,n)){setStatus('게임의 부품 견적을 확인하지 못했습니다.',true);return;}partQuote=structuredClone(r.quote);setStatus('실제 금화·시간 견적 확인. 수리 확정 전 내용을 확인하세요.');});});
+ partCommit.addEventListener('click',()=>{if(!partQuote)return;const q=structuredClone(partQuote);request({type:'commitPartRepair',quote:q},r=>{clearPart();const observed=read(),actual=observed?.ships?.find(x=>x.id===q.shipId),ok=plain(r.result)&&r.result.cost===q.cost&&r.result.durationMs===q.durationMs&&observed?.balance===r.result.balance&&observed?.gameClockMs===r.result.nextClockMs&&partCondition(actual,q.zone)===r.result.partMilli&&r.result.partMilli===q.expectedPartMilli+q.restoredMilli;setStatus(ok?('부품 수리 완료 · '+fmt(q.cost)+' 금화 / '+fmtUnit(q.durationMs/60000)+'분'):'최신 부품 상태를 확인하지 못했습니다.',!ok);});});
  tradeQuoteBtn.addEventListener('click',()=>{
   const qSide=side.value,qItem=item.value,qQty=Number(qty.value);if(!inputsValid(qSide,qItem,qQty))return;clearTrade();
   request({type:'quoteTrade',side:qSide,item:qItem,qty:qQty},r=>{if(!quoteTradeValid(r.quote,qSide,qItem,qQty)){setStatus('게임의 거래 견적을 확인하지 못했습니다.',true);return;}tradeQuote=structuredClone(r.quote);setStatus('실제 견적 확인. 실행 전에 총액을 확인하세요.');});
