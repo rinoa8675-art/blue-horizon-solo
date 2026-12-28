@@ -39,3 +39,5 @@
 /* Isolate the atlas header from the original game's global header rule. */
 .bwd-overlay .bwd-header{position:relative;inset:auto;align-items:center;background:transparent;text-shadow:none}
 @media(max-width:600px) and (orientation:portrait){.bwd-overlay .bwd-header{position:sticky;top:0;background:#173642}}
+
+.bwd-find{display:flex;gap:6px;min-width:0}.bwd-search,.bwd-region{min-height:44px;min-width:0;border:1px solid #77949772;border-radius:6px;background:#17333e;color:#eef4ef;padding:7px;font:inherit}.bwd-search{flex:1}.bwd-region{max-width:45%}.bwd-filters{flex-wrap:wrap}.bwd-filter{min-width:44px}

@@ -424,7 +424,7 @@ function restoreCloudCheckpoint(value){
  const portTarget=catalog().find(p=>greatCircleDistanceKm(p.anchor,target)<.000001);targetName=portTarget?portTarget.name+' 항구 (게임 목적지)':'대서양 표지 (발견 목표)';
  sailing=false;steer=0;state.speed=0;lastWeatherAt=weather.cursorMs;last=performance.now();wx=evaluateWeather(weather,{...weatherContext(weather.cursorMs),nowMs:weather.cursorMs});navWarning='서버 저장에서 항해를 복원했습니다.';ui.update();renderWorld();
 }
-let worldVisualActive=false,worldVisualBackup=null,worldControls=null,worldMap3d=null,worldAutoRefreshKey='';
+let worldVisualActive=false,worldVisualBackup=null,worldControls=null,worldMap3d=null,worldVisiblePorts=[],worldAutoRefreshKey='';
 const worldDisplay=createWorldVoyageDisplay({catalog:WORLD_PORT_CATALOG,routes:WORLD_ROUTES});
 function setWorldVisualMode(active){
  if(active&&!worldVisualActive){worldVisualBackup={fleetPosition:fleet.position.clone(),fleetRotation:fleet.rotation.clone(),fleetVisible:fleet.visible,portPosition:port.position.clone(),terrainPosition:terrain.position.clone(),terrainScale:terrain.scale.clone(),genericVisible:genericPort.visible,harborVisible:harborDetail.group.visible,fogDensity:scene.fog.density,cameraPosition:camera.position.clone(),cameraQuaternion:camera.quaternion.clone(),portVisible:port.visible,terrainVisible:terrain.visible,ships:ships.map(s=>({position:s.position.clone(),rotation:s.rotation.clone(),visible:s.visible}))};$('#voyage-ui').hidden=true;}
@@ -440,11 +440,11 @@ function renderWorldVoyage(now){
  const offsets=formationOffsets('line');ships[0].position.set(0,0,0);ships[1].position.set(offsets[0][0],0,offsets[0][1]);ships[2].position.set(offsets[1][0],0,offsets[1][1]);ships.forEach(s=>{s.visible=true;s.rotation.set(0,0,0)});port.visible=false;terrain.visible=false;
  if(frame.phase==='confirmed-port'){const visual=selectHarborVisual(frame.position,WORLD_PORT_CATALOG,frame.port);if(visual){port.visible=terrain.visible=true;genericPort.visible=!visual.detail;harborDetail.group.visible=!!visual.detail;port.position.set(visual.x,0,visual.z);terrain.position.set(visual.terrainX,visual.detail?-14:-7,visual.terrainZ);terrain.scale.set(visual.detail?130:200,visual.detail?23:33,visual.detail?55:65);}}
  const t=now/1000;ocean.setCoast(null);ocean.update(t,{center:[fleet.position.x,fleet.position.z],seaState:1});ocean.setWakes([]);scene.fog.density=.0035;camera.position.set(fleet.position.x+26,20,42);camera.lookAt(fleet.position.x,4,-7);renderer.render(scene,camera);
- if(data){if(!worldMap3d)worldMap3d=createWorldVoyageMap3D(THREE,data);worldMap3d.update(frame);worldMap3d.render(renderer,innerWidth,innerHeight);}
+ if(data){if(!worldMap3d){worldMap3d=createWorldVoyageMap3D(THREE,data);worldMap3d.setPorts(worldVisiblePorts);}worldMap3d.update(frame);worldMap3d.render(renderer,innerWidth,innerHeight);}
 }
 if(window.parent!==window&&typeof window.createFableMeldBridge==='function'){
  const worldBridge=new WorldBridge({window,onState:s=>worldControls?.connection(s)});
- worldControls=mountWorldCampaign({bridge:worldBridge,catalog:WORLD_PORT_CATALOG,onModal:value=>{cloudModal=value;steer=0;},onVisualState:v=>worldDisplay.update(v),onVisualMode:setWorldVisualMode});
+ worldControls=mountWorldCampaign({bridge:worldBridge,catalog:WORLD_PORT_CATALOG,onModal:value=>{cloudModal=value;steer=0;},onVisualState:v=>worldDisplay.update(v),onVisualMode:setWorldVisualMode,onPortDirectory:ports=>{worldVisiblePorts=ports;if(worldMap3d)worldMap3d.setPorts(ports)}});
  const bridge=window.createFableMeldBridge(()=>cloudControls?.update());
  cloudControls=mountSoloCloudUI({bridge,getContext:()=>saveContext(),getOtherContext:()=>saveContext(extendedWorld?'classic':'extended'),getMode:()=>extendedWorld?'extended':'classic',isSupported:()=>true,getPhase:()=>match.phase,capture:captureCloudCheckpoint,restore:restoreCloudCheckpoint,isSafe:safeCheckpoint,onModal:value=>{cloudModal=value;steer=0;},onBusy:value=>{cloudBusy=value;steer=0;}});
  cloudControls.update();
