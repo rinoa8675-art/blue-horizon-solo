@@ -28,3 +28,30 @@ test('bounded decompression rejects tiny compressed oversized body and CAS posit
  const {deflateSync}=await import('node:zlib');const bomb=deflateSync(Buffer.alloc(MAX_CHECKPOINT_BYTES+1,65)).toString('base64');assert.ok(bomb.length<BRIDGE_SAVE_LIMIT);await assert.rejects(()=>decodeSoloCheckpoint({schema:'blue-horizon/solo',version:1,codec:'deflate-base64',payload:bomb},context),/checkpoint_size_limit/);
  const s=make(replayableFixture()),bridge=memoryBridge(true),a=createSoloCloudSave({bridge,context,casEnabled:true});await a.load();assert.equal((await a.save(s)).atomicCAS,true);assert.equal(bridge.getRow().revision,1);assert.deepEqual(bridge.sends.find(x=>x.op==='save').payload.expectedRevision,0);const b=createSoloCloudSave({bridge,context,casEnabled:true});assert.deepEqual((await b.load()).checkpoint,s);b.acceptLoaded({mode:'restored'});assert.equal((await b.save(s)).atomicCAS,true);assert.equal(bridge.getRow().revision,2);assert.deepEqual(bridge.sends.filter(x=>x.op==='save').at(-1).payload.expectedRevision,1);
 });
+
+// Distinct campaign schemas share the platform's one slot; legacy classic data is migrated only on explicit save.
+test('expanded campaign checkpoint, classic migration and two-way slot isolation',async()=>{
+ const {WORLD_PORT_CATALOG,mergeWorldVictoryProfile,SUGGESTED_SOLO_TARGETS}=await import('./world-progression.mjs');
+ const expandedProfile=mergeWorldVictoryProfile({...profile,durationChoices:[30]},{soloTargets:SUGGESTED_SOLO_TARGETS[30]});
+ const expandedContext={actorId,mode:'extended',expectedMatchId:'blue-horizon-world-campaign',expectedProfile:expandedProfile,landIndex:ix};
+ const f=fixture();let match=createVictoryMatch(expandedProfile,{matchId:expandedContext.expectedMatchId,nowMs:0});
+ for(const a of [{type:'register'},{type:'vote',goal:'wealth',durationDays:30},{type:'ready',ready:true}])match=applyVictoryLobbyAction(match,a,{actorId,nowMs:0});
+ f.match=match;f.portEconomy=createPortEconomy(match,{landIndex:ix,ports:WORLD_PORT_CATALOG});f.npcLoot=createNpcLootState(f.portEconomy,match);f.researchState=createResearchState(match);f.nav.target={...WORLD_PORT_CATALOG[0].anchor};fleet(f);
+ port(f,'dock',{portId:'lisbon'});buy(f,'spice',2);const research=startResearch(f.researchState,f.match,f.portEconomy,{techId:'sail_trim',expectedRevision:0,expectedLedgerRevision:f.match.players[0].ledgerRevision,expectedGold:120,commandId:'research-world-1'},ctx(f));f.researchState=research.state;f.match=research.victory;f.portEconomy=research.economy;advance(f,123456.125);
+ const world=createSoloCheckpoint(f,expandedContext,boundary), classic=make(replayableFixture());
+ assert.equal(world.schema,'blue-horizon/extended-solo');assert.throws(()=>validateSoloCheckpoint(world,context),/unsupported_checkpoint/);
+ const bridge=memoryBridge(),old=createSoloCloudSave({bridge,context});await old.load();await old.save(classic);
+ const legacy=bridge.getRow().data;const extended=createSoloCloudSave({bridge,context:expandedContext,otherContext:context,minSaveIntervalMs:5000});assert.equal((await extended.load()).kind,'empty');assert.deepEqual(bridge.getRow().data,legacy);
+ await extended.save(world);assert.equal(bridge.getRow().data.schema,'blue-horizon/campaign-saves');assert.deepEqual(await decodeSoloCheckpoint(bridge.getRow().data.classic,context),classic);
+ const classicReader=createSoloCloudSave({bridge,context,otherContext:expandedContext});const c=await classicReader.load();assert.deepEqual(c.checkpoint,classic);classicReader.acceptLoaded({mode:'restored'});
+ const extendedReader=createSoloCloudSave({bridge,context:expandedContext,otherContext:context});const e=await extendedReader.load();assert.deepEqual(e.checkpoint,world);assert.equal(e.checkpoint.researchState.players[0].records[0].techId,'sail_trim');assert.equal(e.checkpoint.portEconomy.players[actorId].portId,'lisbon');
+ extendedReader.acceptLoaded({mode:'restored'});bridge.setRow({...bridge.getRow(),updatedAt:999});await assert.rejects(()=>extendedReader.save(world),/cloud_save_conflict/);
+ const unsupported=createSoloCloudSave({bridge,context});await assert.rejects(()=>unsupported.load(),/checkpoint_envelope_invalid/);assert.equal(unsupported.status().accepted,false);
+});
+
+test('shared-slot rejects unknown or corrupt sibling without overwriting',async()=>{
+ const {WORLD_PORT_CATALOG,mergeWorldVictoryProfile,SUGGESTED_SOLO_TARGETS}=await import('./world-progression.mjs');
+ const otherContext={actorId,mode:'extended',expectedMatchId:'blue-horizon-world-campaign',expectedProfile:mergeWorldVictoryProfile({...profile,durationChoices:[30]},{soloTargets:SUGGESTED_SOLO_TARGETS[30]}),landIndex:ix};
+ const bridge=memoryBridge(),original={schema:'blue-horizon/campaign-saves',version:1,classic:null,extended:{schema:'bad'}};bridge.setRow({data:original,updatedAt:1});
+ const client=createSoloCloudSave({bridge,context,otherContext});await assert.rejects(()=>client.load(),/checkpoint_envelope_invalid/);await assert.rejects(()=>client.save(make(fixture())),/load_or_restore_required/);assert.deepEqual(bridge.getRow().data,original);
+});
