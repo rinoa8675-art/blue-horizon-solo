@@ -27,7 +27,7 @@ export class WorldBridge {
   #receivePort(data) {
     if (!data || typeof data !== 'object') return;
     if (data.type === 'fablemeld:world-closed') { this.#reset('World connection closed'); this.#onState({ready:false, reason:'world-closed'}); return; }
-    if (data.type === 'fablemeld:world-ready' && Number.isSafeInteger(data.room) && data.room > 0 && data.maxPlayers === 8) {
+    if (data.type === 'fablemeld:world-ready' && Number.isSafeInteger(data.room) && data.room > 0 && data.room <= 8 && data.maxPlayers === 8) {
       if (!this.#ready) { this.#reset('World connection changed'); this.#ready = true; this.#onState({ready:true, room:data.room, needsStatusRefresh:true}); }
       return;
     }
