@@ -2,7 +2,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import {initialFleet,updateFleet,formationOffsets} from './simulation.mjs';
 const $=s=>document.querySelector(s),canvas=$('#scene'),world=$('#world');let data=null,sailing=false,steer=0;
 const state=initialFleet();
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){$('#hint').textContent='이 브라우저에서 3D 화면을 시작하지 못했습니다.';$('#status').textContent='WebGL 사용 불가';$('#notice').textContent='3D 지원 브라우저와 그래픽 가속 상태를 확인해 주세요.';throw e;}renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#a7c7cb');scene.fog=new THREE.FogExp2('#a0b9b7',.0035);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.3,1500);camera.position.set(26,20,42);
 scene.add(new THREE.HemisphereLight('#edf0db','#183b4d',2.0));const sun=new THREE.DirectionalLight('#ffe3aa',2.7);sun.position.set(-90,140,-90);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-80;sun.shadow.camera.right=80;sun.shadow.camera.top=80;sun.shadow.camera.bottom=-80;scene.add(sun);
