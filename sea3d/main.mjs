@@ -28,12 +28,15 @@ import {mountWorldDestinationView} from './systems/world-destination-view.mjs';
 import {loadGlobalAtlas} from './systems/global-atlas.mjs';
 import {prepareGlobalCampaign,globalLocalLobby,globalVoyagePlan,globalAdjacentRoutes,globalShipPreview,GLOBAL_MOTION_CLOCK_RATE} from './systems/global-campaign.mjs';
 import {mountGlobalModeControls,mountGlobalRoutePicker,mountGlobalShipPreview} from './systems/global-mode-view.mjs';
+import {createGlobalShipyardState,getGlobalShipyardView,quoteGlobalShipyard,commitGlobalShipyard} from './systems/global-shipyard.mjs';
+import {mountGlobalShipyard} from './systems/global-shipyard-view.mjs';
+import {loadJoseonModel,disposeModel} from './systems/joseon-model.mjs';
 const $=s=>document.querySelector(s),canvas=$('#scene'),world=$('#world');let data=null,landIndex=null,sailing=false,steer=0,navWarning='',lastRiskCheck=0;
 const state=initialFleet(),start={latitude:state.latitude,longitude:state.longitude};let lastWater={...start};
 const actor='solo-captain',discoveryTarget={latitude:38.65,longitude:-9.85};let target={...discoveryTarget},targetName='대서양 표식 (가상 발견 목표)',portEconomy=null,locationRevision=0,portModalOpen=false,travelLog=[],territoryView=null,territorySeq=0,territoryReceipts=[],territoryActive=null;
 const profile={mode:'solo',capacity:1,durationChoices:[7,30],worldStartDay:1,virtualDays:30,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:40},discoveryIds:['atlantic-mark',...PORT_PROFILE_FIELDS.discoveryIds],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:PORT_PROFILE_FIELDS.ports.map(p=>({...p})),shipClasses:[{id:'caravel',power:10}]};
 let extendedWorld=false,atlasView=null,activeRoute=null,routeAuto=false,routeIndex=0;
-let globalWorld=false,globalCampaign=null,globalLoading=false,globalAtlas=null,globalShipCatalog=null,globalShipView=null;
+let globalWorld=false,globalCampaign=null,globalLoading=false,globalAtlas=null,globalShipCatalog=null,globalShipView=null,globalShipyard=null;
 const usesRouteAtlas=()=>extendedWorld||globalWorld;
 const globalRead=async path=>{const r=await fetch('./data/global-atlas/'+path);if(!r.ok)throw Error('global_data_missing');return r.json()};
 async function selectGlobalCampaign(options={}){
@@ -161,6 +164,7 @@ function dispatch(a){
  npcLoot=createNpcLootState(portEconomy,match);
   researchState=createResearchState(match);
  publishFleetSnapshot();
+ if(globalWorld)globalShipyard=createGlobalShipyardState(match);
  if(globalWorld)setPortDestination(globalCampaign.startPortId);else if(extendedWorld)setPortDestination('lisbon');else if(a.goal!=='discovery')setPortDestination('setubal');
  state.heading=initialBearingDegrees(state,target)*Math.PI/180;
  }else if(a.type==='openMap'){if(usesRouteAtlas()&&portEconomy){openAtlas();return {ok:true};}if(!data)return {ok:false,message:'지도 준비 중입니다.'};$('#mapPanel').hidden=false;renderWorld();}
@@ -271,7 +275,20 @@ function locationDispatch(a){
  if(a.action==='research'){locationMenu.close();openResearch();return {ok:true};}
   if(a.action==='chart'){locationMenu.close();if(globalWorld){openAtlas();return {ok:true};}$('#mapPanel').hidden=false;renderWorld();return {ok:true};}
  if(['rest','market','portActivities'].includes(a.action)){locationMenu.close();portView.open(a.action==='market'?'market':a.action==='rest'?'rest':'overview');return {ok:true};}
- if(a.action==='shipCatalog'&&globalWorld&&dockedHarbor()){locationMenu.close();const close=()=>{globalShipView?.destroy();globalShipView=null;$('#voyage-ui').inert=false;ui.update();};const info=globalYearInfo();globalShipView=mountGlobalShipPreview({root:document.body,title:dockedHarbor().name,yearLabel:info.yearLabel,ships:globalShipPreview(globalCampaign,globalShipCatalog,dockedHarbor().id,info.elapsedYears),onClose:close});$('#voyage-ui').inert=true;return {ok:true};}
+ if(a.action==='shipCatalog'&&globalWorld&&dockedHarbor()){locationMenu.close();const close=()=>{globalShipView?.destroy();globalShipView=null;$('#voyage-ui').inert=false;ui.update();};const info=globalYearInfo(),dock=dockedHarbor(),allShips=globalShipPreview(globalCampaign,globalShipCatalog,dock.id,info.elapsedYears);
+ if(globalShipyard&&['yeosu','busan'].includes(dock.id)){
+  const args=()=>[globalShipyard,match,portEconomy,researchState,globalCampaign,globalShipCatalog,portCtx()];
+  globalShipView=mountGlobalShipyard({root:document.body,portName:dock.name,yearLabel:info.yearLabel,allShips,getView:()=>getGlobalShipyardView(...args()),onQuote:request=>quoteGlobalShipyard(...args(),request),onCommit:async quote=>{
+   let model=null;try{
+    if(quote.type==='purchase')model=await loadJoseonModel(quote.target,{mobile:slowMode()});
+    const result=commitGlobalShipyard(...args(),quote,{modelReady:!!model});
+    globalShipyard=result.state;match=result.victory;portEconomy=result.economy;
+    if(model){const old=ships[0];fleet.remove(old);ships[0]=model;fleet.add(model);if(old.userData?.asset==='joseon-original-game-art')disposeModel(old);}
+    ui.update();return result;
+   }catch(e){if(model)disposeModel(model);throw e;}
+  },onClose:close,mobile:slowMode()});
+ }else globalShipView=mountGlobalShipPreview({root:document.body,title:dock.name,yearLabel:info.yearLabel,ships:allShips,onClose:close});
+ $('#voyage-ui').inert=true;return {ok:true};}
  if(a.action==='fleet')return {ok:true,panel:{title:'실제 함대 상태',lines:e.ships.map(s=>s.label+' · 선체 '+s.hull+'% · 보급 '+s.supplies+' · 돛 '+(s.parts.sailMilli/1000).toFixed(1)+'% · 조타 '+(s.parts.steeringMilli/1000).toFixed(1)+'%')}};
  if(a.action==='inventory')return {ok:true,panel:{title:'현재 화물',lines:['선창 '+e.cargoUsed+'/'+e.cargoCapacity,...match.players.find(x=>x.id===actor).lots.map(x=>x.item+' '+x.qty)]}};
  if(a.action==='journal')return {ok:true,panel:{title:'항해 기록',lines:travelLog.length?travelLog.slice(-8).map(x=>(x.type==='dock'?'입항 ':'출항 ')+(x.port??'')+' · '+Math.floor(x.time/3600000)+'시간') : ['아직 입항·출항 기록이 없습니다.']}};
@@ -289,7 +306,7 @@ function openResearch(){
 function publishFleetSnapshot(){
  if(match.phase!=='running'||clockMs()>=match.endsAtMs)return;
  const p=match.players.find(x=>x.id===actor);
- const fleet=weather.ships.map(x=>({shipId:x.id,classId:'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
+ const fleet=weather.ships.map(x=>({shipId:x.id,classId:globalWorld&&x.id==='flagship'?(globalShipyard?.flagshipClass??'caravel'):'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
  if(JSON.stringify(p.fleet)===JSON.stringify(fleet))return;
  match=applyVerifiedVictoryEvent(match,{seq:match.eventSeq+1,kind:'fleet',revision:p.fleetRevision+1,ships:fleet},{actorId:actor,nowMs:clockMs()});
 }
@@ -375,7 +392,7 @@ function settleBattle(ended){
  let nextMatch=advanceVictory(match,at),nextLoot=npcLoot,claim=null;
  if(nextMatch.phase==='running'){
   const p=nextMatch.players.find(x=>x.id===actor);
-  const fleet=plan.fleet.map(x=>({shipId:x.id,classId:'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
+  const fleet=plan.fleet.map(x=>({shipId:x.id,classId:globalWorld&&x.id==='flagship'?(globalShipyard?.flagshipClass??'caravel'):'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
   if(JSON.stringify(p.fleet)!==JSON.stringify(fleet))nextMatch=applyVerifiedVictoryEvent(nextMatch,{seq:nextMatch.eventSeq+1,kind:'fleet',revision:p.fleetRevision+1,ships:fleet},{actorId:actor,nowMs:at});
  }
  const ctx=lootContext(settlementClock,nextReceipts,plan.fleet,plan.partsById,at);
@@ -467,6 +484,7 @@ function loop(now){
   if(step.travel.headingDriftRadians)state.heading+=step.travel.headingDriftRadians;
  }
  const components=operationalVoyagePartModifiers(weather.ships,battlePartsById);
+ if(globalWorld&&globalShipyard&&globalShipyard.flagshipClass!=='caravel'){const selected=globalShipCatalog.ships.find(x=>x.id===globalShipyard.flagshipClass);if(selected){components.moveMultiplier*=selected.balance.speed/88;components.turnMultiplier*=selected.balance.handling/88;}}
  if(!components.operationalShips){sailing=false;steer=0;state.speed=0;}
  updateFleet(state,dt,nextRouteSteering(dt,components),sailing,{speedMultiplier:wx.speedMultiplier*components.moveMultiplier,steeringMultiplier:components.turnMultiplier,routeDistanceMultiplier:wx.routeDistanceMultiplier});
  if(landIndex&&sailing&&now-lastRiskCheck>900){
