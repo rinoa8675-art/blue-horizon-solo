@@ -1,0 +1,16 @@
+{
+ "version":1,
+ "notice":"모든 단체·퀘스트·경제 수치가 독창적인 게임 설정이며 실제 민족·국가·역사적 통치권을 나타내지 않습니다. 역사 자료는 별도 출처 카드로 구분. 노예 매매·사람 거래를 경제 상품으로 사용하지 않습니다.",
+ "premise":"잃어버린 국제 항해 장부를 복원하는 선장. 공동체와 교류하며 항로에 이름을 남기고, 탐사·공정한 무역·해상 구호·함대 관리 등 선택한 목표로 경쟁합니다.",
+ "regions":[
+  {"region":"atlantic_iberia","guild":"새벽 해도 조합","task":"첫 항해일지의 페이지를 연결","discoveryThemes":["연안 해도","항구 장부","도자기 표식"]},
+  {"region":"north_europe","guild":"북풍의 장부회","task":"폭풍 뒤 흩어진 상품 증서 정리","discoveryThemes":["조수 관측","상인 계량 도구","목재 공방"]},
+  {"region":"mediterranean","guild":"등불 항구 연맹","task":"다국어 항로 장부 수집","discoveryThemes":["도시 건축","유리 공예","고대 항구 유산"]},
+  {"region":"west_africa","guild":"해안의 동반자 상단","task":"지역 장인과 상단의 자발적 계약 복원","discoveryThemes":["해안 도시 기록","공예품","인권 역사 기록"]},
+  {"region":"east_africa","guild":"계절풍 중개회","task":"계절별 교역 달력 작성","discoveryThemes":["해안의 문화 교류","상업 도시 유산","계절풍 기록"]},
+  {"region":"indian_ocean","guild":"향기의 지도회","task":"다른 항구들의 물품 장부와 계절 요령을 모음","discoveryThemes":["향료","직물 문양","해상 교역 문화"]},
+  {"region":"southeast_asia","guild":"해협의 등대 조합","task":"섬과 대륙을 잇는 새 해도 작성","discoveryThemes":["열대 식물","해협 교역","다문화 도시"]},
+  {"region":"east_asia","guild":"동녘 항해 기록관","task":"해상 교역 기록과 지역 선박 연구","discoveryThemes":["도자기","종이와 지도","조선 항구 기록"]},
+  {"region":"americas","guild":"두 대양의 탐사 연합","task":"토착 공동체의 지식과 서로 다른 해상 기록을 존중해 기록","discoveryThemes":["열대 작물","해안 지도","식민화와 인권 역사"]}
+ ]
+}

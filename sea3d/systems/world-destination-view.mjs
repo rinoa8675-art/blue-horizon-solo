@@ -29,7 +29,7 @@ let counter=0;
  * onChooseRoute(candidate) must re-check caller state; return {accepted:true} to acknowledge proposal.
  * This selector never starts sailing, moves a ship, changes discoveries, or submits a victory.
  */
-export function mountWorldDestinationView({root,landIndex,geojson,getContext,onChooseRoute,onClose=()=>{},catalog=WORLD_PORT_CATALOG,routes=WORLD_ROUTES,getProgression=getWorldProgression,planRoute=planWorldRoute,validateAtlas=validateWorldAtlas,tradeHints=referenceTradeHints,notice=WORLD_NOTICE,regions=[]}={}){
+export function mountWorldDestinationView({root,landIndex,geojson,getContext,onChooseRoute,onClose=()=>{},catalog=WORLD_PORT_CATALOG,routes=WORLD_ROUTES,getProgression=getWorldProgression,planRoute=planWorldRoute,validateAtlas=validateWorldAtlas,tradeHints=referenceTradeHints,notice=WORLD_NOTICE,regions=[],isRouteOpen=null}={}){
  if(!root?.appendChild||typeof getContext!=='function'||typeof onChooseRoute!=='function')throw new TypeError('root/context/route callback required');
  catalog=normalizePortCatalog(catalog,regions);const byId=new Map(catalog.map(p=>[p.id,p]));if(byId.size!==catalog.length||!catalog.length)throw new Error('invalid port catalogue');
  const anchors=catalog.map(p=>p.anchor).filter(p=>Number.isFinite(p?.latitude)&&Number.isFinite(p?.longitude));if(anchors.length!==catalog.length)throw new Error('invalid port coordinates');
@@ -72,7 +72,7 @@ export function mountWorldDestinationView({root,landIndex,geojson,getContext,onC
  function getSelected(){return snapshot.progress.ports.find(p=>p.id===selected)}
  function renderMap(){
   lineLayer.replaceChildren();activeLayer.replaceChildren();portLayer.replaceChildren();
-  for(const r of routes){if(!byId.has(r.from)||!byId.has(r.to))continue;const points=[byId.get(r.from).anchor,...(r.via??[]),byId.get(r.to).anchor],open=snapshot.progress.unlocked.includes(r.from)&&snapshot.progress.unlocked.includes(r.to);
+  for(const r of routes){if(!byId.has(r.from)||!byId.has(r.to))continue;const points=[byId.get(r.from).anchor,...(r.via??[]),byId.get(r.to).anchor],open=isRouteOpen?isRouteOpen(r):snapshot.progress.unlocked.includes(r.from)&&snapshot.progress.unlocked.includes(r.to);
    lineLayer.append(svg('polyline',{points:points.map(pointString).join(' '),class:'bwd-map-route '+(open?'open':'locked')}))}
   if(plan?.ok&&plan.waypoints.length>1){activeLayer.append(svg('polyline',{points:plan.waypoints.map(pointString).join(' '),class:'bwd-map-active'}));for(const p of plan.waypoints.slice(1,-1)){const [x,y]=project(p);activeLayer.append(svg('circle',{cx:x,cy:y,r:3.2,class:'bwd-waypoint'}))}}
   for(const p of snapshot.progress.ports){
@@ -100,7 +100,7 @@ export function mountWorldDestinationView({root,landIndex,geojson,getContext,onC
   const p=getSelected();plan=null;trades.replaceChildren();legList.replaceChildren();if(!p){cta.disabled=true;return}
   detailTitle.textContent=p.name;detailBadge.textContent=(p.stage?'단계 '+p.stage+' · ':'')+(p.visited?'발견 완료':p.unlocked?'개척 가능':'미개척');detailBadge.dataset.status=p.unlocked?'open':'locked';
   storyTitle.replaceChildren(icon('book'),document.createTextNode(p.chapter??p.name));storyBody.textContent=p.story??'';task.textContent=p.task??'';
-  if(!p.unlocked){routeLine.textContent='아직 항로가 열리지 않았습니다.';routeMeta.textContent='선행 발견: '+(p.missing??[]).map(id=>byId.get(id)?.name||id).join(' · ');cta.disabled=true;status.textContent='선행 항구에 실제 입항 후 선택할 수 있습니다.'}
+  if(!p.unlocked){routeLine.textContent='아직 항로가 열리지 않았습니다.';routeMeta.textContent=p.lockReason||('선행 발견: '+(p.missing??[]).map(id=>byId.get(id)?.name||id).join(' · '));cta.disabled=true;status.textContent=p.lockReason||'선행 항구에 실제 입항 후 선택할 수 있습니다.'}
   else if(!snapshot.canChooseRoute){routeLine.textContent='현재 정박이 확인되지 않았습니다.';routeMeta.textContent='항구에 입항해 현재 위치가 확인되면 출항 항로를 선택할 수 있습니다.';cta.disabled=true;status.textContent=ctxError?'현재 게임 상태를 읽을 수 없습니다.':'항해 중에는 항로 선택을 사용할 수 없습니다.'}
   else if(p.id===snapshot.verifiedCurrentPortId){routeLine.textContent='현재 정박 중인 항구입니다.';routeMeta.textContent='다른 개척 가능 항구를 선택하세요.';cta.disabled=true;status.textContent=''}
   else{

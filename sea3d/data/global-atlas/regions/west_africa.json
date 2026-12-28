@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "regionId": "west_africa",
+  "name": "서아프리카·대서양 섬",
+  "featured": [
+    "copper",
+    "salt",
+    "gold",
+    "dye"
+  ],
+  "imports": [
+    "cloth",
+    "iron",
+    "wine",
+    "ceramics"
+  ],
+  "ports": [
+    {
+      "id": "arguin",
+      "region": "west_africa",
+      "name": {
+        "ko": "아르갱",
+        "en": "Arguin"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 20.6,
+          "longitude": -16.450000000000045
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 10.33,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "arguin",
+        "name": "아르갱",
+        "regionId": "west_africa-coast",
+        "anchor": {
+          "latitude": 20.50999,
+          "longitude": -16.61631
+        },
+        "arrivalRadiusKm": 5,
+        "power": 11,
+        "treasury": 26875,
+        "services": {
+          "rest": 20,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 19,
+            "stock": 81,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 22,
+            "stock": 83,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "gold",
+            "price": 28,
+            "stock": 79,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 2
+          },
+          {
+            "id": "dye",
+            "price": 16,
+            "stock": 106,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 60,
+            "stock": 53,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 46,
+            "stock": 27,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 2
+          },
+          {
+            "id": "wine",
+            "price": 59,
+            "stock": 47,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 57,
+            "stock": 25,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 62,
+            "stock": 36,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 49,
+            "stock": 22,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-arguin",
+        "chapter": "서아프리카·대서양 섬 · 항해 장부",
+        "hook": "아르갱의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "goree",
+      "region": "west_africa",
+      "name": {
+        "ko": "고레",
+        "en": "Gorée"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 14.67,
+          "longitude": -17.399999999999977
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 10.84,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "goree",
+        "name": "고레",
+        "regionId": "west_africa-coast",
+        "anchor": {
+          "latitude": 14.51421,
+          "longitude": -17.492899999999963
+        },
+        "arrivalRadiusKm": 5,
+        "power": 20,
+        "treasury": 30679,
+        "services": {
+          "rest": 14,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 23,
+            "stock": 102,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 26,
+            "stock": 101,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 1
+          },
+          {
+            "id": "gold",
+            "price": 32,
+            "stock": 97,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 20,
+            "stock": 93,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 58,
+            "stock": 21,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 50,
+            "stock": 45,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 63,
+            "stock": 30,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 57,
+            "stock": 26,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 44,
+            "stock": 54,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 49,
+            "stock": 32,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-goree",
+        "chapter": "서아프리카·대서양 섬 · 항해 장부",
+        "hook": "고레의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "axim",
+      "region": "west_africa",
+      "name": {
+        "ko": "악심",
+        "en": "Axim"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/34/",
+        "historyNote": "가나 해안 교역 거점; 엘미나의 1482년 유산.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 4.86,
+          "longitude": -2.240000000000009
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 8.44,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "axim",
+        "name": "악심",
+        "regionId": "west_africa-coast",
+        "anchor": {
+          "latitude": 4.7297,
+          "longitude": -2.275030000000015
+        },
+        "arrivalRadiusKm": 5,
+        "power": 25,
+        "treasury": 23748,
+        "services": {
+          "rest": 13,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 24,
+            "stock": 73,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 23,
+            "stock": 102,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "gold",
+            "price": 29,
+            "stock": 98,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 31,
+            "stock": 94,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 63,
+            "stock": 44,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 47,
+            "stock": 46,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 60,
+            "stock": 31,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 48,
+            "stock": 47,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 63,
+            "stock": 20,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 54,
+            "stock": 49,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-axim",
+        "chapter": "서아프리카·대서양 섬 · 항해 장부",
+        "hook": "악심의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "해안 도시의 교류 기록",
+        "summary": "서아프리카 지역 공동체와 상업의 변화를 함께 기록합니다.",
+        "source": "https://whc.unesco.org/en/list/34/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "elmina",
+      "region": "west_africa",
+      "name": {
+        "ko": "엘미나",
+        "en": "Elmina"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/34/",
+        "historyNote": "가나 해안 교역 거점; 엘미나의 1482년 유산.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 5.08,
+          "longitude": -1.3500000000000227
+        },
+        "offsetKm": 30,
+        "mapCoastKm": 11.8,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1482,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "elmina",
+        "name": "엘미나",
+        "regionId": "west_africa-coast",
+        "anchor": {
+          "latitude": 4.81939,
+          "longitude": -1.2799199999999473
+        },
+        "arrivalRadiusKm": 5,
+        "power": 25,
+        "treasury": 21627,
+        "services": {
+          "rest": 22,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 23,
+            "stock": 98,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 26,
+            "stock": 79,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 2
+          },
+          {
+            "id": "gold",
+            "price": 32,
+            "stock": 75,
+            "minPrice": 19,
+            "maxPrice": 64,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 16,
+            "stock": 77,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 56,
+            "stock": 50,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 50,
+            "stock": 23,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 63,
+            "stock": 43,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 63,
+            "stock": 24,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 44,
+            "stock": 32,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 53,
+            "stock": 39,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-elmina",
+        "chapter": "서아프리카·대서양 섬 · 항해 장부",
+        "hook": "엘미나의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "서아프리카 교역과 인권 기록",
+        "summary": "교역 도시의 역사와 인간에게 끼친 피해를 기록합니다. 사람을 상품으로 판매할 수 없습니다.",
+        "source": "https://whc.unesco.org/en/list/34/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "luanda",
+      "region": "west_africa",
+      "name": {
+        "ko": "루안다",
+        "en": "Luanda"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -8.81,
+          "longitude": 13.230000000000018
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 8.63,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1575,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "luanda",
+        "name": "루안다",
+        "regionId": "west_africa-coast",
+        "anchor": {
+          "latitude": -8.69753,
+          "longitude": 13.033030000000053
+        },
+        "arrivalRadiusKm": 5,
+        "power": 21,
+        "treasury": 27242,
+        "services": {
+          "rest": 12,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 28,
+            "stock": 101,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 31,
+            "stock": 106,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "gold",
+            "price": 15,
+            "stock": 102,
+            "minPrice": 9,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 17,
+            "stock": 87,
+            "minPrice": 10,
+            "maxPrice": 34,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 53,
+            "stock": 53,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "iron",
+            "price": 55,
+            "stock": 50,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 46,
+            "stock": 35,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 64,
+            "stock": 42,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 49,
+            "stock": 24,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 58,
+            "stock": 42,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-luanda",
+        "chapter": "서아프리카·대서양 섬 · 항해 장부",
+        "hook": "루안다의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "benguela",
+      "region": "west_africa",
+      "name": {
+        "ko": "벵겔라",
+        "en": "Benguela"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": -12.58,
+          "longitude": 13.399999999999977
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 10.73,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": 1617,
+      "scenarioYearStatus": "proposed-game-unlock-not-authoritative-founding-date",
+      "enginePort": {
+        "id": "benguela",
+        "name": "벵겔라",
+        "regionId": "west_africa-coast",
+        "anchor": {
+          "latitude": -12.42097,
+          "longitude": 13.237210000000005
+        },
+        "arrivalRadiusKm": 5,
+        "power": 24,
+        "treasury": 32264,
+        "services": {
+          "rest": 24,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 20,
+            "stock": 101,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 35,
+            "stock": 77,
+            "minPrice": 21,
+            "maxPrice": 70,
+            "priceStep": 1
+          },
+          {
+            "id": "gold",
+            "price": 19,
+            "stock": 73,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 33,
+            "stock": 72,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 2
+          },
+          {
+            "id": "cloth",
+            "price": 47,
+            "stock": 34,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 2
+          },
+          {
+            "id": "iron",
+            "price": 59,
+            "stock": 21,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 50,
+            "stock": 41,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 2
+          },
+          {
+            "id": "ceramics",
+            "price": 62,
+            "stock": 50,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 53,
+            "stock": 30,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 50,
+            "stock": 42,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-benguela",
+        "chapter": "서아프리카·대서양 섬 · 항해 장부",
+        "hook": "벵겔라의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    }
+  ]
+}

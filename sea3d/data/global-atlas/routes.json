@@ -1,0 +1,1777 @@
+{
+  "version": 1,
+  "mapSha256": "3d34c10cebfdba17f5f97180dd7c5100c8c5e05f2f583061aa8de2e9f942a904",
+  "routes": [
+    {
+      "id": "lisbon-setubal",
+      "from": "lisbon",
+      "to": "setubal",
+      "via": [],
+      "title": "첫 교역 항로",
+      "legacy": true
+    },
+    {
+      "id": "lisbon-porto",
+      "from": "lisbon",
+      "to": "porto",
+      "via": [],
+      "title": "북쪽 연안 항로",
+      "legacy": true
+    },
+    {
+      "id": "setubal-lagos",
+      "from": "setubal",
+      "to": "lagos",
+      "via": [],
+      "title": "남쪽 연안 항로",
+      "legacy": true
+    },
+    {
+      "id": "porto-coruna",
+      "from": "porto",
+      "to": "coruna",
+      "via": [
+        {
+          "latitude": 41.5,
+          "longitude": -9.7
+        },
+        {
+          "latitude": 43.5,
+          "longitude": -9.9
+        }
+      ],
+      "title": "북쪽 바깥바다 항로",
+      "legacy": true
+    },
+    {
+      "id": "lagos-cadiz",
+      "from": "lagos",
+      "to": "cadiz",
+      "via": [
+        {
+          "latitude": 36.7,
+          "longitude": -9.05
+        },
+        {
+          "latitude": 36.2,
+          "longitude": -7.2
+        }
+      ],
+      "title": "남쪽 곶 우회 항로",
+      "legacy": true
+    },
+    {
+      "id": "cadiz-tangier",
+      "from": "cadiz",
+      "to": "tangier",
+      "via": [],
+      "title": "해협 입구 항로",
+      "legacy": true
+    },
+    {
+      "id": "tangier-casablanca",
+      "from": "tangier",
+      "to": "casablanca",
+      "via": [
+        {
+          "latitude": 35.95,
+          "longitude": -6.15
+        },
+        {
+          "latitude": 35.05,
+          "longitude": -7.1
+        },
+        {
+          "latitude": 34.05,
+          "longitude": -8.1
+        }
+      ],
+      "title": "남서쪽 바깥바다 항로",
+      "legacy": true
+    },
+    {
+      "id": "casablanca-safi",
+      "from": "casablanca",
+      "to": "safi",
+      "via": [
+        {
+          "latitude": 33.9,
+          "longitude": -8
+        },
+        {
+          "latitude": 33.2,
+          "longitude": -9
+        },
+        {
+          "latitude": 32.5,
+          "longitude": -9.6
+        }
+      ],
+      "title": "서쪽 연안 우회 항로",
+      "legacy": true
+    },
+    {
+      "id": "safi-agadir",
+      "from": "safi",
+      "to": "agadir",
+      "via": [
+        {
+          "latitude": 32.1,
+          "longitude": -10.1
+        },
+        {
+          "latitude": 31.2,
+          "longitude": -10.35
+        },
+        {
+          "latitude": 30.55,
+          "longitude": -10.3
+        }
+      ],
+      "title": "마지막 곶 우회 항로",
+      "legacy": true
+    },
+    {
+      "id": "lagos-casablanca",
+      "from": "lagos",
+      "to": "casablanca",
+      "via": [
+        {
+          "latitude": 36.6,
+          "longitude": -9.4
+        },
+        {
+          "latitude": 34.2,
+          "longitude": -8.3
+        }
+      ],
+      "title": "개척 완료 후 바깥바다 지름 항로",
+      "legacy": true
+    },
+    {
+      "id": "coruna-brest",
+      "from": "coruna",
+      "to": "brest",
+      "via": [],
+      "title": "라코루냐 → 브레스트",
+      "legacy": false,
+      "distanceKm": 615.295
+    },
+    {
+      "id": "brest-st_malo",
+      "from": "brest",
+      "to": "st_malo",
+      "via": [
+        {
+          "latitude": 48.8,
+          "longitude": -4.600000000000023
+        },
+        {
+          "latitude": 49,
+          "longitude": -2.3999999999999773
+        }
+      ],
+      "title": "브레스트 → 생말로",
+      "legacy": false,
+      "distanceKm": 247.87
+    },
+    {
+      "id": "st_malo-plymouth",
+      "from": "st_malo",
+      "to": "plymouth",
+      "via": [],
+      "title": "생말로 → 플리머스",
+      "legacy": false,
+      "distanceKm": 225.522
+    },
+    {
+      "id": "plymouth-southampton",
+      "from": "plymouth",
+      "to": "southampton",
+      "via": [
+        {
+          "latitude": 50.2,
+          "longitude": -3.3999999999999773
+        }
+      ],
+      "title": "플리머스 → 사우샘프턴",
+      "legacy": false,
+      "distanceKm": 214.995
+    },
+    {
+      "id": "southampton-le_havre",
+      "from": "southampton",
+      "to": "le_havre",
+      "via": [],
+      "title": "사우샘프턴 → 르아브르",
+      "legacy": false,
+      "distanceKm": 128.033
+    },
+    {
+      "id": "le_havre-vlissingen",
+      "from": "le_havre",
+      "to": "vlissingen",
+      "via": [
+        {
+          "latitude": 51.5,
+          "longitude": 2
+        }
+      ],
+      "title": "르아브르 → 블리싱언",
+      "legacy": false,
+      "distanceKm": 345.692
+    },
+    {
+      "id": "vlissingen-amsterdam",
+      "from": "vlissingen",
+      "to": "amsterdam",
+      "via": [],
+      "title": "블리싱언 → 암스테르담",
+      "legacy": false,
+      "distanceKm": 116.344
+    },
+    {
+      "id": "amsterdam-bergen",
+      "from": "amsterdam",
+      "to": "bergen",
+      "via": [],
+      "title": "암스테르담 → 베르겐",
+      "legacy": false,
+      "distanceKm": 880.657
+    },
+    {
+      "id": "bergen-copenhagen",
+      "from": "bergen",
+      "to": "copenhagen",
+      "via": [
+        {
+          "latitude": 58.5,
+          "longitude": 5.5
+        },
+        {
+          "latitude": 58,
+          "longitude": 7
+        },
+        {
+          "latitude": 58,
+          "longitude": 10.5
+        },
+        {
+          "latitude": 56,
+          "longitude": 12.5
+        }
+      ],
+      "title": "베르겐 → 코펜하겐",
+      "legacy": false,
+      "distanceKm": 834.66
+    },
+    {
+      "id": "cadiz-malaga",
+      "from": "cadiz",
+      "to": "malaga",
+      "via": [
+        {
+          "latitude": 35.8,
+          "longitude": -5.600000000000023
+        }
+      ],
+      "title": "카디스 → 말라가",
+      "legacy": false,
+      "distanceKm": 252.341
+    },
+    {
+      "id": "malaga-valencia",
+      "from": "malaga",
+      "to": "valencia",
+      "via": [
+        {
+          "latitude": 36.5,
+          "longitude": -2
+        },
+        {
+          "latitude": 38.5,
+          "longitude": 0.5
+        }
+      ],
+      "title": "말라가 → 발렌시아",
+      "legacy": false,
+      "distanceKm": 635.989
+    },
+    {
+      "id": "valencia-barcelona",
+      "from": "valencia",
+      "to": "barcelona",
+      "via": [],
+      "title": "발렌시아 → 바르셀로나",
+      "legacy": false,
+      "distanceKm": 290.513
+    },
+    {
+      "id": "barcelona-marseille",
+      "from": "barcelona",
+      "to": "marseille",
+      "via": [],
+      "title": "바르셀로나 → 마르세유",
+      "legacy": false,
+      "distanceKm": 329.323
+    },
+    {
+      "id": "marseille-genoa",
+      "from": "marseille",
+      "to": "genoa",
+      "via": [
+        {
+          "latitude": 43,
+          "longitude": 7
+        }
+      ],
+      "title": "마르세유 → 제노바",
+      "legacy": false,
+      "distanceKm": 343.984
+    },
+    {
+      "id": "genoa-naples",
+      "from": "genoa",
+      "to": "naples",
+      "via": [
+        {
+          "latitude": 41,
+          "longitude": 12.5
+        }
+      ],
+      "title": "제노바 → 나폴리",
+      "legacy": false,
+      "distanceKm": 616.687
+    },
+    {
+      "id": "naples-palermo",
+      "from": "naples",
+      "to": "palermo",
+      "via": [],
+      "title": "나폴리 → 팔레르모",
+      "legacy": false,
+      "distanceKm": 286.23
+    },
+    {
+      "id": "palermo-valletta",
+      "from": "palermo",
+      "to": "valletta",
+      "via": [
+        {
+          "latitude": 38.2,
+          "longitude": 12.600000000000023
+        },
+        {
+          "latitude": 37.8,
+          "longitude": 12.399999999999977
+        },
+        {
+          "latitude": 37.6,
+          "longitude": 12.399999999999977
+        }
+      ],
+      "title": "팔레르모 → 발레타",
+      "legacy": false,
+      "distanceKm": 393.12
+    },
+    {
+      "id": "valletta-candia",
+      "from": "valletta",
+      "to": "candia",
+      "via": [],
+      "title": "발레타 → 칸디아",
+      "legacy": false,
+      "distanceKm": 924.292
+    },
+    {
+      "id": "candia-rhodes",
+      "from": "candia",
+      "to": "rhodes",
+      "via": [],
+      "title": "칸디아 → 로도스",
+      "legacy": false,
+      "distanceKm": 296.622
+    },
+    {
+      "id": "rhodes-smyrna",
+      "from": "rhodes",
+      "to": "smyrna",
+      "via": [
+        {
+          "latitude": 36.6,
+          "longitude": 27.600000000000023
+        },
+        {
+          "latitude": 38.2,
+          "longitude": 26.200000000000045
+        }
+      ],
+      "title": "로도스 → 스미르나",
+      "legacy": false,
+      "distanceKm": 337.199
+    },
+    {
+      "id": "malaga-algiers",
+      "from": "malaga",
+      "to": "algiers",
+      "via": [
+        {
+          "latitude": 36.5,
+          "longitude": -2
+        }
+      ],
+      "title": "말라가 → 알제",
+      "legacy": false,
+      "distanceKm": 662.68
+    },
+    {
+      "id": "algiers-tunis",
+      "from": "algiers",
+      "to": "tunis",
+      "via": [
+        {
+          "latitude": 37.5,
+          "longitude": 10
+        },
+        {
+          "latitude": 37,
+          "longitude": 10.5
+        }
+      ],
+      "title": "알제 → 튀니스",
+      "legacy": false,
+      "distanceKm": 711.889
+    },
+    {
+      "id": "tunis-valletta",
+      "from": "tunis",
+      "to": "valletta",
+      "via": [
+        {
+          "latitude": 37.5,
+          "longitude": 12
+        }
+      ],
+      "title": "튀니스 → 발레타",
+      "legacy": false,
+      "distanceKm": 449.508
+    },
+    {
+      "id": "valletta-alexandria",
+      "from": "valletta",
+      "to": "alexandria",
+      "via": [],
+      "title": "발레타 → 알렉산드리아",
+      "legacy": false,
+      "distanceKm": 1478.004
+    },
+    {
+      "id": "naples-ragusa",
+      "from": "naples",
+      "to": "ragusa",
+      "via": [
+        {
+          "latitude": 38,
+          "longitude": 12
+        },
+        {
+          "latitude": 37,
+          "longitude": 13
+        },
+        {
+          "latitude": 36.5,
+          "longitude": 15
+        },
+        {
+          "latitude": 40,
+          "longitude": 18.5
+        },
+        {
+          "latitude": 42,
+          "longitude": 18.5
+        }
+      ],
+      "title": "나폴리 → 라구사",
+      "legacy": false,
+      "distanceKm": 1468.189
+    },
+    {
+      "id": "ragusa-venice",
+      "from": "ragusa",
+      "to": "venice",
+      "via": [
+        {
+          "latitude": 43.5,
+          "longitude": 15.5
+        }
+      ],
+      "title": "라구사 → 베네치아",
+      "legacy": false,
+      "distanceKm": 545.619
+    },
+    {
+      "id": "agadir-arguin",
+      "from": "agadir",
+      "to": "arguin",
+      "via": [
+        {
+          "latitude": 26,
+          "longitude": -15
+        },
+        {
+          "latitude": 22,
+          "longitude": -18
+        }
+      ],
+      "title": "아가디르 → 아르갱",
+      "legacy": false,
+      "distanceKm": 1461.108
+    },
+    {
+      "id": "arguin-goree",
+      "from": "arguin",
+      "to": "goree",
+      "via": [
+        {
+          "latitude": 15,
+          "longitude": -18
+        }
+      ],
+      "title": "아르갱 → 고레",
+      "legacy": false,
+      "distanceKm": 706.699
+    },
+    {
+      "id": "goree-axim",
+      "from": "goree",
+      "to": "axim",
+      "via": [
+        {
+          "latitude": 12,
+          "longitude": -17
+        },
+        {
+          "latitude": 7,
+          "longitude": -13
+        },
+        {
+          "latitude": 4,
+          "longitude": -8
+        }
+      ],
+      "title": "고레 → 악심",
+      "legacy": false,
+      "distanceKm": 2278.742
+    },
+    {
+      "id": "axim-elmina",
+      "from": "axim",
+      "to": "elmina",
+      "via": [
+        {
+          "latitude": 4.6,
+          "longitude": -1.7999999999999545
+        }
+      ],
+      "title": "악심 → 엘미나",
+      "legacy": false,
+      "distanceKm": 117.171
+    },
+    {
+      "id": "elmina-luanda",
+      "from": "elmina",
+      "to": "luanda",
+      "via": [],
+      "title": "엘미나 → 루안다",
+      "legacy": false,
+      "distanceKm": 2185.705
+    },
+    {
+      "id": "luanda-benguela",
+      "from": "luanda",
+      "to": "benguela",
+      "via": [
+        {
+          "latitude": -10,
+          "longitude": 12.5
+        }
+      ],
+      "title": "루안다 → 벵겔라",
+      "legacy": false,
+      "distanceKm": 437.141
+    },
+    {
+      "id": "benguela-table_bay",
+      "from": "benguela",
+      "to": "table_bay",
+      "via": [
+        {
+          "latitude": -14,
+          "longitude": 12
+        },
+        {
+          "latitude": -21,
+          "longitude": 11
+        }
+      ],
+      "title": "벵겔라 → 테이블만",
+      "legacy": false,
+      "distanceKm": 2609.719
+    },
+    {
+      "id": "table_bay-mossel_bay",
+      "from": "table_bay",
+      "to": "mossel_bay",
+      "via": [
+        {
+          "latitude": -35,
+          "longitude": 19
+        },
+        {
+          "latitude": -35,
+          "longitude": 21
+        }
+      ],
+      "title": "테이블만 → 모셀만",
+      "legacy": false,
+      "distanceKm": 461.385
+    },
+    {
+      "id": "mossel_bay-delagoa",
+      "from": "mossel_bay",
+      "to": "delagoa",
+      "via": [
+        {
+          "latitude": -34,
+          "longitude": 28
+        },
+        {
+          "latitude": -28,
+          "longitude": 33
+        },
+        {
+          "latitude": -26,
+          "longitude": 33
+        }
+      ],
+      "title": "모셀만 → 델라고아만",
+      "legacy": false,
+      "distanceKm": 1608.784
+    },
+    {
+      "id": "delagoa-mozambique",
+      "from": "delagoa",
+      "to": "mozambique",
+      "via": [
+        {
+          "latitude": -24,
+          "longitude": 36
+        }
+      ],
+      "title": "델라고아만 → 모잠비크섬",
+      "legacy": false,
+      "distanceKm": 1506.572
+    },
+    {
+      "id": "mozambique-kilwa",
+      "from": "mozambique",
+      "to": "kilwa",
+      "via": [
+        {
+          "latitude": -13,
+          "longitude": 41
+        },
+        {
+          "latitude": -10.5,
+          "longitude": 40.5
+        }
+      ],
+      "title": "모잠비크섬 → 킬와",
+      "legacy": false,
+      "distanceKm": 712.748
+    },
+    {
+      "id": "kilwa-zanzibar",
+      "from": "kilwa",
+      "to": "zanzibar",
+      "via": [
+        {
+          "latitude": -6.5,
+          "longitude": 39.5
+        }
+      ],
+      "title": "킬와 → 잔지바르",
+      "legacy": false,
+      "distanceKm": 341.408
+    },
+    {
+      "id": "zanzibar-mombasa",
+      "from": "zanzibar",
+      "to": "mombasa",
+      "via": [],
+      "title": "잔지바르 → 몸바사",
+      "legacy": false,
+      "distanceKm": 248.101
+    },
+    {
+      "id": "mombasa-lamu",
+      "from": "mombasa",
+      "to": "lamu",
+      "via": [],
+      "title": "몸바사 → 라무",
+      "legacy": false,
+      "distanceKm": 237.289
+    },
+    {
+      "id": "lamu-mogadishu",
+      "from": "lamu",
+      "to": "mogadishu",
+      "via": [
+        {
+          "latitude": -0.5,
+          "longitude": 43
+        }
+      ],
+      "title": "라무 → 모가디슈",
+      "legacy": false,
+      "distanceKm": 682.63
+    },
+    {
+      "id": "mogadishu-berbera",
+      "from": "mogadishu",
+      "to": "berbera",
+      "via": [
+        {
+          "latitude": 4,
+          "longitude": 48
+        },
+        {
+          "latitude": 9.5,
+          "longitude": 51
+        },
+        {
+          "latitude": 12,
+          "longitude": 51.5
+        },
+        {
+          "latitude": 12.5,
+          "longitude": 47
+        }
+      ],
+      "title": "모가디슈 → 베르베라",
+      "legacy": false,
+      "distanceKm": 2146.982
+    },
+    {
+      "id": "berbera-aden",
+      "from": "berbera",
+      "to": "aden",
+      "via": [],
+      "title": "베르베라 → 아덴",
+      "legacy": false,
+      "distanceKm": 236.421
+    },
+    {
+      "id": "aden-jeddah",
+      "from": "aden",
+      "to": "jeddah",
+      "via": [
+        {
+          "latitude": 12.5,
+          "longitude": 44.5
+        },
+        {
+          "latitude": 12.5,
+          "longitude": 43.5
+        }
+      ],
+      "title": "아덴 → 제다",
+      "legacy": false,
+      "distanceKm": 1282.846
+    },
+    {
+      "id": "aden-muscat",
+      "from": "aden",
+      "to": "muscat",
+      "via": [
+        {
+          "latitude": 15,
+          "longitude": 52
+        },
+        {
+          "latitude": 18,
+          "longitude": 57
+        },
+        {
+          "latitude": 20,
+          "longitude": 59
+        },
+        {
+          "latitude": 22,
+          "longitude": 60
+        },
+        {
+          "latitude": 23,
+          "longitude": 60
+        }
+      ],
+      "title": "아덴 → 무스카트",
+      "legacy": false,
+      "distanceKm": 2237.859
+    },
+    {
+      "id": "muscat-hormuz",
+      "from": "muscat",
+      "to": "hormuz",
+      "via": [],
+      "title": "무스카트 → 호르무즈",
+      "legacy": false,
+      "distanceKm": 432.106
+    },
+    {
+      "id": "hormuz-diu",
+      "from": "hormuz",
+      "to": "diu",
+      "via": [
+        {
+          "latitude": 26,
+          "longitude": 57
+        },
+        {
+          "latitude": 25,
+          "longitude": 58
+        },
+        {
+          "latitude": 21,
+          "longitude": 70
+        }
+      ],
+      "title": "호르무즈 → 디우",
+      "legacy": false,
+      "distanceKm": 1692.761
+    },
+    {
+      "id": "diu-surat",
+      "from": "diu",
+      "to": "surat",
+      "via": [],
+      "title": "디우 → 수라트",
+      "legacy": false,
+      "distanceKm": 172.813
+    },
+    {
+      "id": "surat-goa",
+      "from": "surat",
+      "to": "goa",
+      "via": [
+        {
+          "latitude": 16.5,
+          "longitude": 73
+        }
+      ],
+      "title": "수라트 → 고아",
+      "legacy": false,
+      "distanceKm": 656.405
+    },
+    {
+      "id": "goa-calicut",
+      "from": "goa",
+      "to": "calicut",
+      "via": [
+        {
+          "latitude": 12,
+          "longitude": 75
+        }
+      ],
+      "title": "고아 → 캘리컷",
+      "legacy": false,
+      "distanceKm": 521.063
+    },
+    {
+      "id": "calicut-cochin",
+      "from": "calicut",
+      "to": "cochin",
+      "via": [],
+      "title": "캘리컷 → 코친",
+      "legacy": false,
+      "distanceKm": 152.749
+    },
+    {
+      "id": "cochin-galle",
+      "from": "cochin",
+      "to": "galle",
+      "via": [
+        {
+          "latitude": 8.5,
+          "longitude": 76.5
+        }
+      ],
+      "title": "코친 → 갈레",
+      "legacy": false,
+      "distanceKm": 657.743
+    },
+    {
+      "id": "galle-nagapattinam",
+      "from": "galle",
+      "to": "nagapattinam",
+      "via": [
+        {
+          "latitude": 7.5,
+          "longitude": 79.5
+        }
+      ],
+      "title": "갈레 → 나가파티남",
+      "legacy": false,
+      "distanceKm": 547.342
+    },
+    {
+      "id": "nagapattinam-chittagong",
+      "from": "nagapattinam",
+      "to": "chittagong",
+      "via": [],
+      "title": "나가파티남 → 치타공",
+      "legacy": false,
+      "distanceKm": 1785.87
+    },
+    {
+      "id": "chittagong-aceh",
+      "from": "chittagong",
+      "to": "aceh",
+      "via": [],
+      "title": "치타공 → 아체",
+      "legacy": false,
+      "distanceKm": 1898.349
+    },
+    {
+      "id": "aceh-melaka",
+      "from": "aceh",
+      "to": "melaka",
+      "via": [
+        {
+          "latitude": 5.5,
+          "longitude": 98
+        },
+        {
+          "latitude": 2.5,
+          "longitude": 101
+        }
+      ],
+      "title": "아체 → 말라카",
+      "legacy": false,
+      "distanceKm": 908.17
+    },
+    {
+      "id": "melaka-banten",
+      "from": "melaka",
+      "to": "banten",
+      "via": [
+        {
+          "latitude": -3,
+          "longitude": 106.5
+        }
+      ],
+      "title": "말라카 → 반텐",
+      "legacy": false,
+      "distanceKm": 1057.502
+    },
+    {
+      "id": "banten-sunda_kelapa",
+      "from": "banten",
+      "to": "sunda_kelapa",
+      "via": [],
+      "title": "반텐 → 순다클라파",
+      "legacy": false,
+      "distanceKm": 73.265
+    },
+    {
+      "id": "sunda_kelapa-gresik",
+      "from": "sunda_kelapa",
+      "to": "gresik",
+      "via": [
+        {
+          "latitude": -6.5,
+          "longitude": 112
+        }
+      ],
+      "title": "순다클라파 → 그레식",
+      "legacy": false,
+      "distanceKm": 687.484
+    },
+    {
+      "id": "gresik-makassar",
+      "from": "gresik",
+      "to": "makassar",
+      "via": [],
+      "title": "그레식 → 마카사르",
+      "legacy": false,
+      "distanceKm": 755.605
+    },
+    {
+      "id": "makassar-brunei",
+      "from": "makassar",
+      "to": "brunei",
+      "via": [
+        {
+          "latitude": -3,
+          "longitude": 118
+        },
+        {
+          "latitude": 0,
+          "longitude": 119
+        },
+        {
+          "latitude": 5,
+          "longitude": 120
+        },
+        {
+          "latitude": 7,
+          "longitude": 118
+        },
+        {
+          "latitude": 7,
+          "longitude": 116
+        }
+      ],
+      "title": "마카사르 → 브루나이",
+      "legacy": false,
+      "distanceKm": 1980.358
+    },
+    {
+      "id": "brunei-manila",
+      "from": "brunei",
+      "to": "manila",
+      "via": [
+        {
+          "latitude": 12,
+          "longitude": 119
+        }
+      ],
+      "title": "브루나이 → 마닐라",
+      "legacy": false,
+      "distanceKm": 1237.417
+    },
+    {
+      "id": "manila-hoi_an",
+      "from": "manila",
+      "to": "hoi_an",
+      "via": [
+        {
+          "latitude": 14,
+          "longitude": 120
+        }
+      ],
+      "title": "마닐라 → 호이안",
+      "legacy": false,
+      "distanceKm": 1367.494
+    },
+    {
+      "id": "hoi_an-pattani",
+      "from": "hoi_an",
+      "to": "pattani",
+      "via": [
+        {
+          "latitude": 14,
+          "longitude": 110
+        },
+        {
+          "latitude": 11,
+          "longitude": 109
+        },
+        {
+          "latitude": 8,
+          "longitude": 105
+        }
+      ],
+      "title": "호이안 → 파타니",
+      "legacy": false,
+      "distanceKm": 1604.413
+    },
+    {
+      "id": "pattani-melaka",
+      "from": "pattani",
+      "to": "melaka",
+      "via": [
+        {
+          "latitude": 7,
+          "longitude": 101.5
+        },
+        {
+          "latitude": 4,
+          "longitude": 104.5
+        },
+        {
+          "latitude": 1.5,
+          "longitude": 104.5
+        },
+        {
+          "latitude": 1,
+          "longitude": 104
+        },
+        {
+          "latitude": 1,
+          "longitude": 103.5
+        }
+      ],
+      "title": "파타니 → 말라카",
+      "legacy": false,
+      "distanceKm": 1101.343
+    },
+    {
+      "id": "hoi_an-macao",
+      "from": "hoi_an",
+      "to": "macao",
+      "via": [],
+      "title": "호이안 → 마카오",
+      "legacy": false,
+      "distanceKm": 877.53
+    },
+    {
+      "id": "macao-guangzhou",
+      "from": "macao",
+      "to": "guangzhou",
+      "via": [],
+      "title": "마카오 → 광저우",
+      "legacy": false,
+      "distanceKm": 26.215
+    },
+    {
+      "id": "guangzhou-quanzhou",
+      "from": "guangzhou",
+      "to": "quanzhou",
+      "via": [
+        {
+          "latitude": 22,
+          "longitude": 114.5
+        },
+        {
+          "latitude": 24,
+          "longitude": 118.5
+        }
+      ],
+      "title": "광저우 → 취안저우",
+      "legacy": false,
+      "distanceKm": 646.188
+    },
+    {
+      "id": "quanzhou-ningbo",
+      "from": "quanzhou",
+      "to": "ningbo",
+      "via": [
+        {
+          "latitude": 28.5,
+          "longitude": 122
+        },
+        {
+          "latitude": 29.5,
+          "longitude": 122.5
+        }
+      ],
+      "title": "취안저우 → 닝보",
+      "legacy": false,
+      "distanceKm": 741.569
+    },
+    {
+      "id": "ningbo-jeju",
+      "from": "ningbo",
+      "to": "jeju",
+      "via": [],
+      "title": "닝보 → 제주",
+      "legacy": false,
+      "distanceKm": 636.997
+    },
+    {
+      "id": "jeju-yeosu",
+      "from": "jeju",
+      "to": "yeosu",
+      "via": [],
+      "title": "제주 → 여수",
+      "legacy": false,
+      "distanceKm": 130.588
+    },
+    {
+      "id": "yeosu-busan",
+      "from": "yeosu",
+      "to": "busan",
+      "via": [],
+      "title": "여수 → 부산",
+      "legacy": false,
+      "distanceKm": 118.881
+    },
+    {
+      "id": "busan-hakata",
+      "from": "busan",
+      "to": "hakata",
+      "via": [],
+      "title": "부산 → 하카타",
+      "legacy": false,
+      "distanceKm": 179.652
+    },
+    {
+      "id": "hakata-hirado",
+      "from": "hakata",
+      "to": "hirado",
+      "via": [],
+      "title": "하카타 → 히라도",
+      "legacy": false,
+      "distanceKm": 76.181
+    },
+    {
+      "id": "hirado-nagasaki",
+      "from": "hirado",
+      "to": "nagasaki",
+      "via": [
+        {
+          "latitude": 33.4,
+          "longitude": 129.39999999999998
+        },
+        {
+          "latitude": 33,
+          "longitude": 129.39999999999998
+        }
+      ],
+      "title": "히라도 → 나가사키",
+      "legacy": false,
+      "distanceKm": 103.444
+    },
+    {
+      "id": "nagasaki-sakai",
+      "from": "nagasaki",
+      "to": "sakai",
+      "via": [
+        {
+          "latitude": 31.5,
+          "longitude": 130
+        },
+        {
+          "latitude": 31,
+          "longitude": 130.5
+        },
+        {
+          "latitude": 31,
+          "longitude": 131
+        },
+        {
+          "latitude": 33,
+          "longitude": 134.5
+        }
+      ],
+      "title": "나가사키 → 사카이",
+      "legacy": false,
+      "distanceKm": 821.568
+    },
+    {
+      "id": "san_juan-santo_domingo",
+      "from": "san_juan",
+      "to": "santo_domingo",
+      "via": [
+        {
+          "latitude": 18.5,
+          "longitude": -68
+        },
+        {
+          "latitude": 18,
+          "longitude": -69
+        }
+      ],
+      "title": "산후안 → 산토도밍고",
+      "legacy": false,
+      "distanceKm": 421.797
+    },
+    {
+      "id": "santo_domingo-havana",
+      "from": "santo_domingo",
+      "to": "havana",
+      "via": [
+        {
+          "latitude": 18,
+          "longitude": -68
+        },
+        {
+          "latitude": 20,
+          "longitude": -69
+        },
+        {
+          "latitude": 24,
+          "longitude": -81
+        }
+      ],
+      "title": "산토도밍고 → 아바나",
+      "legacy": false,
+      "distanceKm": 1930.335
+    },
+    {
+      "id": "havana-veracruz",
+      "from": "havana",
+      "to": "veracruz",
+      "via": [],
+      "title": "아바나 → 베라크루스",
+      "legacy": false,
+      "distanceKm": 1487.113
+    },
+    {
+      "id": "santo_domingo-santa_marta",
+      "from": "santo_domingo",
+      "to": "santa_marta",
+      "via": [],
+      "title": "산토도밍고 → 산타마르타",
+      "legacy": false,
+      "distanceKm": 918.894
+    },
+    {
+      "id": "santa_marta-cartagena",
+      "from": "santa_marta",
+      "to": "cartagena",
+      "via": [
+        {
+          "latitude": 11,
+          "longitude": -75.19999999999999
+        },
+        {
+          "latitude": 10.6,
+          "longitude": -75.60000000000002
+        }
+      ],
+      "title": "산타마르타 → 카르타헤나",
+      "legacy": false,
+      "distanceKm": 184.613
+    },
+    {
+      "id": "cartagena-portobelo",
+      "from": "cartagena",
+      "to": "portobelo",
+      "via": [],
+      "title": "카르타헤나 → 포르토벨로",
+      "legacy": false,
+      "distanceKm": 460.69
+    },
+    {
+      "id": "recife-salvador",
+      "from": "recife",
+      "to": "salvador",
+      "via": [
+        {
+          "latitude": -10.5,
+          "longitude": -35.5
+        }
+      ],
+      "title": "헤시피 → 사우바도르",
+      "legacy": false,
+      "distanceKm": 719.451
+    },
+    {
+      "id": "salvador-rio",
+      "from": "salvador",
+      "to": "rio",
+      "via": [
+        {
+          "latitude": -20,
+          "longitude": -39
+        },
+        {
+          "latitude": -23,
+          "longitude": -42
+        }
+      ],
+      "title": "사우바도르 → 리우데자네이루",
+      "legacy": false,
+      "distanceKm": 1334.084
+    },
+    {
+      "id": "rio-buenos_aires",
+      "from": "rio",
+      "to": "buenos_aires",
+      "via": [
+        {
+          "latitude": -35,
+          "longitude": -54
+        },
+        {
+          "latitude": -35,
+          "longitude": -56
+        }
+      ],
+      "title": "리우데자네이루 → 부에노스아이레스",
+      "legacy": false,
+      "distanceKm": 2089.149
+    },
+    {
+      "id": "buenos_aires-callao",
+      "from": "buenos_aires",
+      "to": "callao",
+      "via": [
+        {
+          "latitude": -36,
+          "longitude": -56
+        },
+        {
+          "latitude": -55,
+          "longitude": -65
+        },
+        {
+          "latitude": -56,
+          "longitude": -67
+        },
+        {
+          "latitude": -55,
+          "longitude": -73
+        },
+        {
+          "latitude": -50,
+          "longitude": -77
+        }
+      ],
+      "title": "부에노스아이레스 → 카야오",
+      "legacy": false,
+      "distanceKm": 7877.455
+    },
+    {
+      "id": "callao-guayaquil",
+      "from": "callao",
+      "to": "guayaquil",
+      "via": [
+        {
+          "latitude": -6,
+          "longitude": -81.5
+        },
+        {
+          "latitude": -4,
+          "longitude": -81.5
+        }
+      ],
+      "title": "카야오 → 과야킬",
+      "legacy": false,
+      "distanceKm": 1293.005
+    },
+    {
+      "id": "guayaquil-acapulco",
+      "from": "guayaquil",
+      "to": "acapulco",
+      "via": [
+        {
+          "latitude": -4,
+          "longitude": -82
+        }
+      ],
+      "title": "과야킬 → 아카풀코",
+      "legacy": false,
+      "distanceKm": 3319.482
+    },
+    {
+      "id": "san_juan-arguin",
+      "from": "san_juan",
+      "to": "arguin",
+      "via": [],
+      "title": "산후안 → 아르갱",
+      "legacy": false,
+      "distanceKm": 5170.133
+    },
+    {
+      "id": "salvador-goree",
+      "from": "salvador",
+      "to": "goree",
+      "via": [
+        {
+          "latitude": -1,
+          "longitude": -28
+        }
+      ],
+      "title": "사우바도르 → 고레",
+      "legacy": false,
+      "distanceKm": 3855.194
+    },
+    {
+      "id": "coruna-plymouth",
+      "from": "coruna",
+      "to": "plymouth",
+      "via": [],
+      "title": "라코루냐 → 플리머스",
+      "legacy": false,
+      "distanceKm": 808.696,
+      "alternative": true
+    },
+    {
+      "id": "plymouth-le_havre",
+      "from": "plymouth",
+      "to": "le_havre",
+      "via": [],
+      "title": "플리머스 → 르아브르",
+      "legacy": false,
+      "distanceKm": 298.914,
+      "alternative": true
+    },
+    {
+      "id": "vlissingen-bergen",
+      "from": "vlissingen",
+      "to": "bergen",
+      "via": [],
+      "title": "블리싱언 → 베르겐",
+      "legacy": false,
+      "distanceKm": 988.535,
+      "alternative": true
+    },
+    {
+      "id": "valencia-marseille",
+      "from": "valencia",
+      "to": "marseille",
+      "via": [],
+      "title": "발렌시아 → 마르세유",
+      "legacy": false,
+      "distanceKm": 619.782,
+      "alternative": true
+    },
+    {
+      "id": "goree-elmina",
+      "from": "goree",
+      "to": "elmina",
+      "via": [
+        {
+          "latitude": 12,
+          "longitude": -18
+        },
+        {
+          "latitude": 3,
+          "longitude": -9
+        }
+      ],
+      "title": "고레 → 엘미나",
+      "legacy": false,
+      "distanceKm": 2573.345,
+      "alternative": true
+    },
+    {
+      "id": "arguin-recife",
+      "from": "arguin",
+      "to": "recife",
+      "via": [],
+      "title": "아르갱 → 헤시피",
+      "legacy": false,
+      "distanceKm": 3750.838,
+      "alternative": true
+    },
+    {
+      "id": "lisbon-san_juan",
+      "from": "lisbon",
+      "to": "san_juan",
+      "via": [],
+      "title": "리스본 → 산후안",
+      "legacy": false,
+      "distanceKm": 5843.934,
+      "alternative": true
+    },
+    {
+      "id": "elmina-benguela",
+      "from": "elmina",
+      "to": "benguela",
+      "via": [],
+      "title": "엘미나 → 벵겔라",
+      "legacy": false,
+      "distanceKm": 2499.881,
+      "alternative": true
+    },
+    {
+      "id": "mossel_bay-mozambique",
+      "from": "mossel_bay",
+      "to": "mozambique",
+      "via": [
+        {
+          "latitude": -35.5,
+          "longitude": 28
+        },
+        {
+          "latitude": -31,
+          "longitude": 36
+        },
+        {
+          "latitude": -23,
+          "longitude": 38
+        }
+      ],
+      "title": "모셀만 → 모잠비크섬",
+      "legacy": false,
+      "distanceKm": 3293.027,
+      "alternative": true
+    },
+    {
+      "id": "mozambique-goa",
+      "from": "mozambique",
+      "to": "goa",
+      "via": [],
+      "title": "모잠비크섬 → 고아",
+      "legacy": false,
+      "distanceKm": 4967.394,
+      "alternative": true
+    },
+    {
+      "id": "kilwa-calicut",
+      "from": "kilwa",
+      "to": "calicut",
+      "via": [],
+      "title": "킬와 → 캘리컷",
+      "legacy": false,
+      "distanceKm": 4580.997,
+      "alternative": true
+    },
+    {
+      "id": "mombasa-calicut",
+      "from": "mombasa",
+      "to": "calicut",
+      "via": [],
+      "title": "몸바사 → 캘리컷",
+      "legacy": false,
+      "distanceKm": 4323.279,
+      "alternative": true
+    },
+    {
+      "id": "mogadishu-diu",
+      "from": "mogadishu",
+      "to": "diu",
+      "via": [],
+      "title": "모가디슈 → 디우",
+      "legacy": false,
+      "distanceKm": 3474.401,
+      "alternative": true
+    },
+    {
+      "id": "aden-goa",
+      "from": "aden",
+      "to": "goa",
+      "via": [],
+      "title": "아덴 → 고아",
+      "legacy": false,
+      "distanceKm": 3104.464,
+      "alternative": true
+    },
+    {
+      "id": "diu-goa",
+      "from": "diu",
+      "to": "goa",
+      "via": [],
+      "title": "디우 → 고아",
+      "legacy": false,
+      "distanceKm": 653.206,
+      "alternative": true
+    },
+    {
+      "id": "nagapattinam-aceh",
+      "from": "nagapattinam",
+      "to": "aceh",
+      "via": [],
+      "title": "나가파티남 → 아체",
+      "legacy": false,
+      "distanceKm": 1789.088,
+      "alternative": true
+    },
+    {
+      "id": "hoi_an-quanzhou",
+      "from": "hoi_an",
+      "to": "quanzhou",
+      "via": [],
+      "title": "호이안 → 취안저우",
+      "legacy": false,
+      "distanceKm": 1464.949,
+      "alternative": true
+    },
+    {
+      "id": "quanzhou-busan",
+      "from": "quanzhou",
+      "to": "busan",
+      "via": [],
+      "title": "취안저우 → 부산",
+      "legacy": false,
+      "distanceKm": 1498.687,
+      "alternative": true
+    },
+    {
+      "id": "quanzhou-nagasaki",
+      "from": "quanzhou",
+      "to": "nagasaki",
+      "via": [],
+      "title": "취안저우 → 나가사키",
+      "legacy": false,
+      "distanceKm": 1367.988,
+      "alternative": true
+    },
+    {
+      "id": "ningbo-busan",
+      "from": "ningbo",
+      "to": "busan",
+      "via": [],
+      "title": "닝보 → 부산",
+      "legacy": false,
+      "distanceKm": 872.874,
+      "alternative": true
+    },
+    {
+      "id": "jeju-busan",
+      "from": "jeju",
+      "to": "busan",
+      "via": [],
+      "title": "제주 → 부산",
+      "legacy": false,
+      "distanceKm": 249.468,
+      "alternative": true
+    },
+    {
+      "id": "goree-recife",
+      "from": "goree",
+      "to": "recife",
+      "via": [],
+      "title": "고레 → 헤시피",
+      "legacy": false,
+      "distanceKm": 3156.873,
+      "alternative": true
+    },
+    {
+      "id": "santa_marta-portobelo",
+      "from": "santa_marta",
+      "to": "portobelo",
+      "via": [],
+      "title": "산타마르타 → 포르토벨로",
+      "legacy": false,
+      "distanceKm": 621.031,
+      "alternative": true
+    },
+    {
+      "id": "callao-acapulco",
+      "from": "callao",
+      "to": "acapulco",
+      "via": [],
+      "title": "카야오 → 아카풀코",
+      "legacy": false,
+      "distanceKm": 4063.379,
+      "alternative": true
+    },
+    {
+      "id": "acapulco-nagasaki",
+      "from": "acapulco",
+      "to": "nagasaki",
+      "via": [
+        {
+          "latitude": 25,
+          "longitude": -145
+        },
+        {
+          "latitude": 25,
+          "longitude": 177
+        },
+        {
+          "latitude": 29,
+          "longitude": 145
+        },
+        {
+          "latitude": 31,
+          "longitude": 130
+        },
+        {
+          "latitude": 32,
+          "longitude": 128.5
+        }
+      ],
+      "title": "아카풀코 → 나가사키",
+      "legacy": false,
+      "distanceKm": 13529.581,
+      "scenarioMinYear": 1600,
+      "alternative": true
+    }
+  ]
+}

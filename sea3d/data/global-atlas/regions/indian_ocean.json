@@ -1,0 +1,1669 @@
+{
+  "version": 1,
+  "regionId": "indian_ocean",
+  "name": "홍해·인도양",
+  "featured": [
+    "spice",
+    "cotton",
+    "dye",
+    "incense"
+  ],
+  "imports": [
+    "silver",
+    "wine",
+    "copper",
+    "timber"
+  ],
+  "ports": [
+    {
+      "id": "aden",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "아덴",
+        "en": "Aden"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 12.78,
+          "longitude": 45.02999999999997
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 9.21,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "aden",
+        "name": "아덴",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 12.73502,
+          "longitude": 45.10985000000005
+        },
+        "arrivalRadiusKm": 5,
+        "power": 17,
+        "treasury": 19837,
+        "services": {
+          "rest": 17,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 30,
+            "stock": 82,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 29,
+            "stock": 91,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 22,
+            "stock": 74,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 35,
+            "stock": 95,
+            "minPrice": 21,
+            "maxPrice": 70,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 63,
+            "stock": 52,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 57,
+            "stock": 23,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 63,
+            "stock": 44,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 63,
+            "stock": 37,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 60,
+            "stock": 47,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 50,
+            "stock": 42,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 52,
+            "stock": 44,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-aden",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "아덴의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "jeddah",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "제다",
+        "en": "Jeddah"
+      },
+      "source": {
+        "historyStatus": "source-linked-regional-evidence",
+        "historyUrl": "https://whc.unesco.org/en/list/1361/",
+        "historyNote": "인도양 해상 교역로의 항구 역할.",
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 21.49,
+          "longitude": 39.17000000000007
+        },
+        "offsetKm": 15,
+        "mapCoastKm": 8.42,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "jeddah",
+        "name": "제다",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 21.45503,
+          "longitude": 39.02999999999997
+        },
+        "arrivalRadiusKm": 5,
+        "power": 16,
+        "treasury": 24549,
+        "services": {
+          "rest": 19,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 20,
+            "stock": 102,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 19,
+            "stock": 100,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 2
+          },
+          {
+            "id": "dye",
+            "price": 30,
+            "stock": 98,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 29,
+            "stock": 86,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 53,
+            "stock": 26,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 45,
+            "stock": 47,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 53,
+            "stock": 53,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 53,
+            "stock": 46,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 48,
+            "stock": 36,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 60,
+            "stock": 31,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 64,
+            "stock": 29,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-jeddah",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "제다의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false,
+      "historyCard": {
+        "title": "홍해의 항구 기록",
+        "summary": "여러 문화가 만나는 길목의 무역 장부를 찾아보세요.",
+        "source": "https://whc.unesco.org/en/list/1361/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "muscat",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "무스카트",
+        "en": "Muscat"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 23.61,
+          "longitude": 58.59000000000003
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 10.13,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "muscat",
+        "name": "무스카트",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 23.69687,
+          "longitude": 58.61541999999997
+        },
+        "arrivalRadiusKm": 5,
+        "power": 22,
+        "treasury": 35442,
+        "services": {
+          "rest": 22,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 33,
+            "stock": 88,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 34,
+            "stock": 88,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 27,
+            "stock": 76,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 34,
+            "stock": 84,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 46,
+            "stock": 49,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 50,
+            "stock": 52,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 46,
+            "stock": 41,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 46,
+            "stock": 34,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 53,
+            "stock": 41,
+            "minPrice": 31,
+            "maxPrice": 106,
+            "priceStep": 2
+          },
+          {
+            "id": "salt",
+            "price": 65,
+            "stock": 36,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 50,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-muscat",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "무스카트의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "hormuz",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "호르무즈",
+        "en": "Hormuz"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 27.06,
+          "longitude": 56.460000000000036
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 8.16,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "hormuz",
+        "name": "호르무즈",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 27.06,
+          "longitude": 56.460000000000036
+        },
+        "arrivalRadiusKm": 5,
+        "power": 16,
+        "treasury": 24570,
+        "services": {
+          "rest": 10,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 35,
+            "stock": 88,
+            "minPrice": 21,
+            "maxPrice": 70,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 30,
+            "stock": 93,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 2
+          },
+          {
+            "id": "dye",
+            "price": 27,
+            "stock": 75,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 24,
+            "stock": 75,
+            "minPrice": 14,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 60,
+            "stock": 43,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 56,
+            "stock": 42,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 64,
+            "stock": 46,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 60,
+            "stock": 28,
+            "minPrice": 36,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 59,
+            "stock": 31,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 49,
+            "stock": 26,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 57,
+            "stock": 50,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-hormuz",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "호르무즈의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "diu",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "디우",
+        "en": "Diu"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 20.71,
+          "longitude": 70.99000000000001
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 8.64,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "diu",
+        "name": "디우",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 20.71,
+          "longitude": 70.99000000000001
+        },
+        "arrivalRadiusKm": 5,
+        "power": 25,
+        "treasury": 25479,
+        "services": {
+          "rest": 19,
+          "reupplyUnit": 3,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 30,
+            "stock": 83,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 29,
+            "stock": 89,
+            "minPrice": 17,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 20,
+            "stock": 103,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 31,
+            "stock": 88,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 63,
+            "stock": 50,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 49,
+            "stock": 48,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 2
+          },
+          {
+            "id": "copper",
+            "price": 63,
+            "stock": 42,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 63,
+            "stock": 35,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 52,
+            "stock": 37,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 64,
+            "stock": 32,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 52,
+            "stock": 45,
+            "minPrice": 31,
+            "maxPrice": 104,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-diu",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "디우의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "surat",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "수라트",
+        "en": "Surat"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 21.17,
+          "longitude": 72.82999999999993
+        },
+        "offsetKm": 25,
+        "mapCoastKm": 8.56,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "surat",
+        "name": "수라트",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 21.11165,
+          "longitude": 72.59721000000002
+        },
+        "arrivalRadiusKm": 5,
+        "power": 26,
+        "treasury": 23236,
+        "services": {
+          "rest": 11,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 23,
+            "stock": 79,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 2
+          },
+          {
+            "id": "cotton",
+            "price": 28,
+            "stock": 96,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 25,
+            "stock": 81,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 30,
+            "stock": 92,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 62,
+            "stock": 22,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 56,
+            "stock": 30,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 62,
+            "stock": 49,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 62,
+            "stock": 42,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 59,
+            "stock": 54,
+            "minPrice": 35,
+            "maxPrice": 118,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 49,
+            "stock": 49,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 45,
+            "stock": 41,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-surat",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "수라트의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "goa",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "고아",
+        "en": "Goa"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 15.49,
+          "longitude": 73.81999999999994
+        },
+        "offsetKm": 5,
+        "mapCoastKm": 9.14,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "goa",
+        "name": "고아",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 15.46751,
+          "longitude": 73.77958999999998
+        },
+        "arrivalRadiusKm": 5,
+        "power": 26,
+        "treasury": 28924,
+        "services": {
+          "rest": 14,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 33,
+            "stock": 77,
+            "minPrice": 19,
+            "maxPrice": 66,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 34,
+            "stock": 75,
+            "minPrice": 20,
+            "maxPrice": 68,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 27,
+            "stock": 87,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 20,
+            "stock": 100,
+            "minPrice": 12,
+            "maxPrice": 40,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 64,
+            "stock": 25,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 46,
+            "stock": 32,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 46,
+            "stock": 28,
+            "minPrice": 27,
+            "maxPrice": 92,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 64,
+            "stock": 45,
+            "minPrice": 38,
+            "maxPrice": 128,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 49,
+            "stock": 21,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 61,
+            "stock": 51,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 55,
+            "stock": 39,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-goa",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "고아의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "calicut",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "캘리컷",
+        "en": "Calicut (Kozhikode)"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 11.25,
+          "longitude": 75.76999999999998
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 9.82,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "calicut",
+        "name": "캘리컷",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 11.22671,
+          "longitude": 75.68144000000007
+        },
+        "arrivalRadiusKm": 5,
+        "power": 26,
+        "treasury": 27130,
+        "services": {
+          "rest": 20,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 21,
+            "stock": 75,
+            "minPrice": 12,
+            "maxPrice": 42,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 22,
+            "stock": 81,
+            "minPrice": 13,
+            "maxPrice": 44,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 19,
+            "stock": 96,
+            "minPrice": 11,
+            "maxPrice": 38,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 16,
+            "stock": 74,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 56,
+            "stock": 42,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 58,
+            "stock": 34,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 2
+          },
+          {
+            "id": "copper",
+            "price": 56,
+            "stock": 34,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 2
+          },
+          {
+            "id": "timber",
+            "price": 56,
+            "stock": 27,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 2
+          },
+          {
+            "id": "fish",
+            "price": 61,
+            "stock": 23,
+            "minPrice": 36,
+            "maxPrice": 122,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 51,
+            "stock": 53,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 65,
+            "stock": 37,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-calicut",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "캘리컷의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "cochin",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "코친",
+        "en": "Cochin (Kochi)"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 9.96,
+          "longitude": 76.25
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 9.2,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "cochin",
+        "name": "코친",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 9.93671,
+          "longitude": 76.16181000000006
+        },
+        "arrivalRadiusKm": 5,
+        "power": 26,
+        "treasury": 25993,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 3,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 14,
+            "stock": 72,
+            "minPrice": 8,
+            "maxPrice": 28,
+            "priceStep": 2
+          },
+          {
+            "id": "cotton",
+            "price": 17,
+            "stock": 75,
+            "minPrice": 10,
+            "maxPrice": 34,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 18,
+            "stock": 98,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 31,
+            "stock": 100,
+            "minPrice": 18,
+            "maxPrice": 62,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 47,
+            "stock": 25,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 51,
+            "stock": 41,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 2
+          },
+          {
+            "id": "copper",
+            "price": 51,
+            "stock": 28,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 47,
+            "stock": 45,
+            "minPrice": 28,
+            "maxPrice": 94,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 54,
+            "stock": 30,
+            "minPrice": 32,
+            "maxPrice": 108,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 44,
+            "stock": 25,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 58,
+            "stock": 34,
+            "minPrice": 34,
+            "maxPrice": 116,
+            "priceStep": 2
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-cochin",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "코친의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "galle",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "갈레",
+        "en": "Galle"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 6.03,
+          "longitude": 80.22000000000003
+        },
+        "offsetKm": 0,
+        "mapCoastKm": 8.69,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "galle",
+        "name": "갈레",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 6.03,
+          "longitude": 80.22000000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 17,
+        "treasury": 25258,
+        "services": {
+          "rest": 23,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 23,
+            "stock": 80,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 28,
+            "stock": 78,
+            "minPrice": 16,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 23,
+            "stock": 98,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 30,
+            "stock": 77,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 62,
+            "stock": 39,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 48,
+            "stock": 28,
+            "minPrice": 28,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 62,
+            "stock": 31,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 62,
+            "stock": 24,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 51,
+            "stock": 52,
+            "minPrice": 30,
+            "maxPrice": 102,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 63,
+            "stock": 47,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 45,
+            "stock": 42,
+            "minPrice": 27,
+            "maxPrice": 90,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-galle",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "갈레의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "nagapattinam",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "나가파티남",
+        "en": "Nagapattinam"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 10.76,
+          "longitude": 79.84000000000003
+        },
+        "offsetKm": 10,
+        "mapCoastKm": 7.91,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "nagapattinam",
+        "name": "나가파티남",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 10.75999,
+          "longitude": 79.93154000000004
+        },
+        "arrivalRadiusKm": 5,
+        "power": 14,
+        "treasury": 22282,
+        "services": {
+          "rest": 17,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 27,
+            "stock": 84,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 16,
+            "stock": 104,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 27,
+            "stock": 79,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 2
+          },
+          {
+            "id": "incense",
+            "price": 26,
+            "stock": 100,
+            "minPrice": 15,
+            "maxPrice": 52,
+            "priceStep": 2
+          },
+          {
+            "id": "silver",
+            "price": 50,
+            "stock": 30,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 62,
+            "stock": 41,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 2
+          },
+          {
+            "id": "copper",
+            "price": 50,
+            "stock": 22,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 50,
+            "stock": 50,
+            "minPrice": 30,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 65,
+            "stock": 30,
+            "minPrice": 39,
+            "maxPrice": 130,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 55,
+            "stock": 25,
+            "minPrice": 33,
+            "maxPrice": 110,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 49,
+            "stock": 46,
+            "minPrice": 29,
+            "maxPrice": 98,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-nagapattinam",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "나가파티남의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    },
+    {
+      "id": "chittagong",
+      "region": "indian_ocean",
+      "name": {
+        "ko": "치타공",
+        "en": "Chittagong"
+      },
+      "source": {
+        "historyStatus": "history-review-required",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "approximate-city-seed-not-WPI-verified",
+        "seed": {
+          "latitude": 22.35,
+          "longitude": 91.81999999999994
+        },
+        "offsetKm": 20,
+        "mapCoastKm": 10.96,
+        "mapAnchorQuality": "approximate-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "scenarioYearStatus": "no-exact-year-claim",
+      "enginePort": {
+        "id": "chittagong",
+        "name": "치타공",
+        "regionId": "indian_ocean-coast",
+        "anchor": {
+          "latitude": 22.25998,
+          "longitude": 91.65169000000003
+        },
+        "arrivalRadiusKm": 5,
+        "power": 18,
+        "treasury": 32093,
+        "services": {
+          "rest": 18,
+          "reupplyUnit": 3,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 18,
+            "stock": 99,
+            "minPrice": 10,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "cotton",
+            "price": 23,
+            "stock": 101,
+            "minPrice": 13,
+            "maxPrice": 46,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 14,
+            "stock": 82,
+            "minPrice": 8,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "incense",
+            "price": 25,
+            "stock": 89,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "silver",
+            "price": 57,
+            "stock": 27,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 2
+          },
+          {
+            "id": "wine",
+            "price": 63,
+            "stock": 33,
+            "minPrice": 37,
+            "maxPrice": 126,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 57,
+            "stock": 54,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 57,
+            "stock": 47,
+            "minPrice": 34,
+            "maxPrice": 114,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 44,
+            "stock": 22,
+            "minPrice": 26,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 56,
+            "stock": 52,
+            "minPrice": 33,
+            "maxPrice": 112,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 62,
+            "stock": 26,
+            "minPrice": 37,
+            "maxPrice": 124,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-chittagong",
+        "chapter": "홍해·인도양 · 항해 장부",
+        "hook": "치타공의 항구에서 항해일지의 새 인장을 찾으세요.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": false
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "version": 1,
+  "regionId": "atlantic_iberia",
+  "name": "대서양·이베리아",
+  "featured": [
+    "wine",
+    "olive_oil",
+    "salt",
+    "fish"
+  ],
+  "imports": [
+    "spice",
+    "cloth",
+    "timber"
+  ],
+  "ports": [
+    {
+      "id": "lisbon",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "리스본",
+        "en": "Lisbon"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "lisbon",
+        "name": "리스본",
+        "regionId": "lisbon-coast",
+        "anchor": {
+          "latitude": 38.65,
+          "longitude": -9.65
+        },
+        "arrivalRadiusKm": 8,
+        "power": 10,
+        "treasury": 16000,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 18,
+            "stock": 100,
+            "minPrice": 12,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 68,
+            "stock": 24,
+            "minPrice": 50,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 22,
+            "stock": 60,
+            "minPrice": 14,
+            "maxPrice": 42,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-lisbon",
+        "chapter": "01 · 빈 항해일지",
+        "hook": "장부 보관인의 작은 항해일지를 받아들인다. 수평선 너머에 남은 기록들을 잇는 것이 당신의 첫 임무다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "setubal",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "세투발",
+        "en": "Setúbal"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "setubal",
+        "name": "세투발",
+        "regionId": "setubal-coast",
+        "anchor": {
+          "latitude": 38.3,
+          "longitude": -9.38
+        },
+        "arrivalRadiusKm": 8,
+        "power": 10,
+        "treasury": 18000,
+        "services": {
+          "rest": 12,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "spice",
+            "price": 92,
+            "stock": 22,
+            "minPrice": 65,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 13,
+            "stock": 100,
+            "minPrice": 8,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 9,
+            "stock": 100,
+            "minPrice": 5,
+            "maxPrice": 17,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-setubal",
+        "chapter": "02 · 첫 교역의 인장",
+        "hook": "오랜 항로를 잇는 첫 인장이 여관에 있다. 장부를 정리하고 여정을 북쪽과 남쪽으로 나눌 수 있다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "porto",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "포르투",
+        "en": "Porto"
+      },
+      "source": {
+        "historyStatus": "source-linked",
+        "historyUrl": "https://whc.unesco.org/en/list/755/",
+        "historyNote": "포르투의 해상 교역 유산.",
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "porto",
+        "name": "포르투",
+        "regionId": "porto-coast",
+        "anchor": {
+          "latitude": 41.14,
+          "longitude": -8.97
+        },
+        "arrivalRadiusKm": 8,
+        "power": 12,
+        "treasury": 21000,
+        "services": {
+          "rest": 15,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "wine",
+            "price": 28,
+            "stock": 90,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 30,
+            "stock": 85,
+            "minPrice": 18,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 70,
+            "stock": 20,
+            "minPrice": 49,
+            "maxPrice": 105,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 61,
+            "stock": 35,
+            "minPrice": 42,
+            "maxPrice": 95,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 42,
+            "stock": 24,
+            "minPrice": 22,
+            "maxPrice": 70,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-porto",
+        "chapter": "03 · 강가의 붉은 인장",
+        "hook": "창고 장부의 남은 한 장에서 북쪽 항구와의 오래된 거래 기록을 발견한다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true,
+      "historyCard": {
+        "title": "도우루강의 교역 장부",
+        "summary": "강과 바다를 연결하는 도시에서 상인들의 기록을 모으세요.",
+        "source": "https://whc.unesco.org/en/list/755/",
+        "status": "reference-only; no historical quest implementation yet"
+      }
+    },
+    {
+      "id": "coruna",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "라코루냐",
+        "en": "A Coruña"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "coruna",
+        "name": "라코루냐",
+        "regionId": "coruna-coast",
+        "anchor": {
+          "latitude": 43.57,
+          "longitude": -8.61
+        },
+        "arrivalRadiusKm": 8,
+        "power": 13,
+        "treasury": 24000,
+        "services": {
+          "rest": 18,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "wine",
+            "price": 65,
+            "stock": 25,
+            "minPrice": 39,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 22,
+            "stock": 100,
+            "minPrice": 13,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 16,
+            "stock": 100,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 49,
+            "stock": 45,
+            "minPrice": 28,
+            "maxPrice": 78,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 31,
+            "stock": 35,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-coruna",
+        "chapter": "04 · 북풍의 해도",
+        "hook": "옛 항해자가 남긴 바람 표기가 해도의 윗부분을 채운다. 뱃길은 무리한 직선 대신 바깥바다를 따라 이어진다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "lagos",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "라고스",
+        "en": "Lagos"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "lagos",
+        "name": "라고스",
+        "regionId": "lagos-coast",
+        "anchor": {
+          "latitude": 37.135,
+          "longitude": -8.985
+        },
+        "arrivalRadiusKm": 8,
+        "power": 11,
+        "treasury": 20000,
+        "services": {
+          "rest": 13,
+          "reupplyUnit": 2,
+          "repairUnit": 3
+        },
+        "goods": [
+          {
+            "id": "cloth",
+            "price": 54,
+            "stock": 33,
+            "minPrice": 30,
+            "maxPrice": 84,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 12,
+            "stock": 100,
+            "minPrice": 6,
+            "maxPrice": 24,
+            "priceStep": 1
+          },
+          {
+            "id": "olive_oil",
+            "price": 25,
+            "stock": 95,
+            "minPrice": 16,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 18,
+            "stock": 90,
+            "minPrice": 10,
+            "maxPrice": 34,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 49,
+            "stock": 30,
+            "minPrice": 30,
+            "maxPrice": 80,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-lagos",
+        "chapter": "05 · 남쪽을 비춘 불빛",
+        "hook": "소금 창고의 오래된 표식이 남쪽 항로의 첫 기록으로 남아 있다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "cadiz",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "카디스",
+        "en": "Cádiz"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "cadiz",
+        "name": "카디스",
+        "regionId": "cadiz-coast",
+        "anchor": {
+          "latitude": 36.495,
+          "longitude": -6.44
+        },
+        "arrivalRadiusKm": 8,
+        "power": 14,
+        "treasury": 27000,
+        "services": {
+          "rest": 18,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "olive_oil",
+            "price": 49,
+            "stock": 27,
+            "minPrice": 29,
+            "maxPrice": 78,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 45,
+            "stock": 30,
+            "minPrice": 26,
+            "maxPrice": 70,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 32,
+            "stock": 45,
+            "minPrice": 19,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "citrus",
+            "price": 16,
+            "stock": 95,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 29,
+            "stock": 85,
+            "minPrice": 17,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 40,
+            "stock": 40,
+            "minPrice": 22,
+            "maxPrice": 72,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-cadiz",
+        "chapter": "06 · 도자기 상자의 서명",
+        "hook": "상자 바닥에 봉인된 장부의 서명은 해협 맞은편 장터를 가리킨다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "tangier",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "탕헤르",
+        "en": "Tangier"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "tangier",
+        "name": "탕헤르",
+        "regionId": "tangier-coast",
+        "anchor": {
+          "latitude": 35.875,
+          "longitude": -5.8
+        },
+        "arrivalRadiusKm": 8,
+        "power": 15,
+        "treasury": 30000,
+        "services": {
+          "rest": 20,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "ceramics",
+            "price": 67,
+            "stock": 25,
+            "minPrice": 42,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "citrus",
+            "price": 40,
+            "stock": 30,
+            "minPrice": 24,
+            "maxPrice": 63,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 26,
+            "stock": 95,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 58,
+            "stock": 40,
+            "minPrice": 34,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 64,
+            "stock": 25,
+            "minPrice": 37,
+            "maxPrice": 95,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-tangier",
+        "chapter": "07 · 두 바다의 장부",
+        "hook": "낯선 항구의 서기는 장부의 나머지 절반이 남쪽 도시에 있다고 전한다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "casablanca",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "카사블랑카",
+        "en": "Casablanca"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "casablanca",
+        "name": "카사블랑카",
+        "regionId": "casablanca-coast",
+        "anchor": {
+          "latitude": 33.765,
+          "longitude": -7.76
+        },
+        "arrivalRadiusKm": 8,
+        "power": 16,
+        "treasury": 32000,
+        "services": {
+          "rest": 20,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "dye",
+            "price": 58,
+            "stock": 23,
+            "minPrice": 34,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 32,
+            "stock": 85,
+            "minPrice": 19,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 18,
+            "stock": 95,
+            "minPrice": 10,
+            "maxPrice": 37,
+            "priceStep": 1
+          },
+          {
+            "id": "olive_oil",
+            "price": 52,
+            "stock": 28,
+            "minPrice": 32,
+            "maxPrice": 79,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 56,
+            "stock": 42,
+            "minPrice": 33,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 55,
+            "stock": 25,
+            "minPrice": 34,
+            "maxPrice": 86,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-casablanca",
+        "chapter": "08 · 바람의 저울",
+        "hook": "시장 저울 옆의 문서에는 여섯 개의 기록을 이어 만든 새 항해일지의 설계가 있다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "safi",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "사피",
+        "en": "Safi"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "safi",
+        "name": "사피",
+        "regionId": "safi-coast",
+        "anchor": {
+          "latitude": 32.335,
+          "longitude": -9.485
+        },
+        "arrivalRadiusKm": 8,
+        "power": 17,
+        "treasury": 33000,
+        "services": {
+          "rest": 21,
+          "reupplyUnit": 2,
+          "repairUnit": 4
+        },
+        "goods": [
+          {
+            "id": "copper",
+            "price": 63,
+            "stock": 26,
+            "minPrice": 39,
+            "maxPrice": 101,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 24,
+            "stock": 100,
+            "minPrice": 14,
+            "maxPrice": 47,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 14,
+            "stock": 100,
+            "minPrice": 7,
+            "maxPrice": 31,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 48,
+            "stock": 40,
+            "minPrice": 28,
+            "maxPrice": 74,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 24,
+            "stock": 55,
+            "minPrice": 12,
+            "maxPrice": 45,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-safi",
+        "chapter": "09 · 푸른 유약의 인장",
+        "hook": "푸른 유약 표식이 찍힌 마지막 거래 문서에 더 남쪽의 정박 지점이 적혀 있다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    },
+    {
+      "id": "agadir",
+      "region": "atlantic_iberia",
+      "name": {
+        "ko": "아가디르",
+        "en": "Agadir"
+      },
+      "source": {
+        "historyStatus": "legacy-game-content-history-review",
+        "historyUrl": null,
+        "historyNote": null,
+        "coordinateStatus": "legacy-exact-game-anchor"
+      },
+      "scenarioMinYear": null,
+      "enginePort": {
+        "id": "agadir",
+        "name": "아가디르",
+        "regionId": "agadir-coast",
+        "anchor": {
+          "latitude": 30.43,
+          "longitude": -9.88
+        },
+        "arrivalRadiusKm": 8,
+        "power": 18,
+        "treasury": 36000,
+        "services": {
+          "rest": 24,
+          "reupplyUnit": 2,
+          "repairUnit": 5
+        },
+        "goods": [
+          {
+            "id": "ceramics",
+            "price": 53,
+            "stock": 30,
+            "minPrice": 33,
+            "maxPrice": 82,
+            "priceStep": 1
+          },
+          {
+            "id": "citrus",
+            "price": 13,
+            "stock": 100,
+            "minPrice": 7,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 12,
+            "stock": 100,
+            "minPrice": 6,
+            "maxPrice": 27,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 66,
+            "stock": 25,
+            "minPrice": 38,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 65,
+            "stock": 35,
+            "minPrice": 39,
+            "maxPrice": 103,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 52,
+            "stock": 32,
+            "minPrice": 30,
+            "maxPrice": 82,
+            "priceStep": 1
+          }
+        ]
+      },
+      "discovery": {
+        "id": "ink-agadir",
+        "chapter": "10 · 수평선의 이름",
+        "hook": "완성된 항해일지에 선장의 이름을 기록할 차례다. 당신이 선택한 부·교역·발견·함대 목표가 이제 그 이야기의 결말을 정한다.",
+        "contentStatus": "fictional-hook-not-implemented-reward"
+      },
+      "legacy": true
+    }
+  ]
+}
