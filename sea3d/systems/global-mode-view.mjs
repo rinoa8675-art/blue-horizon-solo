@@ -19,7 +19,7 @@ export function mountGlobalModeControls(host,{getSnapshot,dispatch}){
   if(!busy)input.checked=mode;options.hidden=!mode;input.disabled=busy||g?.loading===true;era.disabled=start.disabled=busy;
   if(mode&&g&&!busy){era.value=g.scenarioId;start.value=g.startPortId;}
   badge.hidden=!mode;badge.textContent=mode?(g?.yearLabel??'세계 시간')+' · 로컬 세션':'';
-  status.textContent=error||(mode?((g?.portCount??0)+'개 시대별 항구 · 7/30일 로컬 세션 · 20년 표시(가속 시간). 저장·멀티 미연결.'):g?.loading?'세계 지도를 불러오는 중…':'지역 3D 외형은 기존 임시 모델을 사용합니다.');
+  status.textContent=error||(mode?((g?.portCount??0)+'개 시대별 항구 · 7/30일 로컬 세션 · 20년 표시(가속 시간). 클라우드 수동 저장 후보 · 멀티 미연결.'):g?.loading?'세계 지도를 불러오는 중…':'지역 3D 외형은 기존 임시 모델을 사용합니다.');
  }
  async function send(action){busy=true;error='';refresh();try{const r=await dispatch(action);if(r===false||r?.ok===false)error=r?.message||'선택하지 못했습니다.';}catch{error='세계 항해 설정을 읽지 못했습니다.';}finally{busy=false;refresh();}}
  input.onchange=()=>void send({type:'setCampaign',campaign:input.checked?'global':'classic'});

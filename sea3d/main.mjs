@@ -33,6 +33,8 @@ import {loadGlobalAtlas} from './systems/global-atlas.mjs';
 import {prepareGlobalCampaign,globalLocalLobby,globalVoyagePlan,globalAdjacentRoutes,globalShipPreview,GLOBAL_MOTION_CLOCK_RATE} from './systems/global-campaign.mjs';
 import {mountGlobalModeControls,mountGlobalRoutePicker,mountGlobalShipPreview} from './systems/global-mode-view.mjs';
 import {createGlobalPortSearch} from './systems/global-port-search.mjs';
+import {createGlobalSaveContext} from './systems/global-checkpoint.mjs';
+import {prepareGlobalRestoreModel} from './systems/global-restore-model.mjs';
 import {canUseSoloCheckpoint} from './systems/campaign-save-policy.mjs';
 import {createGlobalShipyardState,getGlobalShipyardView,quoteGlobalShipyard,commitGlobalShipyard} from './systems/global-shipyard.mjs';
 import {mountGlobalShipyard} from './systems/global-shipyard-view.mjs';
@@ -48,14 +50,14 @@ const globalRead=async path=>{const r=await fetch('./data/global-atlas/'+path);i
 async function selectGlobalCampaign(options={}){
  if(globalLoading||match.phase!=='lobby')return {ok:false,message:'새 항해 시작 전만 변경 가능합니다.'};globalLoading=true;
  try{globalAtlas??=await loadGlobalAtlas(globalRead);globalShipCatalog??=await globalRead('ships.json');const candidate=await prepareGlobalCampaign(globalAtlas,options);if(match.phase!=='lobby')throw Error('lobby_closed');
- globalCampaign=candidate;globalWorld=true;extendedWorld=false;match=globalLocalLobby(candidate,actor,clockMs());CLOCK_RATE=GLOBAL_MOTION_CLOCK_RATE;return {ok:true};
+ globalSaveContext=null;globalSaveContextPending=null;globalSaveContextError='';globalCampaign=candidate;globalWorld=true;extendedWorld=false;match=globalLocalLobby(candidate,actor,clockMs());CLOCK_RATE=GLOBAL_MOTION_CLOCK_RATE;return {ok:true};
  }catch{return {ok:false,message:'세계 항해 지도를 불러오지 못했습니다. 기존 모드는 유지됩니다.'};}finally{globalLoading=false;}
 }
 const globalYearInfo=()=>{if(!globalCampaign)return null;const v=getVictoryView(match,{actorId:actor,nowMs:clockMs()}),days=v.clock?.virtualElapsedDays??0;return {elapsedYears:days/365,yearLabel:(globalCampaign.scenario.yearGates?'세계 시간 ':'가상 시대 · ')+(globalCampaign.scenario.startYear+Math.floor(days/365))+'년 '+(days%365+1)+'일 / 20년',scenarioId:globalCampaign.scenario.id,startPortId:globalCampaign.startPortId,portCount:globalCampaign.ports.length,loading:globalLoading};};
 let battleView=null,battleStartClock=0,battleStartLocal=0,battlePaused=false,battleIdSeq=0,battleReceipts=[],quickEnded=null,battleChoosing=false;
 let npcLoot=null,pendingLoot=null,npcLootView=null;
 let researchState=null,researchPanel=null;
-let cloudControls=null,cloudBusy=false,cloudModal=false;
+let cloudControls=null,cloudBridge=null,cloudBusy=false,cloudModal=false,globalSaveContext=null,globalSaveContextPending=null,globalSaveContextError='';
 const makeLobby=(expanded=false)=>applyVictoryLobbyAction(createVictoryMatch(expanded?mergeWorldVictoryProfile({...profile,durationChoices:[30]},{soloTargets:SUGGESTED_SOLO_TARGETS[30]}):profile,{matchId:expanded?'blue-horizon-world-campaign':'blue-horizon-3d-test',nowMs:0}),{type:'register'},{actorId:actor,nowMs:0});
 let match=makeLobby(),discovered=false;
 const catalog=()=>globalWorld?globalCampaign.ports:extendedWorld?WORLD_PORT_CATALOG:DEFAULT_PORT_CATALOG;
@@ -168,7 +170,7 @@ function dispatch(a){
  if(a.type==='setCampaign'){
  if(match.phase!=='lobby'||!['classic','extended','global'].includes(a.campaign))return {ok:false,message:'새 항해 시작 전만 변경 가능합니다.'};
  if(a.campaign==='global')return selectGlobalCampaign();
- globalWorld=false;globalCampaign=null;extendedWorld=a.campaign==='extended';match=makeLobby(extendedWorld);CLOCK_RATE=extendedWorld?WORLD_CLOCK_RECOMMENDATION.gameMsPerMotionMs:3600;
+ globalWorld=false;globalCampaign=null;globalSaveContext=null;globalSaveContextPending=null;globalSaveContextError='';extendedWorld=a.campaign==='extended';match=makeLobby(extendedWorld);CLOCK_RATE=extendedWorld?WORLD_CLOCK_RECOMMENDATION.gameMsPerMotionMs:3600;
  }else if(a.type==='start'){
  if(cloudControls&&!cloudControls.startAllowed())return {ok:false,message:'서버 저장을 먼저 확인하고 이어하기 또는 새 항해를 선택하세요.'};
  if(match.phase!=='lobby'||!landIndex||!['discovery','wealth','trade_profit','naval_power'].includes(a.goal)||![7,30].includes(a.durationDays))return {ok:false,message:'지도 준비 후 사용 가능한 싱글 목표를 선택하세요.'};
@@ -457,8 +459,10 @@ const ui=mountVoyageUI($('#voyage-ui'),{getSnapshot:snapshot,dispatch},{subtitle
 mountGlobalModeControls($('#voyage-ui'),{getSnapshot:snapshot,dispatch});
 
 function saveContext(mode=extendedWorld?'extended':'classic'){return landIndex?{actorId:actor,mode,expectedMatchId:mode==='extended'?'blue-horizon-world-campaign':'blue-horizon-3d-test',expectedProfile:mode==='extended'?mergeWorldVictoryProfile({...profile,durationChoices:[30]},{soloTargets:SUGGESTED_SOLO_TARGETS[30]}):profile,landIndex}:null;}
+function selectedSaveContext(){if(!globalWorld)return saveContext();if(!globalSaveContext&&landIndex&&!globalSaveContextPending&&!globalSaveContextError){const candidate=globalCampaign;const pending=createGlobalSaveContext({campaign:candidate,shipCatalog:globalShipCatalog,landIndex,actorId:actor}).then(ctx=>{if(globalWorld&&globalCampaign===candidate)globalSaveContext=ctx;}).catch(()=>{if(globalWorld&&globalCampaign===candidate)globalSaveContextError='세계 저장 자료를 준비하지 못했습니다. 시대 또는 출발지를 다시 선택하세요.';}).finally(()=>{if(globalSaveContextPending===pending)globalSaveContextPending=null;});globalSaveContextPending=pending;}return globalSaveContext;}
+const globalContextCache=new Map();async function resolveGlobalSaveContext(meta){if(!landIndex)throw Error('checkpoint_global_context_invalid');const key=JSON.stringify([meta?.scenarioId,meta?.startPortId,meta?.rulesVersion,meta?.dataFingerprint]);if(!globalContextCache.has(key)){globalAtlas??=await loadGlobalAtlas(globalRead);globalShipCatalog??=await globalRead('ships.json');const campaign=await prepareGlobalCampaign(globalAtlas,{scenarioId:meta?.scenarioId,startPortId:meta?.startPortId}),ctx=await createGlobalSaveContext({campaign,shipCatalog:globalShipCatalog,landIndex,actorId:actor});if(ctx.globalRulesVersion!==meta?.rulesVersion||ctx.dataFingerprint!==meta?.dataFingerprint)throw Error('checkpoint_global_data_mismatch');globalContextCache.set(key,ctx);}return globalContextCache.get(key);}
 function saveBoundary(){return {battleView:!!battleView,battleChoosing:!!battleChoosing,quickEnded:!!quickEnded,pendingLoot:!!pendingLoot,npcLootView:!!npcLootView,territoryView:!!territoryView,territoryActive:!!territoryActive,researchPanel:!!researchPanel,portModalOpen:!$('#port-economy-root .pem-panel').hidden,locationMenuVisible:!!locationMenu.visible,sailing:!!sailing};}
-function safeCheckpoint(){return canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive})&&!atlasView&&!routeAuto&&['running','finished'].includes(match.phase)&&!!portEconomy&&state.speed===0&&assessCheckpointBoundary(saveBoundary()).ok;}
+function safeCheckpoint(){return canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive})&&!globalShipView&&!atlasView&&!routeAuto&&['running','finished'].includes(match.phase)&&!!portEconomy&&state.speed===0&&assessCheckpointBoundary(saveBoundary()).ok;}
 function captureCloudCheckpoint(){
  if(!safeCheckpoint())throw Error('checkpoint_active');
  // Settle actual prior exposure before snapping position/clock; no rollback or offline advancement.
@@ -468,13 +472,13 @@ function captureCloudCheckpoint(){
  const coast=landIndex.nearestCoastKm(state),km=typeof coast==='number'?coast:coast?.distanceKm;
  region=weatherRegionForPosition(state.latitude,state.longitude,{coastal:Number.isFinite(km)&&km<30,reefRisk:0,currentRisk:.35,nearSafeHarbor:false});
  wx=evaluateWeather(weather,{...weatherContext(weather.cursorMs),nowMs:weather.cursorMs});
- return createSoloCheckpoint({actorId:actor,gameClock,match,portEconomy,weather,battlePartsById,npcLoot,researchState,nav:{state,strategy,region,target,lastWater,discovered,locationRevision,travelLog,battleIdSeq,battleReceipts,territorySeq,territoryReceipts}},saveContext(),saveBoundary());
+ const context=selectedSaveContext();if(!context)throw Error('checkpoint_global_context_invalid');return createSoloCheckpoint({actorId:actor,gameClock,match,portEconomy,weather,battlePartsById,npcLoot,researchState,...(globalWorld?{scenarioId:globalCampaign.scenario.id,startPortId:globalCampaign.startPortId,globalRulesVersion:context.globalRulesVersion,dataFingerprint:context.dataFingerprint,globalShipyard}:{}),nav:{state,strategy,region,target,lastWater,discovered,locationRevision,travelLog,battleIdSeq,battleReceipts,territorySeq,territoryReceipts}},context,saveBoundary());
 }
-function restoreCloudCheckpoint(value){
+async function restoreCloudCheckpoint(value){
  if(!canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive})||match.phase!=='lobby'||!assessCheckpointBoundary(saveBoundary()).ok)throw Error('checkpoint_active');
- const s=validateSoloCheckpoint(value,saveContext()),n=s.nav;
+ const context=selectedSaveContext();if(!context)throw Error('checkpoint_global_context_invalid');const s=validateSoloCheckpoint(value,context),n=s.nav,priorMatch=match,priorCampaign=globalCampaign;let restoredModel=null;if(globalWorld){const isCurrent=()=>globalWorld&&globalCampaign===priorCampaign&&match===priorMatch&&!worldVisualActive&&!atlasView&&!globalShipView&&cloudBridge?.state()==='connected';restoredModel=await prepareGlobalRestoreModel({shipId:s.globalShipyard.flagshipClass,mobile:slowMode(),load:loadJoseonModel,isCurrent,dispose:disposeModel});if(!isCurrent()){if(restoredModel)disposeModel(restoredModel);throw Error('cloud_not_connected');}}
  // Atomic application of a fully validated immutable copy. No settlement or command replay.
- CLOCK_RATE=extendedWorld?WORLD_CLOCK_RECOMMENDATION.gameMsPerMotionMs:3600;activeRoute=null;routeAuto=false;routeIndex=0;match=s.match;portEconomy=s.portEconomy;weather=s.weather;battlePartsById=s.battlePartsById;npcLoot=s.npcLoot;researchState=s.researchState;gameClock=s.gameClock;
+ CLOCK_RATE=globalWorld?GLOBAL_MOTION_CLOCK_RATE:extendedWorld?WORLD_CLOCK_RECOMMENDATION.gameMsPerMotionMs:3600;activeRoute=null;routeAuto=false;routeIndex=0;match=s.match;portEconomy=s.portEconomy;weather=s.weather;battlePartsById=s.battlePartsById;npcLoot=s.npcLoot;researchState=s.researchState;gameClock=s.gameClock;if(globalWorld){globalShipyard=s.globalShipyard;if(restoredModel){optionalVisualControls?.reset();const old=ships[0];fleet.remove(old);ships[0]=restoredModel;fleet.add(restoredModel);if(old.userData?.asset==='joseon-original-game-art')disposeModel(old);}}
  Object.assign(state,n.state);strategy=n.strategy;region=n.region;target=n.target;lastWater=n.lastWater;discovered=n.discovered;locationRevision=n.locationRevision;travelLog=n.travelLog;battleIdSeq=n.battleIdSeq;battleReceipts=n.battleReceipts;territorySeq=n.territorySeq;territoryReceipts=n.territoryReceipts;
  const portTarget=catalog().find(p=>greatCircleDistanceKm(p.anchor,target)<.000001);targetName=portTarget?portTarget.name+' 항구 (게임 목적지)':'대서양 표지 (발견 목표)';
  sailing=false;steer=0;state.speed=0;lastWeatherAt=weather.cursorMs;last=performance.now();wx=evaluateWeather(weather,{...weatherContext(weather.cursorMs),nowMs:weather.cursorMs});navWarning='서버 저장에서 항해를 복원했습니다.';ui.update();renderWorld();
@@ -499,9 +503,9 @@ function renderWorldVoyage(now){
 }
 if(window.parent!==window&&typeof window.createFableMeldBridge==='function'){
  const worldBridge=new WorldBridge({window,onState:s=>worldControls?.connection(s)});
- worldControls=mountWorldCampaign({bridge:worldBridge,catalog:WORLD_PORT_CATALOG,onModal:value=>{cloudModal=value;steer=0;},onVisualState:v=>worldDisplay.update(v),onVisualMode:setWorldVisualMode,onPortDirectory:ports=>{worldVisiblePorts=ports;if(worldMap3d)worldMap3d.setPorts(ports)}});
- const bridge=window.createFableMeldBridge(()=>cloudControls?.update());
- cloudControls=mountSoloCloudUI({bridge,getContext:()=>saveContext(),getOtherContext:()=>saveContext(extendedWorld?'classic':'extended'),getMode:()=>globalWorld?'global':extendedWorld?'extended':'classic',isSupported:()=>canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive}),getPhase:()=>match.phase,capture:captureCloudCheckpoint,restore:restoreCloudCheckpoint,isSafe:safeCheckpoint,onModal:value=>{cloudModal=value;steer=0;},onBusy:value=>{cloudBusy=value;steer=0;}});
+ worldControls=mountWorldCampaign({bridge:worldBridge,catalog:WORLD_PORT_CATALOG,canOpen:()=>!cloudBusy,onModal:value=>{cloudModal=value;steer=0;},onVisualState:v=>worldDisplay.update(v),onVisualMode:setWorldVisualMode,onPortDirectory:ports=>{worldVisiblePorts=ports;if(worldMap3d)worldMap3d.setPorts(ports)}});
+ const bridge=window.createFableMeldBridge(()=>cloudControls?.update());cloudBridge=bridge;
+ cloudControls=mountSoloCloudUI({bridge,getContext:()=>selectedSaveContext(),getOtherContext:()=>saveContext(extendedWorld?'classic':'extended'),getSlotContexts:()=>({classic:saveContext('classic'),extended:saveContext('extended')}),resolveGlobalContext:resolveGlobalSaveContext,getContextError:()=>globalWorld?globalSaveContextError:'',getMode:()=>globalWorld?'global':extendedWorld?'extended':'classic',isSupported:()=>canUseSoloCheckpoint({globalWorld,serverVisualActive:worldVisualActive}),getPhase:()=>match.phase,capture:captureCloudCheckpoint,restore:restoreCloudCheckpoint,isSafe:safeCheckpoint,onModal:value=>{cloudModal=value;steer=0;},onBusy:value=>{cloudBusy=value;steer=0;}});
  cloudControls.update();
 }
 

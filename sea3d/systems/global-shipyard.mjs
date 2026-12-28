@@ -27,6 +27,22 @@ function check(state,v,p){
  const flagship=p.fleet.find(x=>x.shipId==='flagship');if(flagship)need(flagship.classId===c,'fleet_mismatch');
  return flagship;
 }
+/** Validates restored local state against its ledger and pinned model prices. */
+export function validateGlobalShipyardState(state,victory,actorId,catalog,research,campaign){
+ const v=restoreVictoryState(victory),p=v.players.find(x=>x.id===actorId);need(world(v)&&p&&campaign?.scenario&&Array.isArray(research?.players),'local_global_required');
+ const exactKeys=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===keys.slice().sort().join(',');
+ need(exactKeys(state,['version','matchId','revision','permit','flagshipClass','receipts']),'invalid_state');check(state,v,p);
+ const records=research.players.find(x=>x.id===actorId)?.records;need(Array.isArray(records),'research_required');let previousTime=-1,previousLedger=0;
+ for(const r of state.receipts){
+  need(exactKeys(r,['revision','type','target','portId','cost','ledgerRevision','nowMs'])&&Number.isSafeInteger(r.nowMs)&&r.nowMs>=v.startedAtMs&&r.nowMs<=v.lastNowMs&&r.nowMs>=previousTime&&r.ledgerRevision>previousLedger,'receipt_order');
+  const completed=tech=>records.some(x=>x.techId===tech&&x.finishAtMs<=r.nowMs&&x.ledgerRevisionAfter<r.ledgerRevision);
+  const days=Math.floor((r.nowMs-v.startedAtMs)*v.profile.virtualDays/(v.endsAtMs-v.startedAtMs)),year=campaign.scenario.startYear+Math.floor(days/365);
+  if(r.type==='permit')need(completed('regional_shipwright')&&(!campaign.scenario.yearGates||year>=1555),'permit_prerequisite');
+  else {const ship=catalog?.ships?.find(x=>x.id===r.target),a=ship?.availability;need(ship&&r.cost===ship.balance.priceCredits&&a?.ports?.includes(r.portId)&&(!campaign.scenario.yearGates||year>=a.minYear)&&a.research.every(completed),'receipt_prerequisite');}
+  previousTime=r.nowMs;previousLedger=r.ledgerRevision;
+ }
+ return clone(state);
+}
 export function getGlobalShipyardView(state,victory,economy,research,campaign,catalog,ctx){
  const v=advanceVictory(victory,ctx.nowMs);need(world(v)&&v.phase==='running','local_global_required');
  verifyPortEconomy(economy,v);
