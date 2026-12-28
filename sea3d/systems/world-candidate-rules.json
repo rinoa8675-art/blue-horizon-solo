@@ -1,0 +1,867 @@
+{
+  "durationDays": [
+    7,
+    30
+  ],
+  "worldStartDay": 1,
+  "virtualDays": 7300,
+  "fineTiming": true,
+  "resources": {
+    "supplies": 100,
+    "discoveries": 0
+  },
+  "goals": [
+    {
+      "id": "wealth",
+      "metric": "economy_balance"
+    },
+    {
+      "id": "discovery",
+      "metric": "discoveries"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "route-lisbon-setubal",
+      "lane": "travel",
+      "durationBps": 1,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-setubal-lisbon",
+      "lane": "travel",
+      "durationBps": 1,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-lisbon-porto",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-porto-lisbon",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-setubal-lagos",
+      "lane": "travel",
+      "durationBps": 2,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-lagos-setubal",
+      "lane": "travel",
+      "durationBps": 2,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-porto-coruna",
+      "lane": "travel",
+      "durationBps": 5,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-coruna-porto",
+      "lane": "travel",
+      "durationBps": 5,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-lagos-cadiz",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-cadiz-lagos",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-cadiz-tangier",
+      "lane": "travel",
+      "durationBps": 1,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-tangier-cadiz",
+      "lane": "travel",
+      "durationBps": 1,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-tangier-casablanca",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-casablanca-tangier",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-casablanca-safi",
+      "lane": "travel",
+      "durationBps": 3,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-safi-casablanca",
+      "lane": "travel",
+      "durationBps": 3,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-safi-agadir",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-agadir-safi",
+      "lane": "travel",
+      "durationBps": 4,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-lagos-casablanca",
+      "lane": "travel",
+      "durationBps": 5,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    },
+    {
+      "id": "route-casablanca-lagos",
+      "lane": "travel",
+      "durationBps": 5,
+      "tickBps": 1,
+      "startCost": {},
+      "tickCost": {
+        "supplies": 1
+      },
+      "reward": {},
+      "kind": "arrival"
+    }
+  ],
+  "warnings": {
+    "supplies": 10
+  },
+  "economy": {
+    "startLocation": "lisbon",
+    "initialBalance": 1000,
+    "markets": [
+      {
+        "id": "lisbon",
+        "treasury": 16000,
+        "goods": [
+          {
+            "id": "spice",
+            "price": 18,
+            "stock": 100,
+            "minPrice": 12,
+            "maxPrice": 36,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 68,
+            "stock": 24,
+            "minPrice": 50,
+            "maxPrice": 96,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 22,
+            "stock": 60,
+            "minPrice": 14,
+            "maxPrice": 42,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "setubal",
+        "treasury": 18000,
+        "goods": [
+          {
+            "id": "spice",
+            "price": 92,
+            "stock": 22,
+            "minPrice": 65,
+            "maxPrice": 120,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 13,
+            "stock": 100,
+            "minPrice": 8,
+            "maxPrice": 30,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 9,
+            "stock": 100,
+            "minPrice": 5,
+            "maxPrice": 17,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "porto",
+        "treasury": 21000,
+        "goods": [
+          {
+            "id": "wine",
+            "price": 28,
+            "stock": 90,
+            "minPrice": 18,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 30,
+            "stock": 85,
+            "minPrice": 18,
+            "maxPrice": 56,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 70,
+            "stock": 20,
+            "minPrice": 49,
+            "maxPrice": 105,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 61,
+            "stock": 35,
+            "minPrice": 42,
+            "maxPrice": 95,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 42,
+            "stock": 24,
+            "minPrice": 22,
+            "maxPrice": 70,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "coruna",
+        "treasury": 24000,
+        "goods": [
+          {
+            "id": "wine",
+            "price": 65,
+            "stock": 25,
+            "minPrice": 39,
+            "maxPrice": 98,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 22,
+            "stock": 100,
+            "minPrice": 13,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 16,
+            "stock": 100,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 49,
+            "stock": 45,
+            "minPrice": 28,
+            "maxPrice": 78,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 31,
+            "stock": 35,
+            "minPrice": 16,
+            "maxPrice": 54,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "lagos",
+        "treasury": 20000,
+        "goods": [
+          {
+            "id": "cloth",
+            "price": 54,
+            "stock": 33,
+            "minPrice": 30,
+            "maxPrice": 84,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 12,
+            "stock": 100,
+            "minPrice": 6,
+            "maxPrice": 24,
+            "priceStep": 1
+          },
+          {
+            "id": "olive_oil",
+            "price": 25,
+            "stock": 95,
+            "minPrice": 16,
+            "maxPrice": 48,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 18,
+            "stock": 90,
+            "minPrice": 10,
+            "maxPrice": 34,
+            "priceStep": 1
+          },
+          {
+            "id": "spice",
+            "price": 49,
+            "stock": 30,
+            "minPrice": 30,
+            "maxPrice": 80,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "cadiz",
+        "treasury": 27000,
+        "goods": [
+          {
+            "id": "olive_oil",
+            "price": 49,
+            "stock": 27,
+            "minPrice": 29,
+            "maxPrice": 78,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 45,
+            "stock": 30,
+            "minPrice": 26,
+            "maxPrice": 70,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 32,
+            "stock": 45,
+            "minPrice": 19,
+            "maxPrice": 58,
+            "priceStep": 1
+          },
+          {
+            "id": "citrus",
+            "price": 16,
+            "stock": 95,
+            "minPrice": 9,
+            "maxPrice": 32,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 29,
+            "stock": 85,
+            "minPrice": 17,
+            "maxPrice": 54,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 40,
+            "stock": 40,
+            "minPrice": 22,
+            "maxPrice": 72,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "tangier",
+        "treasury": 30000,
+        "goods": [
+          {
+            "id": "ceramics",
+            "price": 67,
+            "stock": 25,
+            "minPrice": 42,
+            "maxPrice": 104,
+            "priceStep": 1
+          },
+          {
+            "id": "citrus",
+            "price": 40,
+            "stock": 30,
+            "minPrice": 24,
+            "maxPrice": 63,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 26,
+            "stock": 95,
+            "minPrice": 15,
+            "maxPrice": 50,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 58,
+            "stock": 40,
+            "minPrice": 34,
+            "maxPrice": 88,
+            "priceStep": 1
+          },
+          {
+            "id": "wine",
+            "price": 64,
+            "stock": 25,
+            "minPrice": 37,
+            "maxPrice": 95,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "casablanca",
+        "treasury": 32000,
+        "goods": [
+          {
+            "id": "dye",
+            "price": 58,
+            "stock": 23,
+            "minPrice": 34,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 32,
+            "stock": 85,
+            "minPrice": 19,
+            "maxPrice": 60,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 18,
+            "stock": 95,
+            "minPrice": 10,
+            "maxPrice": 37,
+            "priceStep": 1
+          },
+          {
+            "id": "olive_oil",
+            "price": 52,
+            "stock": 28,
+            "minPrice": 32,
+            "maxPrice": 79,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 56,
+            "stock": 42,
+            "minPrice": 33,
+            "maxPrice": 90,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 55,
+            "stock": 25,
+            "minPrice": 34,
+            "maxPrice": 86,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "safi",
+        "treasury": 33000,
+        "goods": [
+          {
+            "id": "copper",
+            "price": 63,
+            "stock": 26,
+            "minPrice": 39,
+            "maxPrice": 101,
+            "priceStep": 1
+          },
+          {
+            "id": "ceramics",
+            "price": 24,
+            "stock": 100,
+            "minPrice": 14,
+            "maxPrice": 47,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 14,
+            "stock": 100,
+            "minPrice": 7,
+            "maxPrice": 31,
+            "priceStep": 1
+          },
+          {
+            "id": "dye",
+            "price": 48,
+            "stock": 40,
+            "minPrice": 28,
+            "maxPrice": 74,
+            "priceStep": 1
+          },
+          {
+            "id": "salt",
+            "price": 24,
+            "stock": 55,
+            "minPrice": 12,
+            "maxPrice": 45,
+            "priceStep": 1
+          }
+        ]
+      },
+      {
+        "id": "agadir",
+        "treasury": 36000,
+        "goods": [
+          {
+            "id": "ceramics",
+            "price": 53,
+            "stock": 30,
+            "minPrice": 33,
+            "maxPrice": 82,
+            "priceStep": 1
+          },
+          {
+            "id": "citrus",
+            "price": 13,
+            "stock": 100,
+            "minPrice": 7,
+            "maxPrice": 28,
+            "priceStep": 1
+          },
+          {
+            "id": "fish",
+            "price": 12,
+            "stock": 100,
+            "minPrice": 6,
+            "maxPrice": 27,
+            "priceStep": 1
+          },
+          {
+            "id": "timber",
+            "price": 66,
+            "stock": 25,
+            "minPrice": 38,
+            "maxPrice": 100,
+            "priceStep": 1
+          },
+          {
+            "id": "copper",
+            "price": 65,
+            "stock": 35,
+            "minPrice": 39,
+            "maxPrice": 103,
+            "priceStep": 1
+          },
+          {
+            "id": "cloth",
+            "price": 52,
+            "stock": 32,
+            "minPrice": 30,
+            "maxPrice": 82,
+            "priceStep": 1
+          }
+        ]
+      }
+    ],
+    "policy": {
+      "maxTrade": 20,
+      "maxStock": 1000,
+      "activeAuctions": 8,
+      "closedHistory": 8,
+      "receipts": 4,
+      "minAuctionMs": 60000,
+      "maxAuctionMs": 86400000
+    },
+    "routes": [
+      {
+        "task": "route-lisbon-setubal",
+        "from": "lisbon",
+        "to": "setubal"
+      },
+      {
+        "task": "route-setubal-lisbon",
+        "from": "setubal",
+        "to": "lisbon"
+      },
+      {
+        "task": "route-lisbon-porto",
+        "from": "lisbon",
+        "to": "porto"
+      },
+      {
+        "task": "route-porto-lisbon",
+        "from": "porto",
+        "to": "lisbon"
+      },
+      {
+        "task": "route-setubal-lagos",
+        "from": "setubal",
+        "to": "lagos"
+      },
+      {
+        "task": "route-lagos-setubal",
+        "from": "lagos",
+        "to": "setubal"
+      },
+      {
+        "task": "route-porto-coruna",
+        "from": "porto",
+        "to": "coruna"
+      },
+      {
+        "task": "route-coruna-porto",
+        "from": "coruna",
+        "to": "porto"
+      },
+      {
+        "task": "route-lagos-cadiz",
+        "from": "lagos",
+        "to": "cadiz"
+      },
+      {
+        "task": "route-cadiz-lagos",
+        "from": "cadiz",
+        "to": "lagos"
+      },
+      {
+        "task": "route-cadiz-tangier",
+        "from": "cadiz",
+        "to": "tangier"
+      },
+      {
+        "task": "route-tangier-cadiz",
+        "from": "tangier",
+        "to": "cadiz"
+      },
+      {
+        "task": "route-tangier-casablanca",
+        "from": "tangier",
+        "to": "casablanca"
+      },
+      {
+        "task": "route-casablanca-tangier",
+        "from": "casablanca",
+        "to": "tangier"
+      },
+      {
+        "task": "route-casablanca-safi",
+        "from": "casablanca",
+        "to": "safi"
+      },
+      {
+        "task": "route-safi-casablanca",
+        "from": "safi",
+        "to": "casablanca"
+      },
+      {
+        "task": "route-safi-agadir",
+        "from": "safi",
+        "to": "agadir"
+      },
+      {
+        "task": "route-agadir-safi",
+        "from": "agadir",
+        "to": "safi"
+      },
+      {
+        "task": "route-lagos-casablanca",
+        "from": "lagos",
+        "to": "casablanca"
+      },
+      {
+        "task": "route-casablanca-lagos",
+        "from": "casablanca",
+        "to": "lagos"
+      }
+    ],
+    "resupply": [],
+    "discoveryResource": "discoveries",
+    "locationPrerequisites": {
+      "lisbon": [],
+      "setubal": [],
+      "porto": [
+        "setubal"
+      ],
+      "coruna": [
+        "porto"
+      ],
+      "lagos": [
+        "setubal"
+      ],
+      "cadiz": [
+        "lagos"
+      ],
+      "tangier": [
+        "cadiz"
+      ],
+      "casablanca": [
+        "tangier"
+      ],
+      "safi": [
+        "casablanca"
+      ],
+      "agadir": [
+        "safi"
+      ]
+    }
+  }
+}

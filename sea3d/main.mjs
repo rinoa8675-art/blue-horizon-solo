@@ -23,6 +23,8 @@ import {createVictoryMatch,getVictoryView,applyVictoryLobbyAction,applyVerifiedV
 import {initialFleet,updateFleet,formationOffsets} from './simulation.mjs';
 import {createSoloCheckpoint,validateSoloCheckpoint,assessCheckpointBoundary} from './systems/solo-checkpoint.mjs';
 import {mountSoloCloudUI} from './systems/solo-cloud-view.mjs';
+import {WorldBridge} from './systems/world-bridge.mjs';
+import {mountWorldCampaign} from './systems/world-campaign-view.mjs';
 import {WORLD_PORT_CATALOG,mergeWorldVictoryProfile,getSoloWorldProgression,getWorldPortContext,executeWorldPortAction,planWorldRoute,SUGGESTED_SOLO_TARGETS,WORLD_CLOCK_RECOMMENDATION} from './systems/world-progression.mjs';
 import {mountWorldDestinationView} from './systems/world-destination-view.mjs';
 const $=s=>document.querySelector(s),canvas=$('#scene'),world=$('#world');let data=null,landIndex=null,sailing=false,steer=0,navWarning='',lastRiskCheck=0;
@@ -421,6 +423,8 @@ function restoreCloudCheckpoint(value){
  sailing=false;steer=0;state.speed=0;lastWeatherAt=weather.cursorMs;last=performance.now();wx=evaluateWeather(weather,{...weatherContext(weather.cursorMs),nowMs:weather.cursorMs});navWarning='서버 저장에서 항해를 복원했습니다.';ui.update();renderWorld();
 }
 if(window.parent!==window&&typeof window.createFableMeldBridge==='function'){
+ let worldControls=null;const worldBridge=new WorldBridge({window,onState:s=>worldControls?.connection(s)});
+ worldControls=mountWorldCampaign({bridge:worldBridge,catalog:WORLD_PORT_CATALOG,onModal:value=>{cloudModal=value;steer=0;}});
  const bridge=window.createFableMeldBridge(()=>cloudControls?.update());
  cloudControls=mountSoloCloudUI({bridge,getContext:()=>saveContext(),getOtherContext:()=>saveContext(extendedWorld?'classic':'extended'),getMode:()=>extendedWorld?'extended':'classic',isSupported:()=>true,getPhase:()=>match.phase,capture:captureCloudCheckpoint,restore:restoreCloudCheckpoint,isSafe:safeCheckpoint,onModal:value=>{cloudModal=value;steer=0;},onBusy:value=>{cloudBusy=value;steer=0;}});
  cloudControls.update();
