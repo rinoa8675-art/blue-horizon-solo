@@ -1,0 +1,188 @@
+/* Blue Horizon - touch-readable type scale, layered after the existing module CSS.
+   CSS only: no navigation, save, account, battle or other game-state changes.
+   Primary reading 16px; labels/secondary notes 14px; targets at least 44 CSS px.
+   Desktop fine-pointer layouts retain their current geometry. */
+@media (max-width: 900px), (any-pointer: coarse) {
+  .bh-voyage-ui, .bwd-overlay, .pem-panel, .bh-location-menu,
+  .bh-global-panel, .bh-research, .bh-cloud-modal {
+    font-size:16px;
+    line-height:1.45;
+  }
+
+  /* Voyage instrumentation: opaque backing makes type legible on sky and water. */
+  .bh-voyage-ui .bh-hud {
+    background:linear-gradient(90deg,#102b38f5,#102b38e8);
+    gap:8px;
+  }
+  .bh-voyage-ui .bh-brand h1 {font-size:22px}
+  .bh-voyage-ui .bh-eyebrow,
+  .bh-voyage-ui .bh-metric-label,
+  .bh-voyage-ui .bh-mode,
+  .bh-voyage-ui .bh-global-time,
+  .bh-voyage-ui .bh-alert span,
+  .bh-voyage-ui .bh-detail-line,
+  .bh-voyage-ui .bh-note,
+  .bh-voyage-ui .bh-ship small,
+  .bh-voyage-ui .bh-campaign-option small {font-size:14px;line-height:1.4}
+  .bh-voyage-ui .bh-note,.bh-voyage-ui .bh-detail-line,
+  .bh-voyage-ui .bh-ship small {color:#d2e1e0}
+  .bh-voyage-ui .bh-top {background:#112a38f5}
+  .bh-voyage-ui .bh-metric-label {color:#d0dfdf;letter-spacing:0}
+  .bh-voyage-ui .bh-metric strong {font-size:16px;line-height:1.3}
+  .bh-voyage-ui .bh-alert strong,
+  .bh-voyage-ui .bh-details summary {font-size:16px;line-height:1.3}
+  .bh-voyage-ui .bh-details {width:min(300px,100%);max-height:100%}
+  .bh-voyage-ui :is(.bh-btn,.bh-strategy,.bh-strategy-title),
+  .bh-voyage-ui .bh-steer-row .bh-btn,
+  .bh-voyage-ui .bh-action-row .bh-btn {font-size:14px;line-height:1.2}
+  .bh-voyage-ui .bh-btn-label {line-height:1.2;overflow-wrap:normal}
+  .bh-voyage-ui .bh-btn,.bh-voyage-ui .bh-strategy {min-width:44px;min-height:54px}
+  .bh-voyage-ui .bh-start-card {width:min(760px,100%);overflow:auto;scroll-padding:10px}
+  .bh-voyage-ui .bh-start-card h2 {font-size:28px}
+  .bh-voyage-ui .bh-start-message,
+  .bh-voyage-ui .bh-goal-option small {font-size:14px;line-height:1.35}
+  .bh-voyage-ui .bh-goal-option strong {font-size:16px}
+  .bh-voyage-ui .bh-goal-option {min-height:56px;padding:8px}
+  .bh-voyage-ui .bh-start-btn {font-size:18px;min-height:52px}
+  .bh-voyage-ui .bh-global-check {font-size:16px}
+  .bh-voyage-ui .bh-global-options label,
+  .bh-voyage-ui .bh-global-note {font-size:14px;line-height:1.4}
+  .bh-voyage-ui .bh-global-options select {font-size:16px}
+  .bh-voyage-ui .bh-cloud-lobby,
+  .bh-voyage-ui .bh-cloud-status,
+  .bh-voyage-ui .bh-cloud-button {font-size:14px}
+  .bh-voyage-ui .bh-cloud-lobby strong {font-size:16px}
+  .bh-voyage-ui .bh-cloud-box {font-size:16px;max-height:100%;overflow:auto}
+  .bh-voyage-ui .bh-cloud-box .bh-cloud-status {font-size:16px}
+  .bh-voyage-ui .bh-cloud-box .bh-cloud-button {font-size:16px}
+  .bh-voyage-ui #optional-panel button {font-size:14px}
+  .bh-voyage-ui #optional-card :is(p,small) {font-size:14px;line-height:1.45}
+
+  /* Port markets: a larger ledger, fewer items per row, and scrollable content. */
+  .pem-panel {background:#142b38f8;font-size:16px}
+  .pem-panel .pem-eyebrow,.pem-panel .pem-location,
+  .pem-panel .pem-metric-label,.pem-panel .pem-description,
+  .pem-panel .pem-row-title small,.pem-panel .pem-row-values,
+  .pem-panel .pem-label,.pem-panel .pem-note {font-size:14px;line-height:1.35}
+  .pem-panel .pem-description,.pem-panel .pem-note,
+  .pem-panel .pem-row-title small,.pem-panel .pem-metric-label,
+  .pem-panel .pem-label {color:#d3e0df}
+  .pem-panel .pem-metric strong {font-size:18px}
+  .pem-panel .pem-tabs .pem-btn,.pem-panel .pem-row .pem-btn {font-size:14px}
+  .pem-panel .pem-btn,.pem-panel .pem-close,
+  .pem-panel .pem-row-title strong,.pem-panel .pem-status,
+  .pem-panel .pem-quote-text {font-size:16px}
+  .pem-panel .pem-label>input,.pem-panel .pem-label>select {font-size:16px}
+  .pem-panel .pem-row-values {white-space:normal;overflow-wrap:anywhere}
+  .pem-panel .pem-parts-list .pem-row-title strong,
+  .pem-panel .pem-part-pane .pem-row-title strong {font-size:16px}
+  .pem-panel .pem-content {scroll-padding:6px}
+  .pem-panel .pem-tab {min-height:44px}
+
+  /* Atlas: readable search and port cards; SVG globe labels are intentionally not
+     inflated en masse because the authoritative names stay in the large list. */
+  .bwd-overlay .bwd-eyebrow,.bwd-overlay .bwd-sub,
+  .bwd-overlay .bwd-current-text span,.bwd-overlay .bwd-goal,
+  .bwd-overlay .bwd-map-top span,.bwd-overlay .bwd-legend,
+  .bwd-overlay .bwd-count,.bwd-overlay .bwd-stage-heading,
+  .bwd-overlay .bwd-port-name small,.bwd-overlay .bwd-port-status,
+  .bwd-overlay .bwd-stage-badge,.bwd-overlay .bwd-story .bwd-task,
+  .bwd-overlay .bwd-route-meta,.bwd-overlay .bwd-leg-list,
+  .bwd-overlay .bwd-trade-row,.bwd-overlay .bwd-trade-hints small,
+  .bwd-overlay .bwd-status,.bwd-overlay .bwd-notice,
+  .bwd-overlay .bwd-route h4,.bwd-overlay .bwd-trade-hints h4 {font-size:14px;line-height:1.3}
+  .bwd-overlay .bwd-panel>.bwd-notice {font-size:14px;line-height:1.3}
+  .bwd-overlay .bwd-current-text b,.bwd-overlay .bwd-map-top h3,
+  .bwd-overlay .bwd-list-header h3,.bwd-overlay .bwd-port-name b,
+  .bwd-overlay .bwd-story b,.bwd-overlay .bwd-story p,
+  .bwd-overlay .bwd-route-line,.bwd-overlay .bwd-empty {font-size:16px;line-height:1.35}
+  .bwd-overlay .bwd-port-name :is(b,small) {white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+  .bwd-overlay .bwd-port-status {white-space:normal;text-align:right}
+  .bwd-overlay :is(.bwd-button,.bwd-search,.bwd-region) {font-size:16px;min-height:44px}
+  .bwd-overlay .bwd-filter {font-size:14px;min-width:44px}
+  .bwd-overlay .bwd-header h2 {font-size:24px}
+  .bwd-overlay .bwd-detail-head h3 {font-size:20px}
+  .bwd-overlay .bwd-sub,.bwd-overlay .bwd-map-top span,
+  .bwd-overlay .bwd-notice,.bwd-overlay .bwd-legend,
+  .bwd-overlay .bwd-port-name small,.bwd-overlay .bwd-status {color:#d1e0df}
+  .bwd-overlay .bwd-leg-list {max-height:100px}
+  .bwd-overlay .bwd-port-list {scroll-padding:6px}
+  .bwd-overlay .bwd-port-row {min-height:52px}
+
+  /* Location and research: title, explanations, disabled reasons remain readable. */
+  .bh-location-menu .bh-location-eyebrow,
+  .bh-location-menu .bh-location-stat dt,
+  .bh-location-menu .bh-location-action small,
+  .bh-location-menu .bh-location-unavailable {font-size:14px;line-height:1.35}
+  .bh-location-menu .bh-location-description,
+  .bh-location-menu .bh-location-action strong,
+  .bh-location-menu .bh-location-feedback h4,
+  .bh-location-menu .bh-location-feedback li {font-size:16px}
+  .bh-location-menu .bh-location-context {font-size:24px}
+  .bh-location-menu .bh-location-brand h2 {font-size:25px}
+  .bh-location-menu .bh-location-panel h3 {font-size:18px}
+  .bh-location-menu .bh-location-stat dt {color:#d4e0df}
+  .bh-location-menu .bh-location-action {min-height:54px}
+  .bh-location-menu .bh-location-action:disabled {opacity:.74}
+  .bh-research .bh-research-notice,.bh-research .bh-research-track,
+  .bh-research .bh-research-cost,.bh-research .bh-research-status {font-size:14px;line-height:1.35}
+  .bh-research h2 {font-size:24px}
+  .bh-research h3,.bh-research button {font-size:18px}
+  .bh-research .bh-research-notice,.bh-research .bh-research-track {color:#d3e2e0}
+  .bh-research header {position:sticky;top:0;inset:auto;z-index:1;padding:5px;background:#142d37;text-shadow:none}
+  .bh-research button {min-height:44px;min-width:44px}
+
+  /* Shipyard and route picker: larger cards and controls, keep preview scrollable. */
+  .bh-global-panel {font-size:16px}
+  .bh-global-panel .bh-global-header h2 {font-size:22px;line-height:1.3}
+  .bh-global-panel .bh-global-sub {font-size:16px}
+  .bh-global-panel .bh-global-note,
+  .bh-global-panel .bh-global-ship small {font-size:14px;line-height:1.4;color:#d6e4df}
+  .bh-global-panel .bh-global-ship strong {font-size:18px}
+  .bh-global-panel .bh-global-ship .bh-global-button,
+  .bh-global-panel .bh-global-button {font-size:16px;min-height:44px;min-width:44px}
+  .bh-global-panel .bh-global-ship p {font-size:16px}
+}
+@media (max-height:500px) and (min-width:580px) {
+  .bh-voyage-ui .bh-upper {gap:4px;max-height:calc(100% - 70px)}
+  .bh-voyage-ui .bh-hud {padding:3px 8px}
+  .bh-voyage-ui .bh-brand {gap:3px 8px}
+  .bh-voyage-ui .bh-alert {min-height:0;line-height:1.35}
+  .bh-voyage-ui .bh-details {min-height:44px}
+  .bh-voyage-ui .bh-metric {padding:3px 7px}
+  .bh-voyage-ui .bh-top {width:min(810px,100%);grid-template-columns:1.15fr .72fr .6fr 1.55fr}
+  .bh-voyage-ui .bh-controls {grid-template-columns:minmax(150px,.35fr) minmax(330px,1fr)}
+  .bh-voyage-ui :is(.bh-steer-row,.bh-action-row) .bh-btn,
+  .bh-voyage-ui .bh-strategy {min-height:54px;font-size:14px}
+  .bh-voyage-ui .bh-icon {width:20px;height:20px}
+  .bh-voyage-ui .bh-global-options {gap:8px}
+  .bh-voyage-ui .bh-start-card {padding:12px 16px}
+  .bh-voyage-ui .bh-start-card fieldset {margin:9px 0}
+  .pem-panel {width:auto;max-width:none;left:6px;right:6px;padding:7px}
+  .pem-panel .pem-market-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pem-panel .pem-tabs {grid-template-columns:repeat(7,minmax(0,1fr))}
+  .pem-panel .pem-tabs .pem-btn {min-height:44px}
+  .pem-panel .pem-status {max-height:52px;overflow:auto}
+  .pem-panel .pem-quote {grid-template-columns:minmax(0,1fr) auto auto}
+  .pem-panel .pem-quote button {min-width:100px}
+  .bwd-overlay .bwd-layout {grid-template-columns:minmax(200px,.85fr) minmax(360px,1.65fr)}
+  .bwd-overlay .bwd-filters {gap:4px}
+  .bwd-overlay .bwd-map-card {overflow:auto}
+  .bwd-overlay .bwd-map {min-height:105px}
+  .bwd-overlay .bwd-port-list {max-height:176px}
+  .bwd-overlay .bwd-port-mark {width:24px;height:24px}
+  .bwd-overlay .bwd-port-mark .bwd-icon {width:16px;height:16px}
+  .bh-location-menu .bh-location-content {grid-template-columns:minmax(190px,.68fr) minmax(310px,1.32fr)}
+  .bh-location-menu .bh-location-action {min-height:54px}
+  .bh-location-menu .bh-location-header {background:#142b35f8}
+  .bh-location-menu .bh-location-panel {overflow:visible}
+  .bh-research .bh-research-catalog {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:440px) {
+  .pem-panel .pem-tabs {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bh-voyage-ui .bh-action-row {grid-template-columns:repeat(3,minmax(44px,1fr))}
+  .bh-voyage-ui .bh-upper {max-height:calc(100% - 220px)}
+  .bh-voyage-ui .bh-hud {flex-wrap:wrap}
+  .bwd-overlay .bwd-port-list {grid-template-columns:1fr}
+}
+
