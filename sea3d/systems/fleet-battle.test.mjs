@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BATTLE_TICK_MS,BATTLE_SUPPLY_COST_MILLI_PER_TICK,BATTLE_LIMITS,fleetBattleFormationOffsets,fleetBattleWindMultiplier,createFleetBattle,applyFleetBattleCommand,stepFleetBattle,getFleetBattleView,prepareBattleFleetFromVoyage,applyFleetBattleResultToVoyage,restoreFleetBattleState,resolveQuickNpcBattle,computeFleetBattleTimeCost,planFleetBattleSettlement,FleetBattleError} from './fleet-battle.mjs';
+import {BATTLE_TICK_MS,BATTLE_SUPPLY_COST_MILLI_PER_TICK,BATTLE_LIMITS,fleetBattleFormationOffsets,fleetBattleWindMultiplier,fleetBattlePartModifiers,createFleetBattle,applyFleetBattleCommand,stepFleetBattle,getFleetBattleView,prepareBattleFleetFromVoyage,applyFleetBattleResultToVoyage,restoreFleetBattleState,resolveQuickNpcBattle,computeFleetBattleTimeCost,planFleetBattleSettlement,FleetBattleError} from './fleet-battle.mjs';
 const player=['flagship','escort_1','escort_2'].map(id=>({id,hullMilli:100000,suppliesMilli:100000}));
 const enemy=(n=3)=>Array.from({length:n},(_,i)=>({id:'enemy-'+(i+1),hullMilli:100000,suppliesMilli:100000}));
 const initial=(o={})=>createFleetBattle({battleId:'fixture-battle',seed:1,playerFleet:player,...o});
@@ -103,7 +103,7 @@ test('battle result atomically merges into exact voyage/weather milli fleet; no 
  const source=initial({playerFleet:prepareBattleFleetFromVoyage(travel)});denied(()=>applyFleetBattleResultToVoyage(source,travel),'battle_not_finished');
  const done=finish(source,true),merged=applyFleetBattleResultToVoyage(done,travel);
  assert.ok(merged.fleet.some((x,i)=>x.hullMilli<travel[i].hullMilli));assert.equal(merged.fleet[0].hullCarry,42);assert.equal(merged.fleet[0].supplyCarry,11);assert.equal(merged.fleet[0].suppliesMilli,done.result.playerFleet.find(x=>x.id===travel[0].id).suppliesMilli);assert.ok(merged.fleet[0].suppliesMilli<travel[0].suppliesMilli);assert.equal(travel[0].hullMilli,100000);
- assert.deepEqual(applyFleetBattleResultToVoyage(done,merged.fleet).fleet,merged.fleet);
+ assert.deepEqual(applyFleetBattleResultToVoyage(done,merged.fleet,merged.partsById).fleet,merged.fleet);
  const stale=structuredClone(travel);stale[0].hullMilli=99999;denied(()=>applyFleetBattleResultToVoyage(done,stale),'stale_voyage_fleet');
  const wrong=structuredClone(travel);wrong[0].suppliesMilli--;denied(()=>applyFleetBattleResultToVoyage(done,wrong),'stale_voyage_fleet');
 });
@@ -171,7 +171,7 @@ test('solo frozen clock fast result requires full time effect + hull + one recei
  const p=planFleetBattleSettlement(s,player,settlementContext('solo_frozen_clock',T+DAY));
  assert.equal(p.resolutionMode,'quick-npc');assert.equal(p.settlementKey,s.battleId);assert.equal(p.alreadyApplied,false);assert.equal(p.time.advanceVirtualMs,cost.virtualElapsedMs);assert.ok(p.time.advanceVirtualMs>0);
  assert.ok(p.fleet.some((x,i)=>x.hullMilli<player[i].hullMilli));
- const replay=planFleetBattleSettlement(s,p.fleet,settlementContext('solo_frozen_clock',T+DAY,[s.battleId]));assert.equal(replay.alreadyApplied,true);assert.equal(replay.time.advanceVirtualMs,0);assert.deepEqual(replay.fleet,p.fleet);
+ const replay=planFleetBattleSettlement(s,p.fleet,{...settlementContext('solo_frozen_clock',T+DAY,[s.battleId]),partsById:p.partsById});assert.equal(replay.alreadyApplied,true);assert.equal(replay.time.advanceVirtualMs,0);assert.deepEqual(replay.fleet,p.fleet);
  // Receipt and applied hull result must agree; no partially committed local transaction.
  denied(()=>planFleetBattleSettlement(s,player,settlementContext('solo_frozen_clock',T+DAY,[s.battleId])),'stale_voyage_fleet');
  denied(()=>planFleetBattleSettlement(s,p.fleet,settlementContext('solo_frozen_clock',T+DAY)),'stale_voyage_fleet');
@@ -197,11 +197,81 @@ test('same active tick supply charge for direct and quick NPC, exhaustion clamps
 test('settlement applies precise supply loss once as well as hull; mismatched supplies fail closed',()=>{
  const s=finishQuick(initial({seed:2})),plan=planFleetBattleSettlement(s,player,settlementContext('solo_frozen_clock',T+DAY));
  for(const ship of plan.fleet){const r=s.result.playerFleet.find(x=>x.id===ship.id);assert.equal(ship.hullMilli,r.hullMilli);assert.equal(ship.suppliesMilli,r.suppliesMilli);assert.ok(ship.suppliesMilli<r.initialSuppliesMilli);}
- const replay=planFleetBattleSettlement(s,plan.fleet,settlementContext('solo_frozen_clock',T+DAY,[s.battleId]));assert.deepEqual(replay.fleet,plan.fleet);assert.equal(replay.time.advanceVirtualMs,0);
+ const replay=planFleetBattleSettlement(s,plan.fleet,{...settlementContext('solo_frozen_clock',T+DAY,[s.battleId]),partsById:plan.partsById});assert.deepEqual(replay.fleet,plan.fleet);assert.equal(replay.time.advanceVirtualMs,0);
  const mixed=structuredClone(plan.fleet);mixed[0].suppliesMilli=player[0].suppliesMilli;denied(()=>planFleetBattleSettlement(s,mixed,settlementContext('solo_frozen_clock',T+DAY,[s.battleId])),'stale_voyage_fleet');
 });
 test('accelerated local 1 second = 1 fictional hour exact ratio uses elapsed ticks and actual world span',()=>{
  const s=quick(initial({seed:2}),50).state;
  const t=computeFleetBattleTimeCost(s,{worldStartAtMs:0,worldEndAtMs:7*DAY/3600,battleStartedAtMs:10000,virtualDays:7});
  assert.equal(t.elapsedBattleMs,5000);assert.equal(t.virtualElapsedMs,5000*3600);assert.equal(t.dueAtMs,15000);assert.equal(t.withinWorldDeadline,true);
+});
+test('direct NPC real-time auto toggle uses same per-tick simulation as quick without skipping clock',()=>{
+ let direct=cmd(initial({seed:2}),'auto',{enabled:true});
+ const fast=quick(initial({seed:2}),120).state;
+ direct=stepFleetBattle(direct,120);
+ assert.equal(direct.resolutionMode,'manual');assert.equal(getFleetBattleView(direct).auto,true);
+ assert.equal(fast.resolutionMode,'quick-npc');assert.equal(getFleetBattleView(fast).auto,false);
+ assert.deepEqual(direct.ships,fast.ships);assert.equal(direct.rng,fast.rng);assert.deepEqual(direct.events,fast.events);assert.equal(direct.tick,fast.tick);
+ const before=JSON.stringify(direct.ships);
+ direct=cmd(direct,'select',{ids:['flagship']});assert.equal(direct.auto,true);assert.equal(JSON.stringify(direct.ships),before);
+ const tick=direct.tick,rev=direct.rng;
+ direct=cmd(direct,'defend');assert.equal(direct.auto,false);assert.equal(ship(direct,'flagship').order.type,'defend');assert.equal(ship(direct,'escort_1').order.type,'hold');assert.equal(direct.tick,tick);assert.equal(direct.rng,rev);
+});
+test('explicit auto off holds active player fleet; invalid toggle, quick manual, legacy old save safeguards',()=>{
+ let s=cmd(initial(),'auto',{enabled:true});s=stepFleetBattle(s,5);
+ const before=s.ships.filter(x=>x.team==='player').map(x=>({hull:x.hullMilli,parts:x.parts,supplies:x.suppliesMilli,cooldown:x.cooldown}));
+ s=cmd(s,'auto',{enabled:false});assert.equal(s.auto,false);assert.ok(s.ships.filter(x=>x.team==='player'&&alive(x)).every(x=>x.order.type==='hold'));
+ assert.deepEqual(s.ships.filter(x=>x.team==='player').map(x=>({hull:x.hullMilli,parts:x.parts,supplies:x.suppliesMilli,cooldown:x.cooldown})),before);
+ denied(()=>cmd(s,'auto',{enabled:'yes'}),'invalid_auto_toggle');denied(()=>cmd(quick(initial(),1).state,'auto',{enabled:true}),'quick_npc_manual_input_denied');
+ const old=structuredClone(initial());delete old.auto;for(const p of old.ships){delete p.parts;delete p.initialParts;}
+ const restored=restoreFleetBattleState(old);assert.equal(restored.auto,false);assert.deepEqual(ship(restored,'flagship').parts,{sailMilli:100000,steeringMilli:100000});
+});
+test('simultaneous fictional hits display actual capped hull losses, not rolled overkill amounts',()=>{
+ const e=[{id:'enemy-1',hullMilli:1000,suppliesMilli:100000}];let s=initial({seed:1,enemyFleet:e});
+ Object.assign(ship(s,'flagship'),{x:-8,z:0});Object.assign(ship(s,'escort_1'),{x:0,z:8});Object.assign(ship(s,'escort_2'),{x:8,z:0});Object.assign(ship(s,'enemy-1'),{x:0,z:0,heading:Math.PI});
+ s=cmd(s,'attack',{target:'enemy-1'});s=stepFleetBattle(s);
+ const hits=s.events.filter(x=>x.kind==='action_hit'&&x.targetId==='enemy-1');
+ assert.ok(hits.length>=2);assert.equal(hits.reduce((n,h)=>n+h.hullLossMilli,0),1000);assert.ok(hits.some(h=>h.damageMilli===0));
+ for(const h of hits){assert.equal(h.damageMilli,h.hullLossMilli);assert.ok(h.rolledDamageMilli>=h.damageMilli);assert.ok(['hull','sail','steering'].includes(h.zone));assert.equal(typeof h.critical,'boolean');assert.ok(h.partLossMilli>=0);}
+ assert.equal(ship(s,'enemy-1').hullMilli,0);assert.equal(s.events.filter(e=>e.kind==='sunk'&&e.shipId==='enemy-1').length,1);
+});
+test('abstract part critical damage, destruction one-time and persistent conditions; no repeated destruction event',()=>{
+ let found=null,criticalSeen=false;
+ for(let seed=1;seed<=128;seed++){
+  const e=[{id:'enemy-1',hullMilli:100000,suppliesMilli:100000,parts:{sailMilli:1,steeringMilli:1}}];let s=initial({seed,enemyFleet:e});
+  Object.assign(ship(s,'flagship'),{x:0,z:0});Object.assign(ship(s,'escort_1'),{x:-22,z:25});Object.assign(ship(s,'escort_2'),{x:22,z:25});Object.assign(ship(s,'enemy-1'),{x:0,z:-11,heading:Math.PI});
+  s=cmd(s,'select',{ids:['flagship']});s=cmd(s,'attack',{target:'enemy-1'});s=stepFleetBattle(s,1);
+  const h=s.events.find(e=>e.kind==='action_hit'&&e.targetId==='enemy-1'&&e.zone!=='hull');
+  if(h&&h.critical)criticalSeen=true;
+  const destroyed=s.events.find(e=>e.kind==='part_destroyed'&&e.shipId==='enemy-1');
+  if(destroyed&&h?.critical){found={s,destroyed,h};break;}
+ }
+ assert.ok(found&&criticalSeen);const {destroyed,h}=found;assert.equal(h.partLossMilli,1);assert.equal(h.partRemainingMilli,0);assert.equal(destroyed.conditionMilli,0);
+ let s=found.s;const key=destroyed.zone==='sail'?'sailMilli':'steeringMilli';
+ assert.equal(ship(s,'enemy-1').parts[key],0);
+ s=stepFleetBattle(s,30);assert.equal(ship(s,'enemy-1').parts[key],0);
+ assert.equal(s.events.filter(e=>e.kind==='part_destroyed'&&e.shipId==='enemy-1'&&e.zone===destroyed.zone).length,1);
+ const v=getFleetBattleView(s).ships.find(x=>x.id==='enemy-1');assert.equal(v.parts[key],0);
+});
+test('destroyed fictional sail/steering bounded debuffs change actual movement, no instant repair',()=>{
+ const p=player.map((x,i)=>({...x,...(i===0?{parts:{sailMilli:0,steeringMilli:0}}:{})}));
+ let damaged=initial({playerFleet:p}),intact=initial();
+ assert.deepEqual(fleetBattlePartModifiers({sailMilli:0,steeringMilli:0}),{moveMultiplier:.25,turnMultiplier:.25});
+ for(const variant of ['damaged','intact']){let s=variant==='damaged'?damaged:intact;s=cmd(s,'select',{ids:['flagship']});s=cmd(s,'helm',{heading:Math.PI/2,throttle:1});s=stepFleetBattle(s,5);if(variant==='damaged')damaged=s;else intact=s;}
+ assert.ok(ship(damaged,'flagship').heading<ship(intact,'flagship').heading);assert.ok(ship(damaged,'flagship').speed<ship(intact,'flagship').speed);
+ assert.deepEqual(ship(damaged,'flagship').parts,{sailMilli:0,steeringMilli:0});
+});
+test('part results carry separately from strict voyage schema; next battle retains damage and replay checks map',()=>{
+ const damagedStart={flagship:{sailMilli:0,steeringMilli:45000},escort_1:{sailMilli:100000,steeringMilli:100000},escort_2:{sailMilli:100000,steeringMilli:100000}};
+ const prepared=prepareBattleFleetFromVoyage(player,damagedStart);assert.deepEqual(prepared[0].parts,damagedStart.flagship);
+ const battle=finishQuick(initial({seed:2,playerFleet:prepared}));
+ denied(()=>planFleetBattleSettlement(battle,player,settlementContext('solo_frozen_clock',T+DAY)),'voyage_parts_required');
+ const plan=planFleetBattleSettlement(battle,player,{...settlementContext('solo_frozen_clock',T+DAY),partsById:damagedStart});
+ assert.deepEqual(plan.initialPartsById,damagedStart);assert.equal(plan.partsById.flagship.sailMilli,0);assert.ok(plan.partsById.flagship.steeringMilli<=45000);
+ assert.ok(plan.fleet.every(x=>!Object.hasOwn(x,'parts')));
+ const again=planFleetBattleSettlement(battle,plan.fleet,{...settlementContext('solo_frozen_clock',T+DAY,[battle.battleId]),partsById:plan.partsById});
+ assert.deepEqual(again.partsById,plan.partsById);assert.equal(again.time.advanceVirtualMs,0);
+ denied(()=>planFleetBattleSettlement(battle,plan.fleet,{...settlementContext('solo_frozen_clock',T+DAY,[battle.battleId]),partsById:damagedStart}),'stale_voyage_fleet');
+ const nextPrepared=prepareBattleFleetFromVoyage(plan.fleet,plan.partsById);
+ assert.deepEqual(nextPrepared[0].parts,plan.partsById.flagship);assert.equal(nextPrepared[0].parts.sailMilli,0);
 });

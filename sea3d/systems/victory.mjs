@@ -48,7 +48,7 @@ export function createVictoryMatch(profile,{matchId,nowMs}){
 function validPlayer(p,s){
  const prof=s.profile;
  if(!own(p,['id','voteGoal','voteDuration','ready','balance','ledgerRevision','tradeProfit','lots','fleet','fleetRevision'])||!id(p.id)||typeof p.ready!=='boolean'||!(p.voteGoal===null||GOALS.includes(p.voteGoal))||!(p.voteDuration===null||prof.durationChoices.includes(p.voteDuration))||(p.ready&&(p.voteGoal===null||p.voteDuration===null))||!int(p.balance,0,MAX_MONEY)||!int(p.ledgerRevision,0,Number.MAX_SAFE_INTEGER-1)||!int(p.tradeProfit,-MAX_MONEY,MAX_MONEY)||!int(p.fleetRevision,0,Number.MAX_SAFE_INTEGER-1))return false;
- if(!Array.isArray(p.lots)||p.lots.length>MAX_LOTS||p.lots.some(x=>!own(x,['item','qty','cost'])||!prof.tradeItemIds.includes(x.item)||!int(x.qty,1,MAX_QTY)||!int(x.cost,0,MAX_MONEY)))return false;
+ if(!Array.isArray(p.lots)||p.lots.length>MAX_LOTS||p.lots.some(x=>(!own(x,['item','qty','cost'])&&!(own(x,['item','qty','cost','source'])&&x.source==='loot'&&x.cost===0))||!prof.tradeItemIds.includes(x.item)||!int(x.qty,1,MAX_QTY)||!int(x.cost,0,MAX_MONEY)))return false;
  return validFleet(p.fleet,prof);
 }
 function validFleet(ships,prof){
@@ -126,21 +126,24 @@ export function applyVictoryLobbyAction(state,action,{actorId,nowMs}){
  else throw new VictoryError('invalid_lobby_action');
  return s;
 }
-function takeFifoCost(p,item,qty){
- let needQty=qty,total=0;
- for(const lot of p.lots){
-  if(lot.item!==item||needQty===0)continue;const take=Math.min(needQty,lot.qty);
-  // BigInt avoids rounding or exceeding exact JS multiplication on partial lots.
-  const cost=take===lot.qty?lot.cost:Number(BigInt(lot.cost)*BigInt(take)/BigInt(lot.qty));
-  total+=cost;need(int(total,0,MAX_MONEY),'trade_basis_limit');lot.qty-=take;lot.cost-=cost;needQty-=take;
+/** FIFO sale split. Loot revenue increases wealth but is never trade profit. */
+export function quoteVictoryFifoSale(lots,item,qty,amount){
+ need(Array.isArray(lots)&&int(qty,1,MAX_QTY)&&int(amount,0,MAX_MONEY),'invalid_fifo_sale');
+ const next=clone(lots);let remaining=qty,basis=0,lootProceeds=0,sold=0;
+ for(const lot of next){if(lot.item!==item||!remaining)continue;
+  const take=Math.min(remaining,lot.qty),cost=take===lot.qty?lot.cost:Number(BigInt(lot.cost)*BigInt(take)/BigInt(lot.qty));
+  const revenue=Number(BigInt(amount)*BigInt(sold+take)/BigInt(qty)-BigInt(amount)*BigInt(sold)/BigInt(qty));
+  if(lot.source==='loot')lootProceeds+=revenue;else basis+=cost;
+  lot.qty-=take;lot.cost-=cost;remaining-=take;sold+=take;
  }
- need(needQty===0,'insufficient_tracked_trade_basis');p.lots=p.lots.filter(x=>x.qty>0);return total;
+ need(!remaining&&int(basis,0,MAX_MONEY),'insufficient_tracked_trade_basis');
+ return {lots:next.filter(x=>x.qty>0),basis,lootProceeds,profit:amount-basis-lootProceeds};
 }
 function updateTrade(s,p,e,buy){
  need(own(e,['seq','kind','revision','portId','item','qty','netAmount','balanceAfter'])&&s.profile.ports.some(x=>x.id===e.portId)&&s.profile.tradeItemIds.includes(e.item)&&int(e.qty,1,MAX_QTY)&&int(e.netAmount,buy?1:0,MAX_MONEY)&&int(e.balanceAfter,0,MAX_MONEY)&&int(e.revision,p.ledgerRevision+1,Number.MAX_SAFE_INTEGER-1),'invalid_settled_trade');
  need(e.balanceAfter===(buy?p.balance-e.netAmount:p.balance+e.netAmount),'ledger_balance_mismatch');
  if(buy){need(p.lots.length<MAX_LOTS,'trade_lot_limit');p.lots.push({item:e.item,qty:e.qty,cost:e.netAmount});}
- else{const basis=takeFifoCost(p,e.item,e.qty);const profit=p.tradeProfit+e.netAmount-basis;need(int(profit,-MAX_MONEY,MAX_MONEY),'trade_profit_limit');p.tradeProfit=profit;}
+ else{const sale=quoteVictoryFifoSale(p.lots,e.item,e.qty,e.netAmount);p.lots=sale.lots;const profit=p.tradeProfit+sale.profit;need(int(profit,-MAX_MONEY,MAX_MONEY),'trade_profit_limit');p.tradeProfit=profit;}
  p.balance=e.balanceAfter;p.ledgerRevision=e.revision;
 }
 /** Trusted simulation event integration. Not a public API or safe browser input boundary.
@@ -152,6 +155,9 @@ export function applyVerifiedVictoryEvent(state,event,{actorId,nowMs}){
  if(event.kind==='wallet'){
   need(own(event,['seq','kind','revision','balance'])&&int(event.revision,p.ledgerRevision+1,Number.MAX_SAFE_INTEGER-1)&&int(event.balance,0,MAX_MONEY),'invalid_wallet_snapshot');
   p.balance=event.balance;p.ledgerRevision=event.revision;
+ }else if(event.kind==='npc_loot'){
+  need(own(event,['seq','kind','revision','coins','goods'])&&event.revision===p.ledgerRevision+1&&int(event.coins,0,MAX_MONEY)&&Array.isArray(event.goods)&&event.goods.length<=64&&event.goods.every(g=>own(g,['item','qty'])&&s.profile.tradeItemIds.includes(g.item)&&int(g.qty,1,MAX_QTY))&&new Set(event.goods.map(g=>g.item)).size===event.goods.length&&event.coins+event.goods.length>0&&int(p.balance+event.coins,0,MAX_MONEY)&&p.lots.length+event.goods.length<=MAX_LOTS,'invalid_npc_loot_event');
+  p.balance+=event.coins;p.ledgerRevision=event.revision;for(const g of event.goods)p.lots.push({item:g.item,qty:g.qty,cost:0,source:'loot'});
  }else if(event.kind==='trade_buy'||event.kind==='trade_sell')updateTrade(s,p,event,event.kind==='trade_buy');
  else if(event.kind==='discover'){
   need(own(event,['seq','kind','placeId'])&&s.profile.discoveryIds.includes(event.placeId),'invalid_discovery');

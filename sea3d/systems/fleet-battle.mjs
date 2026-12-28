@@ -32,6 +32,11 @@ const need=(ok,code='invalid_battle_input')=>{if(!ok)throw new FleetBattleError(
 const windValid=w=>own(w,['heading','strength'])&&num(w.heading,-TAU,TAU)&&num(w.strength,0,1);
 const boundedArena=(x,r)=>clamp(x,-HALF+r,HALF-r);
 const visibleHull=s=>s.hullMilli/1000;
+const intactParts=()=>({sailMilli:MAX_HULL,steeringMilli:MAX_HULL});
+const validParts=p=>own(p,['sailMilli','steeringMilli'])&&int(p.sailMilli,0,MAX_HULL)&&int(p.steeringMilli,0,MAX_HULL);
+const sameParts=(a,b)=>validParts(a)&&validParts(b)&&a.sailMilli===b.sailMilli&&a.steeringMilli===b.steeringMilli;
+/** Abstract game condition modifiers, not real vessel behavior. */
+export function fleetBattlePartModifiers(parts){need(validParts(parts),'invalid_part_conditions');return {moveMultiplier:round(.25+.75*parts.sailMilli/MAX_HULL),turnMultiplier:round(.25+.75*parts.steeringMilli/MAX_HULL)};}
 const pairId=(a,b)=>[a.id,b.id].sort().join('|');
 const inArena=s=>num(s.x,-HALF+s.radius-EPS,HALF-s.radius+EPS)&&num(s.z,-HALF+s.radius-EPS,HALF-s.radius+EPS);
 function noOverlap(ships,tolerance=EPS){
@@ -55,16 +60,18 @@ function localToWorld(offset,heading){
  return {x:offset.x*c-offset.z*s,z:offset.x*s+offset.z*c};
 }
 function validShipInput(x){
- return own(x,['id','hullMilli','suppliesMilli'])&&id(x.id)&&int(x.hullMilli,0,MAX_HULL)&&int(x.suppliesMilli,0,MAX_SUPPLIES);
+ return (own(x,['id','hullMilli','suppliesMilli'])||own(x,['id','hullMilli','suppliesMilli','parts'])&&validParts(x.parts))&&id(x.id)&&int(x.hullMilli,0,MAX_HULL)&&int(x.suppliesMilli,0,MAX_SUPPLIES);
 }
 function makeShip(input,team,slot,count,formation){
  const radius=slot===0?3.6:2.8,baseZ=team==='player'?30:-30,heading=team==='player'?0:Math.PI,offset=localToWorld(fleetBattleFormationOffsets(formation,count)[slot],heading);
- return {id:input.id,team,slot,radius,x:round(offset.x),z:round(baseZ+offset.z),heading,speed:0,hullMilli:input.hullMilli,initialHullMilli:input.hullMilli,suppliesMilli:input.suppliesMilli,initialSuppliesMilli:input.suppliesMilli,withdrawn:false,cooldown:0,order:{type:'hold'}};
+ return {id:input.id,team,slot,radius,x:round(offset.x),z:round(baseZ+offset.z),heading,speed:0,hullMilli:input.hullMilli,initialHullMilli:input.hullMilli,suppliesMilli:input.suppliesMilli,initialSuppliesMilli:input.suppliesMilli,parts:copy(input.parts??intactParts()),initialParts:copy(input.parts??intactParts()),withdrawn:false,cooldown:0,order:{type:'hold'}};
 }
 /** Convert exact voyage/weather milli-state records without touching their source. */
-export function prepareBattleFleetFromVoyage(fleet){
+export function prepareBattleFleetFromVoyage(fleet,partsById){
  need(Array.isArray(fleet)&&fleet.length===3,'three_player_ships_required');
- const out=fleet.map(s=>({id:s?.id,hullMilli:s?.hullMilli,suppliesMilli:s?.suppliesMilli}));
+ const ids=fleet.map(s=>s?.id);
+ if(partsById!==undefined)need(own(partsById,ids)&&ids.every(k=>id(k)&&validParts(partsById[k])),'invalid_voyage_parts');
+ const out=fleet.map(s=>({id:s?.id,hullMilli:s?.hullMilli,suppliesMilli:s?.suppliesMilli,...(partsById!==undefined?{parts:copy(partsById[s.id])}:{})}));
  need(out.every(validShipInput)&&new Set(out.map(x=>x.id)).size===3,'invalid_voyage_fleet');return out;
 }
 function defaultsEnemy(){return Array.from({length:3},(_,i)=>({id:'enemy-'+(i+1),hullMilli:100000,suppliesMilli:100000}));}
@@ -76,7 +83,7 @@ export function createFleetBattle({battleId,seed,playerFleet,enemyFleet=defaults
  const all=[...playerFleet,...enemyFleet];need(new Set(all.map(x=>x.id)).size===all.length,'duplicate_ship_id');
  const ships=[...playerFleet.map((s,i)=>makeShip(s,'player',i,playerFleet.length,formation)),...enemyFleet.map((s,i)=>makeShip(s,'enemy',i,enemyFleet.length,'line'))];
  need(ships.every(inArena)&&noOverlap(ships),'invalid_initial_layout');
- return {version:BATTLE_VERSION,battleId,seed,rng:seed,encounterKind:'npc',resolutionMode:'manual',phase:'running',tick:0,maxTicks,formation,wind:{heading:norm(wind.heading),strength:wind.strength},ships,selected:ships.filter(s=>s.team==='player'&&active(s)).map(s=>s.id),commandSeq:0,eventSeq:0,events:[],collisionPairs:[],result:null};
+ return {version:BATTLE_VERSION,battleId,seed,rng:seed,encounterKind:'npc',resolutionMode:'manual',auto:false,phase:'running',tick:0,maxTicks,formation,wind:{heading:norm(wind.heading),strength:wind.strength},ships,selected:ships.filter(s=>s.team==='player'&&active(s)).map(s=>s.id),commandSeq:0,eventSeq:0,events:[],collisionPairs:[],result:null};
 }
 function validOrder(o){
  if(own(o,['type'])&&['hold','defend','retreat'].includes(o.type))return true;
@@ -85,8 +92,8 @@ function validOrder(o){
  return own(o,['type','target'])&&o.type==='attack'&&id(o.target);
 }
 function validateState(s){
- if(!own(s,['version','battleId','seed','rng','encounterKind','resolutionMode','phase','tick','maxTicks','formation','wind','ships','selected','commandSeq','eventSeq','events','collisionPairs','result'])||s.version!==BATTLE_VERSION||!id(s.battleId)||s.encounterKind!=='npc'||!BATTLE_RESOLUTION_MODES.includes(s.resolutionMode)||(s.resolutionMode==='quick-npc'&&s.commandSeq!==0)||!int(s.seed,1,MAX_U32)||!int(s.rng,1,MAX_U32)||!['running','ended'].includes(s.phase)||!int(s.maxTicks,50,BATTLE_LIMITS.maxTicks)||!int(s.tick,0,s.maxTicks)||!BATTLE_FORMATIONS.includes(s.formation)||!windValid(s.wind)||!int(s.commandSeq,0,Number.MAX_SAFE_INTEGER-1)||!int(s.eventSeq,0,Number.MAX_SAFE_INTEGER-1)||!Array.isArray(s.ships)||s.ships.length<4||s.ships.length>11)return false;
- if(s.ships.some(x=>!own(x,['id','team','slot','radius','x','z','heading','speed','hullMilli','initialHullMilli','suppliesMilli','initialSuppliesMilli','withdrawn','cooldown','order'])||!id(x.id)||!['player','enemy'].includes(x.team)||!int(x.slot,0,x.team==='player'?2:7)||x.radius!==(x.slot===0?3.6:2.8)||!inArena(x)||!num(x.heading,0,TAU)||!num(x.speed,0,MAX_SPEED)||!int(x.initialHullMilli,0,MAX_HULL)||!int(x.hullMilli,0,x.initialHullMilli)||!int(x.initialSuppliesMilli,0,MAX_SUPPLIES)||!int(x.suppliesMilli,0,x.initialSuppliesMilli)||typeof x.withdrawn!=='boolean'||(x.withdrawn&&x.hullMilli===0)||!int(x.cooldown,0,COOLDOWN_TICKS)||!validOrder(x.order)))return false;
+ if(!own(s,['version','battleId','seed','rng','encounterKind','resolutionMode','auto','phase','tick','maxTicks','formation','wind','ships','selected','commandSeq','eventSeq','events','collisionPairs','result'])||s.version!==BATTLE_VERSION||!id(s.battleId)||s.encounterKind!=='npc'||!BATTLE_RESOLUTION_MODES.includes(s.resolutionMode)||typeof s.auto!=='boolean'||(s.resolutionMode==='quick-npc'&&(s.commandSeq!==0||s.auto))||!int(s.seed,1,MAX_U32)||!int(s.rng,1,MAX_U32)||!['running','ended'].includes(s.phase)||!int(s.maxTicks,50,BATTLE_LIMITS.maxTicks)||!int(s.tick,0,s.maxTicks)||!BATTLE_FORMATIONS.includes(s.formation)||!windValid(s.wind)||!int(s.commandSeq,0,Number.MAX_SAFE_INTEGER-1)||!int(s.eventSeq,0,Number.MAX_SAFE_INTEGER-1)||!Array.isArray(s.ships)||s.ships.length<4||s.ships.length>11)return false;
+ if(s.ships.some(x=>!own(x,['id','team','slot','radius','x','z','heading','speed','hullMilli','initialHullMilli','suppliesMilli','initialSuppliesMilli','parts','initialParts','withdrawn','cooldown','order'])||!id(x.id)||!['player','enemy'].includes(x.team)||!int(x.slot,0,x.team==='player'?2:7)||x.radius!==(x.slot===0?3.6:2.8)||!inArena(x)||!num(x.heading,0,TAU)||!num(x.speed,0,MAX_SPEED)||!int(x.initialHullMilli,0,MAX_HULL)||!int(x.hullMilli,0,x.initialHullMilli)||!int(x.initialSuppliesMilli,0,MAX_SUPPLIES)||!int(x.suppliesMilli,0,x.initialSuppliesMilli)||!validParts(x.initialParts)||!validParts(x.parts)||x.parts.sailMilli>x.initialParts.sailMilli||x.parts.steeringMilli>x.initialParts.steeringMilli||typeof x.withdrawn!=='boolean'||(x.withdrawn&&x.hullMilli===0)||!int(x.cooldown,0,COOLDOWN_TICKS)||!validOrder(x.order)))return false;
  const ids=s.ships.map(x=>x.id),player=s.ships.filter(x=>x.team==='player'),enemy=s.ships.filter(x=>x.team==='enemy');
  if(player.length!==3||new Set(player.map(x=>x.slot)).size!==3||enemy.length<1||new Set(enemy.map(x=>x.slot)).size!==enemy.length||new Set(ids).size!==ids.length||!noOverlap(s.ships,2e-5))return false;
  if(s.ships.some(x=>x.order.type==='attack'&&!s.ships.some(t=>t.id===x.order.target&&t.team!==x.team)))return false;
@@ -100,6 +107,8 @@ function validateState(s){
 export function restoreFleetBattleState(raw){
  let s=raw;if(typeof raw==='string'){need(raw.length<=256*1024,'battle_save_limit');try{s=JSON.parse(raw)}catch{throw new FleetBattleError('invalid_battle_save');}}
  if(plain(s)&&!Object.hasOwn(s,'encounterKind')&&!Object.hasOwn(s,'resolutionMode'))s={...s,encounterKind:'npc',resolutionMode:'manual'};
+ if(plain(s)&&!Object.hasOwn(s,'auto'))s={...s,auto:false};
+ if(plain(s)&&Array.isArray(s.ships)&&s.ships.every(x=>plain(x)&&!Object.hasOwn(x,'parts')&&!Object.hasOwn(x,'initialParts'))){s={...s,ships:s.ships.map(x=>({...x,parts:intactParts(),initialParts:intactParts()}))};if(s.phase==='ended'&&Array.isArray(s.result?.playerFleet)&&s.result.playerFleet.every(x=>plain(x)&&!Object.hasOwn(x,'parts')&&!Object.hasOwn(x,'initialParts')))s.result={...s.result,playerFleet:s.result.playerFleet.map(x=>({...x,initialParts:intactParts(),parts:intactParts()}))};}
  need(validateState(s),'invalid_battle_save');return copy(s);
 }
 function record(s,kind,detail={}){
@@ -113,15 +122,19 @@ function assignGroupMove(s,selected,x,z,throttle,heading){
   ship.order={type:'move',x:boundedArena(x+o.x,ship.radius),z:boundedArena(z+o.z,ship.radius),throttle,groupX:x,groupZ:z,groupHeading:heading};
  }
 }
+function stopAutoOrders(s){if(!s.auto)return;s.auto=false;for(const ship of s.ships.filter(x=>x.team==='player'&&active(x)))ship.order={type:'hold'};}
 /** Local player commands: no client HP, hit results, identities or real timestamps. */
 export function applyFleetBattleCommand(state,command){
  const s=restoreFleetBattleState(state);need(s.phase==='running','battle_finished');need(s.resolutionMode==='manual','quick_npc_manual_input_denied');
  need(plain(command)&&typeof command.type==='string'&&s.commandSeq<Number.MAX_SAFE_INTEGER-1&&command.seq===s.commandSeq+1,'command_sequence');
- if(command.type==='select'){
+ if(command.type==='auto'){
+  need(own(command,['type','seq','enabled'])&&typeof command.enabled==='boolean','invalid_auto_toggle');
+  if(command.enabled)s.auto=true;else stopAutoOrders(s);
+ }else if(command.type==='select'){
   need(own(command,['type','seq','ids'])&&Array.isArray(command.ids)&&int(command.ids.length,1,3)&&new Set(command.ids).size===command.ids.length&&command.ids.every(idValue=>s.ships.some(ship=>ship.id===idValue&&ship.team==='player'&&active(ship))),'invalid_selection');
   s.selected=[...command.ids];
  }else{
-  const selected=selectedShips(s);need(selected.length>0,'no_active_selection');
+  const selected=selectedShips(s);need(selected.length>0,'no_active_selection');stopAutoOrders(s);
   if(command.type==='formation'){
    need(own(command,['type','seq','formation'])&&BATTLE_FORMATIONS.includes(command.formation),'invalid_formation');
    s.formation=command.formation;
@@ -180,10 +193,10 @@ export function fleetBattleWindMultiplier(shipHeading,wind){
 function moveShips(s){
  for(const ship of s.ships){
   if(!active(ship)){ship.speed=0;continue;}
-  const intent=motionIntent(ship,s),turn=clamp(arc(ship.heading,intent.heading),-.23,.23);
+  const intent=motionIntent(ship,s),mod=fleetBattlePartModifiers(ship.parts),turnLimit=.23*mod.turnMultiplier,turn=clamp(arc(ship.heading,intent.heading),-turnLimit,turnLimit);
   ship.heading=norm(ship.heading+turn);
   const damageSlow=.45+.55*ship.hullMilli/MAX_HULL,supplySlow=ship.suppliesMilli===0?.65:1;
-  const targetSpeed=3.7*intent.throttle*fleetBattleWindMultiplier(ship.heading,s.wind)*damageSlow*supplySlow;
+  const targetSpeed=3.7*intent.throttle*fleetBattleWindMultiplier(ship.heading,s.wind)*damageSlow*supplySlow*mod.moveMultiplier;
   ship.speed=clamp(ship.speed+(targetSpeed-ship.speed)*.3,0,MAX_SPEED);if(ship.speed<.002)ship.speed=0;
   const dx=Math.sin(ship.heading)*ship.speed*DT,dz=-Math.cos(ship.heading)*ship.speed*DT;
   ship.x=boundedArena(ship.x+dx,ship.radius);ship.z=boundedArena(ship.z+dz,ship.radius);
@@ -221,7 +234,7 @@ function separateCollisions(s,previous){
   const tracked=s.collisionPairs.find(p=>p.pair===key);
   if(impact>.8&&(!tracked||s.tick-tracked.lastTick>=COLLISION_COOLDOWN)){
    if(tracked)tracked.lastTick=s.tick;else s.collisionPairs.push({pair:key,lastTick:s.tick});
-   record(s,'collision',{shipA:a.id,shipB:b.id,damageMilli:1000});
+   record(s,'collision',{shipA:a.id,shipB:b.id,damageMilli:1000,shipAHullLossMilli:active(a)?Math.min(1000,a.hullMilli):0,shipBHullLossMilli:active(b)?Math.min(1000,b.hullMilli):0});
    damage(s,a,1000,'collision');damage(s,b,1000,'collision');
   }
  }
@@ -241,23 +254,41 @@ function rngNext(s){
 function resolveActions(s){
  const live=s.ships.filter(active);
  for(const ship of live)if(ship.cooldown>0)ship.cooldown--;
- const impacts=[];
- // Decisions use the same pre-action roster; damage applies afterwards so
- // two same-tick actions can mutually exhaust hull.
+ const attempts=[];
+ // Every fictional action is decided on the same pre-action roster. Random
+ // part-zone selection has no aim or real-world model; same seeded game RNG.
  for(const ship of live){
   if(ship.order.type!=='attack'||ship.cooldown!==0)continue;
   const target=live.find(x=>x.id===ship.order.target&&x.team!==ship.team);
   if(!target||distance(ship,target)>ACTION_ZONE)continue;
   ship.cooldown=COOLDOWN_TICKS;
-  const hit=rngNext(s)%100<74; // purely fictional minigame odds
-  if(!hit){record(s,'action_miss',{shipId:ship.id,targetId:target.id});continue;}
-  let amount=7000+(rngNext(s)%4)*1000;if(target.order.type==='defend')amount=Math.floor(amount*.55);
-  impacts.push({ship,target,amount});record(s,'action_hit',{shipId:ship.id,targetId:target.id,damageMilli:amount});
+  const hit=rngNext(s)%100<74;
+  if(!hit){attempts.push({ship,target,hit:false});continue;}
+  const roll=rngNext(s),zone=['hull','sail','steering'][(roll>>>8)%3],critical=(roll>>>16)%100<18;
+  let rolledDamageMilli=7000+(roll%4)*1000+(critical&&zone==='hull'?2000:0);
+  let rolledPartMilli=zone==='hull'?0:critical?24000:7000;
+  if(target.order.type==='defend'){rolledDamageMilli=Math.floor(rolledDamageMilli*.55);rolledPartMilli=Math.floor(rolledPartMilli*.6);}
+  attempts.push({ship,target,hit:true,zone,critical,rolledDamageMilli,rolledPartMilli});
  }
- // Aggregate simultaneous effects so event iteration order cannot allow
- // defeated actors to retroactively cancel an already emitted action.
- const amounts=new Map();for(const {target,amount} of impacts)amounts.set(target.id,(amounts.get(target.id)||0)+amount);
- for(const [idValue,total] of amounts)damage(s,s.ships.find(x=>x.id===idValue),total,'abstract_action');
+ // Allocate actual loss deterministically from a per-target pre-action budget.
+ // Overkill is explicitly zero/partial instead of displaying fabricated damage.
+ // Then commit the aggregated hull and each part exactly once for that target.
+ const budgets=new Map();
+ for(const a of attempts){
+  if(!a.hit){record(s,'action_miss',{shipId:a.ship.id,targetId:a.target.id});continue;}
+  let b=budgets.get(a.target.id);
+  if(!b){b={target:a.target,hull:a.target.hullMilli,parts:copy(a.target.parts)};budgets.set(a.target.id,b);}
+  const hullLossMilli=Math.min(b.hull,a.rolledDamageMilli);b.hull-=hullLossMilli;
+  const key=a.zone==='sail'?'sailMilli':a.zone==='steering'?'steeringMilli':null;
+  const partLossMilli=key&&hullLossMilli>0?Math.min(b.parts[key],a.rolledPartMilli):0;
+  if(key)b.parts[key]-=partLossMilli;
+  record(s,'action_hit',{shipId:a.ship.id,targetId:a.target.id,damageMilli:hullLossMilli,hullLossMilli,rolledDamageMilli:a.rolledDamageMilli,zone:a.zone,critical:a.critical,partLossMilli,partRemainingMilli:key?b.parts[key]:null});
+ }
+ for(const b of budgets.values()){
+  const ship=b.target,old=ship.parts;ship.parts=b.parts;
+  for(const [zone,key] of [['sail','sailMilli'],['steering','steeringMilli']])if(old[key]>0&&ship.parts[key]===0)record(s,'part_destroyed',{shipId:ship.id,zone,conditionMilli:0});
+  damage(s,ship,ship.hullMilli-b.hull,'abstract_action');
+ }
 }
 function outcomeFor(s){
  const p=s.ships.filter(x=>x.team==='player'),e=s.ships.filter(x=>x.team==='enemy'),pa=p.some(active),ea=e.some(active);
@@ -268,14 +299,14 @@ function outcomeFor(s){
  return null;
 }
 function resultFor(s,outcome){
- return {battleId:s.battleId,outcome,endedTick:s.tick,playerFleet:s.ships.filter(x=>x.team==='player').sort((a,b)=>a.slot-b.slot).map(x=>({id:x.id,initialHullMilli:x.initialHullMilli,hullMilli:x.hullMilli,initialSuppliesMilli:x.initialSuppliesMilli,suppliesMilli:x.suppliesMilli,status:x.hullMilli===0?'sunk':x.withdrawn?'withdrawn':'survived'})),enemySummary:{sunk:s.ships.filter(x=>x.team==='enemy'&&x.hullMilli===0).length,withdrawn:s.ships.filter(x=>x.team==='enemy'&&x.withdrawn).length,active:s.ships.filter(x=>x.team==='enemy'&&active(x)).length}};
+ return {battleId:s.battleId,outcome,endedTick:s.tick,playerFleet:s.ships.filter(x=>x.team==='player').sort((a,b)=>a.slot-b.slot).map(x=>({id:x.id,initialHullMilli:x.initialHullMilli,hullMilli:x.hullMilli,initialSuppliesMilli:x.initialSuppliesMilli,suppliesMilli:x.suppliesMilli,status:x.hullMilli===0?'sunk':x.withdrawn?'withdrawn':'survived',initialParts:copy(x.initialParts),parts:copy(x.parts)})),enemySummary:{sunk:s.ships.filter(x=>x.team==='enemy'&&x.hullMilli===0).length,withdrawn:s.ships.filter(x=>x.team==='enemy'&&x.withdrawn).length,active:s.ships.filter(x=>x.team==='enemy'&&active(x)).length}};
 }
 function stepOne(s){
  s.tick++;const roster=s.ships.filter(active),previous=new Map(roster.map(x=>[x.id,{x:x.x,z:x.z}]));
  // Same bounded game resource charge for every active fixed tick, regardless
  // of manual/quick resolution, no negative or consumption while withdrawn/sunk.
  for(const ship of roster)ship.suppliesMilli=Math.max(0,ship.suppliesMilli-BATTLE_SUPPLY_COST_MILLI_PER_TICK);
- if(s.resolutionMode==='quick-npc')chooseAutoOrders(s,'player');chooseAutoOrders(s,'enemy');moveShips(s);separateCollisions(s,previous);checkRetreat(s);resolveActions(s);
+ if(s.resolutionMode==='quick-npc'||s.auto)chooseAutoOrders(s,'player');chooseAutoOrders(s,'enemy');moveShips(s);separateCollisions(s,previous);checkRetreat(s);resolveActions(s);
  for(const ship of s.ships){ship.x=round(ship.x);ship.z=round(ship.z);ship.speed=round(ship.speed);}
  // Round only visual positions to deterministic precision. A last-valid
  // guard prevents even tiny rounding-induced overlap accumulation.
@@ -294,20 +325,23 @@ export function stepFleetBattle(state,ticks=1){
 /** Renderer/UI adapter. No three.js or browser dependence. */
 export function getFleetBattleView(state){
  const s=restoreFleetBattleState(state);
- return {battleId:s.battleId,phase:s.phase,encounterKind:s.encounterKind,resolutionMode:s.resolutionMode,tick:s.tick,elapsedMs:s.tick*BATTLE_TICK_MS,maxTicks:s.maxTicks,formation:s.formation,wind:copy(s.wind),selected:[...s.selected],ships:s.ships.map(x=>({id:x.id,team:x.team,slot:x.slot,x:x.x,z:x.z,heading:x.heading,speed:x.speed,radius:x.radius,hull:visibleHull(x),supplies:x.suppliesMilli/1000,active:active(x),status:x.hullMilli===0?'sunk':x.withdrawn?'withdrawn':'active',order:x.order.type,target:x.order.target??null,cooldownTicks:x.cooldown,selected:s.selected.includes(x.id)})),events:copy(s.events),result:s.result?copy(s.result):null};
+ return {battleId:s.battleId,phase:s.phase,encounterKind:s.encounterKind,resolutionMode:s.resolutionMode,auto:s.auto,tick:s.tick,elapsedMs:s.tick*BATTLE_TICK_MS,maxTicks:s.maxTicks,formation:s.formation,wind:copy(s.wind),selected:[...s.selected],ships:s.ships.map(x=>({id:x.id,team:x.team,slot:x.slot,x:x.x,z:x.z,heading:x.heading,speed:x.speed,radius:x.radius,hull:visibleHull(x),supplies:x.suppliesMilli/1000,parts:copy(x.parts),modifiers:fleetBattlePartModifiers(x.parts),active:active(x),status:x.hullMilli===0?'sunk':x.withdrawn?'withdrawn':'active',order:x.order.type,target:x.order.target??null,cooldownTicks:x.cooldown,selected:s.selected.includes(x.id)})),events:copy(s.events),result:s.result?copy(s.result):null};
 }
 /** Atomic caller-side result merge candidate for exact milli-state voyage fleet.
  * Existing weather fields preserved; hull/supplies decreased by actual battle state. A
  * stale/mixed voyage state fails closed. Re-applying same final hull is safe.
  */
-function mergeBattleResult(s,voyageFleet,requireAlreadyFinal=false,requireInitial=false){
+function mergeBattleResult(s,voyageFleet,partsById,requireAlreadyFinal=false,requireInitial=false){
  need(s.phase==='ended','battle_not_finished');
  need(Array.isArray(voyageFleet)&&voyageFleet.length===3&&new Set(voyageFleet.map(x=>x?.id)).size===3,'invalid_voyage_fleet');
  for(const ship of voyageFleet){const r=s.result.playerFleet.find(x=>x.id===ship.id);need(r&&int(ship.hullMilli,0,MAX_HULL)&&int(ship.suppliesMilli,0,MAX_SUPPLIES),'voyage_fleet_mismatch');}
- const initial=voyageFleet.every(ship=>{const r=s.result.playerFleet.find(x=>x.id===ship.id);return ship.hullMilli===r.initialHullMilli&&ship.suppliesMilli===r.initialSuppliesMilli;});
- const final=voyageFleet.every(ship=>{const r=s.result.playerFleet.find(x=>x.id===ship.id);return ship.hullMilli===r.hullMilli&&ship.suppliesMilli===r.suppliesMilli;});
+ const initialPartsById=Object.fromEntries(s.result.playerFleet.map(r=>[r.id,copy(r.initialParts)])),finalPartsById=Object.fromEntries(s.result.playerFleet.map(r=>[r.id,copy(r.parts)]));
+ if(partsById===undefined){need(Object.values(initialPartsById).every(p=>sameParts(p,intactParts())),'voyage_parts_required');partsById=initialPartsById;}
+ need(own(partsById,voyageFleet.map(x=>x.id))&&voyageFleet.every(x=>validParts(partsById[x.id])),'invalid_voyage_parts');
+ const initial=voyageFleet.every(ship=>{const r=s.result.playerFleet.find(x=>x.id===ship.id);return ship.hullMilli===r.initialHullMilli&&ship.suppliesMilli===r.initialSuppliesMilli&&sameParts(partsById[ship.id],r.initialParts);});
+ const final=voyageFleet.every(ship=>{const r=s.result.playerFleet.find(x=>x.id===ship.id);return ship.hullMilli===r.hullMilli&&ship.suppliesMilli===r.suppliesMilli&&sameParts(partsById[ship.id],r.parts);});
  need(requireAlreadyFinal?final:requireInitial?initial:(initial||final),'stale_voyage_fleet');
- return {battleId:s.battleId,outcome:s.result.outcome,fleet:voyageFleet.map(ship=>{const r=s.result.playerFleet.find(x=>x.id===ship.id);return {...copy(ship),hullMilli:r.hullMilli,suppliesMilli:r.suppliesMilli};}),sunkIds:s.result.playerFleet.filter(x=>x.status==='sunk').map(x=>x.id),withdrawnIds:s.result.playerFleet.filter(x=>x.status==='withdrawn').map(x=>x.id)};
+ return {battleId:s.battleId,outcome:s.result.outcome,fleet:voyageFleet.map(ship=>{const r=s.result.playerFleet.find(x=>x.id===ship.id);return {...copy(ship),hullMilli:r.hullMilli,suppliesMilli:r.suppliesMilli};}),initialPartsById,partsById:finalPartsById,sunkIds:s.result.playerFleet.filter(x=>x.status==='sunk').map(x=>x.id),withdrawnIds:s.result.playerFleet.filter(x=>x.status==='withdrawn').map(x=>x.id)};
 }
 
 /** Quick NPC resolver uses the identical fixed-tick engine and existing state.
@@ -350,9 +384,9 @@ export function computeFleetBattleTimeCost(state,clock){
 }
 /** Legacy manual local merge only. Quick resolution ALWAYS uses explicit
  * settlement planning including world time and a battle receipt. */
-export function applyFleetBattleResultToVoyage(state,voyageFleet){
+export function applyFleetBattleResultToVoyage(state,voyageFleet,partsById){
  const s=restoreFleetBattleState(state);need(s.resolutionMode==='manual','quick_npc_timed_settlement_required');
- return mergeBattleResult(s,voyageFleet);
+ return mergeBattleResult(s,voyageFleet,partsById);
 }
 /**
  * Trusted outer reducer settlement plan. Return hull merge + time effect +
@@ -366,13 +400,14 @@ export function applyFleetBattleResultToVoyage(state,voyageFleet){
  */
 export function planFleetBattleSettlement(state,voyageFleet,context){
  const s=restoreFleetBattleState(state);need(s.phase==='ended','battle_not_finished');
- need(own(context,['timeline','worldStartAtMs','worldEndAtMs','battleStartedAtMs','virtualDays','trustedNowMs','appliedBattleIds'])&&['solo_frozen_clock','persistent_utc'].includes(context.timeline)&&int(context.trustedNowMs,context.battleStartedAtMs,MAX_UTC)&&Array.isArray(context.appliedBattleIds)&&context.appliedBattleIds.length<=4096&&context.appliedBattleIds.every(id)&&new Set(context.appliedBattleIds).size===context.appliedBattleIds.length,'invalid_battle_settlement_context');
+ const contextKeys=['timeline','worldStartAtMs','worldEndAtMs','battleStartedAtMs','virtualDays','trustedNowMs','appliedBattleIds'];
+ need((own(context,contextKeys)||own(context,[...contextKeys,'partsById']))&&['solo_frozen_clock','persistent_utc'].includes(context.timeline)&&int(context.trustedNowMs,context.battleStartedAtMs,MAX_UTC)&&Array.isArray(context.appliedBattleIds)&&context.appliedBattleIds.length<=4096&&context.appliedBattleIds.every(id)&&new Set(context.appliedBattleIds).size===context.appliedBattleIds.length,'invalid_battle_settlement_context');
  const cost=computeFleetBattleTimeCost(s,{worldStartAtMs:context.worldStartAtMs,worldEndAtMs:context.worldEndAtMs,battleStartedAtMs:context.battleStartedAtMs,virtualDays:context.virtualDays});
  const alreadyApplied=context.appliedBattleIds.includes(s.battleId);
  if(!alreadyApplied){
   need(cost.withinWorldDeadline&&context.trustedNowMs<=context.worldEndAtMs,'battle_world_deadline');
   if(context.timeline==='persistent_utc')need(context.trustedNowMs>=cost.dueAtMs,'battle_time_pending');
  }
- const merged=mergeBattleResult(s,voyageFleet,alreadyApplied,!alreadyApplied);
+ const merged=mergeBattleResult(s,voyageFleet,context.partsById,alreadyApplied,!alreadyApplied);
  return {...merged,encounterKind:s.encounterKind,resolutionMode:s.resolutionMode,settlementKey:s.battleId,alreadyApplied,time:{...cost,timeline:context.timeline,advanceVirtualMs:!alreadyApplied&&context.timeline==='solo_frozen_clock'?cost.virtualElapsedMs:0}};
 }

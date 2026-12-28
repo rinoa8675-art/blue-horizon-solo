@@ -5,7 +5,7 @@
  * Caller is the trusted local game reducer, NOT an arbitrary UI input boundary.
  */
 import {greatCircleDistanceKm,normalizePosition,assessAnchorage} from './navigation.mjs';
-import {advanceVictory,applyVerifiedVictoryEvent,restoreVictoryState} from './victory.mjs';
+import {advanceVictory,applyVerifiedVictoryEvent,restoreVictoryState,quoteVictoryFifoSale} from './victory.mjs';
 import {serializeWeatherSnapshot,restoreWeatherSnapshot} from './weather.mjs';
 export const PORT_ECONOMY_VERSION=1;
 export const PORT_NOTICE='Fictional markets and offshore game marks inspired by historic ports. Natural Earth 1:110m is approximate and not a navigation chart. All money is game-only.';
@@ -159,14 +159,14 @@ function applyTrade(s,v,a,port,c,buy,t){
  const p=participant(v,a),q=quoteTrade(s,v,a,port,c.item,c.qty,buy),g=marketItem(port,c.item);
  need(c.expectedPrice===q.expectedPrice&&c.expectedRevision===q.expectedRevision&&c.expectedTotal===q.expectedTotal&&c.expectedLedgerRevision===q.expectedLedgerRevision,'stale_quote',409);
  const amount=q.expectedTotal,qty=c.qty;
- let basis=0;
+ let basis=0,lootProceeds=0,profit=0;
  if(buy){need(g.stock>=qty,'market_stock_unavailable',409);need(totalCargo(p)+qty<=s.cargoCapacity,'cargo_full',409);need(p.balance>=amount,'insufficient_gold',409);g.stock-=qty;port.treasury=safeMoney(port.treasury+amount);}
- else{basis=fifoCost(p,c.item,qty);need(port.treasury>=amount,'market_funds_unavailable',409);need(g.stock+qty<=MAX_STOCK,'market_stock_full',409);g.stock+=qty;port.treasury-=amount;}
+ else{fifoCost(p,c.item,qty);const sale=quoteVictoryFifoSale(p.lots,c.item,qty,amount);({basis,lootProceeds,profit}=sale);need(port.treasury>=amount,'market_funds_unavailable',409);need(g.stock+qty<=MAX_STOCK,'market_stock_full',409);g.stock+=qty;port.treasury-=amount;}
  need(g.revision<MAX_SEQ,'revision_exhausted',409);g.revision++;g.price=priceAt(g,g.stock);
  const ev={kind:buy?'trade_buy':'trade_sell',revision:p.ledgerRevision+1,portId:port.id,item:c.item,qty,netAmount:amount,balanceAfter:p.balance+(buy?-amount:amount)};
  const next=event(v,ev,a,t),np=participant(next,a);
- need(np.balance===ev.balanceAfter&&np.tradeProfit===p.tradeProfit+(buy?0:amount-basis),'victory_ledger_mismatch',409);
- return {victory:next,events:[{seq:next.eventSeq,...ev}],result:{type:c.type,portId:port.id,item:c.item,qty,total:amount,balance:np.balance,price:g.price,marketStock:g.stock,revision:g.revision,cargoUsed:totalCargo(np),basis,profit:buy?0:amount-basis,tradeProfit:np.tradeProfit}};
+ need(np.balance===ev.balanceAfter&&np.tradeProfit===p.tradeProfit+(buy?0:profit),'victory_ledger_mismatch',409);
+ return {victory:next,events:[{seq:next.eventSeq,...ev}],result:{type:c.type,portId:port.id,item:c.item,qty,total:amount,balance:np.balance,price:g.price,marketStock:g.stock,revision:g.revision,cargoUsed:totalCargo(np),basis,lootProceeds,profit:buy?0:profit,tradeProfit:np.tradeProfit}};
 }
 export function getPortMarket(state,victory,{actorId,navState,landIndex,nowMs}){
  const v=advanceVictory(victory,nowMs);verifyState(state,v);const p=participant(v,actorId),port=docked(state,v,actorId,{navState,landIndex});

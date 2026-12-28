@@ -15,7 +15,12 @@ const fmtUnit=x=>safeNum(x)?x.toLocaleString('ko-KR',{maximumFractionDigits:3}):
 const nameItem=x=>ITEM_NAMES[x]??String(x??'');
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function node(doc,tag,cls,text){const e=doc.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-const btn=(doc,text,role)=>{const b=node(doc,'button','pem-btn',text);b.type='button';if(role)b.dataset.role=role;return b;};
+
+// Original line pictograms; adjacent text remains the accessible button name.
+const pemIconPaths={"map":"M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2Z M9 3v15 M15 6v15","market":"M4 9h16l-2-5H6Z M5 9v12h14V9 M8 21v-7h5v7 M15 14h2","rest":"M3 19V7 M3 14h18v5 M3 17h18 M8 14v-3a3 3 0 0 1 6 0v3 M14 11h4a3 3 0 0 1 3 3","inventory":"M3 8l9-5 9 5v12H3Z M3 8l9 5 9-5 M12 13v7 M8 5l9 5","repair":"M4 20l8-8 M13 3a6 6 0 0 0-5 7l-5 5 4 4 5-5a6 6 0 0 0 7-5l-4 1-3-3Z","management":"M4 21h16 M6 21V9l6-5 6 5v12 M9 12h6 M10 16h4v5 M12 4V2","close":"M6 6l12 12 M18 6L6 18","sail":"M12 3v15 M11 4L4 16h7 M14 6l6 10h-6 M3 19l3 2h12l3-2","quote":"M5 4h14v16H5Z M8 8h8 M8 12h6 M8 16h4","check":"M4 12l5 5L20 6","arrow":"M9 6l6 6-6 6","anchor":"M12 5v15 M8 7h8 M4 12v3c0 3 4 5 8 5s8-2 8-5v-3 M4 12l-2 2 M20 12l2 2 M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4Z","wealth":"M5 7c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7-1-7-3Z M5 7v5c0 2 3 3 7 3s7-1 7-3V7 M5 12v5c0 2 3 3 7 3s7-1 7-3v-5","trade_profit":"M4 7h15 M15 3l4 4-4 4 M20 17H5 M9 13l-4 4 4 4","cargo":"M3 8l9-5 9 5v12H3Z M3 8l9 5 9-5 M12 13v7 M8 5l9 5","battery":"M3 7h16v10H3Z M19 10h2v4h-2 M6 10h3 M6 14h3"};
+function pemIcon(id,cls='pem-icon',doc=document){const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class',cls);svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');const p=doc.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',pemIconPaths[id]||pemIconPaths.arrow);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.65');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.append(p);return svg}
+const pemRoles={close:'close','tab-overview':'map','tab-market':'market','tab-rest':'rest','tab-reupply':'inventory','tab-repair':'repair','tab-region':'management',depart:'sail','trade-quote-button':'quote','trade-commit':'check','service-quote-button':'quote','service-commit':'check'};
+const btn=(doc,text,role)=>{const b=node(doc,'button','pem-btn');b.type='button';if(role)b.dataset.role=role;b.append(pemIcon(pemRoles[role]||(role?.startsWith('dock')?'anchor':'arrow'),'pem-icon',doc),node(doc,'span','pem-btn-label',text));return b;};
 function label(doc,text,control){const e=node(doc,'label','pem-label');e.append(node(doc,'span','',text),control);return e;}
 function show(e,v){e.hidden=!v;}
 const inputsValid=(side,item,qty)=>['buy','sell'].includes(side)&&typeof item==='string'&&item.length>0&&int(qty,1,100000);
@@ -34,7 +39,7 @@ export function mountPortEconomyView(container,adapter,{className=''}={}){
  const metrics=node(doc,'div','pem-metrics'),metricVals={};
  for(const [key,labelText] of [['balance','금화 잔액'],['profit','실현 교역 손익'],['cargo','선창'],['fatigue','선원 피로']]){
   const box=node(doc,'div','pem-metric'),v=node(doc,'strong','','—');v.dataset.role=key;
-  box.append(node(doc,'span','',labelText),v);metrics.append(box);metricVals[key]=v;
+  const metricLabel=node(doc,'span','pem-metric-label',labelText);metricLabel.prepend(pemIcon(({balance:'wealth',profit:'trade_profit',cargo:'cargo',fatigue:'battery'})[key],'pem-metric-icon',doc));box.append(metricLabel,v);metrics.append(box);metricVals[key]=v;
  }
  const tabs=node(doc,'nav','pem-tabs'),tabButtons={};
  for(const [id,text] of [['overview','위치'],['market','시장'],['rest','휴식'],['reupply','보급'],['repair','수리'],['region','점령지']]){

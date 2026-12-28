@@ -11,6 +11,8 @@ import {mountTerritoryView} from './systems/territory-view.mjs';
 import {createTerritoryContest,createTerritoryResult,planTerritoryResultApplication} from './systems/territory-turns.mjs';
 import {createFleetBattle,prepareBattleFleetFromVoyage,resolveQuickNpcBattle,planFleetBattleSettlement,BATTLE_TICK_MS} from './systems/fleet-battle.mjs';
 import {createFleetBattleView} from './systems/fleet-battle-view.mjs';
+import {createNpcLootState,registerNpcLootEncounter,quoteNpcLoot,commitNpcLoot,closeNpcLootEncounter} from './systems/npc-loot.mjs';
+import {mountNpcLootView} from './systems/npc-loot-view.mjs';
 import {createVictoryMatch,getVictoryView,applyVictoryLobbyAction,applyVerifiedVictoryEvent,advanceVictory} from './systems/victory.mjs';
 import {initialFleet,updateFleet,formationOffsets} from './simulation.mjs';
 const $=s=>document.querySelector(s),canvas=$('#scene'),world=$('#world');let data=null,landIndex=null,sailing=false,steer=0,navWarning='',lastRiskCheck=0;
@@ -18,9 +20,11 @@ const state=initialFleet(),start={latitude:state.latitude,longitude:state.longit
 const actor='solo-captain',discoveryTarget={latitude:38.65,longitude:-9.85};let target={...discoveryTarget},targetName='대서양 표식 (가상 발견 목표)',portEconomy=null,locationRevision=0,portModalOpen=false,travelLog=[],territoryView=null,territorySeq=0,territoryReceipts=[],territoryActive=null;
 const profile={mode:'solo',capacity:1,durationChoices:[7,30],worldStartDay:1,virtualDays:30,discoveryMode:'per_player',initialBalance:1000,soloTargets:{wealth:2000,discovery:1,trade_profit:500,naval_power:40},discoveryIds:['atlantic-mark',...PORT_PROFILE_FIELDS.discoveryIds],tradeItemIds:[...PORT_PROFILE_FIELDS.tradeItemIds],ports:PORT_PROFILE_FIELDS.ports.map(p=>({...p})),shipClasses:[{id:'caravel',power:10}]};
 let battleView=null,battleStartClock=0,battleStartLocal=0,battlePaused=false,battleIdSeq=0,battleReceipts=[],quickEnded=null,battleChoosing=false;
+let npcLoot=null,pendingLoot=null,npcLootView=null;
 let match=applyVictoryLobbyAction(createVictoryMatch(profile,{matchId:'blue-horizon-3d-test',nowMs:0}),{type:'register'},{actorId:actor,nowMs:0}),discovered=false;
 let strategy='normal',gameClock=0,lastWeatherAt=0,region=weatherRegionForPosition(state.latitude,state.longitude,{coastal:true,reefRisk:0,currentRisk:.35,nearSafeHarbor:false});
 let weather=createWeatherSnapshot({seed:'blue-horizon-voyage-11',nowMs:0,ships:[{id:'flagship',hull:100,supplies:100,resistance:.15},{id:'escort_1',hull:100,supplies:100},{id:'escort_2',hull:100,supplies:100}]});
+let battlePartsById=Object.fromEntries(weather.ships.map(ship=>[ship.id,{sailMilli:100000,steeringMilli:100000}]));
 const nav=()=>({sailing,strategy,formation:state.formation,headingRadians:state.heading,navigationSkill:0,lookout:0});
 let wx=evaluateWeather(weather,{region,navigation:nav(),nowMs:0});
 const slowMode=()=>innerWidth<900||innerHeight<550||matchMedia('(pointer: coarse)').matches;
@@ -68,12 +72,14 @@ function snapshot(){
 }
 function dispatch(a){
  const running=match.phase==='running';
+ if(pendingLoot)return {ok:false,message:'전투 획득물을 먼저 선택하거나 포기하세요.'};
  try{
  if(a.type==='start'){
  if(match.phase!=='lobby'||!landIndex||!['discovery','wealth','trade_profit'].includes(a.goal)||![7,30].includes(a.durationDays))return {ok:false,message:'지도 준비 후 사용 가능한 싱글 목표를 선택하세요.'};
  match=applyVictoryLobbyAction(match,{type:'vote',goal:a.goal,durationDays:a.durationDays},{actorId:actor,nowMs:clockMs()});
  match=applyVictoryLobbyAction(match,{type:'ready',ready:true},{actorId:actor,nowMs:clockMs()});
  portEconomy=createPortEconomy(match,{landIndex,motionNowMs:motionNowMs()});
+ npcLoot=createNpcLootState(portEconomy,match);
  publishFleetSnapshot();
  if(a.goal!=='discovery')setPortDestination('setubal');
  state.heading=initialBearingDegrees(state,target)*Math.PI/180;
@@ -233,12 +239,13 @@ function startNpcBattle(mode){
  if(maxTicks<50){$('#battle-choice-message').textContent='남은 게임 시간이 부족합니다.';return;}
  try{
  const seq=++battleIdSeq,seed=(seq*2654435761>>>0)||1;
- const initial=createFleetBattle({battleId:'npc-'+seq,seed,playerFleet:prepareBattleFleetFromVoyage(weather.ships),formation:state.formation,wind:{heading:0,strength:.4},maxTicks,encounterKind:'npc'});
+ const initial=createFleetBattle({battleId:'npc-'+seq,seed,playerFleet:prepareBattleFleetFromVoyage(weather.ships,battlePartsById),formation:state.formation,wind:{heading:0,strength:.4},maxTicks,encounterKind:'npc'});
+ const registeredLoot=registerNpcLootEncounter(npcLoot,portEconomy,match,initial,{actorId:actor});
  battleStartClock=clockMs();battleStartLocal=Math.floor(battleStartClock/CLOCK_RATE);
  battlePaused=false;
  if(mode==='direct'){
   $('#battle-root').hidden=false;$('#voyage-ui').hidden=true;$('#battle-pause-panel').hidden=false;$('#battle-pause').textContent='일시정지';
-  battleView=createFleetBattleView(THREE,{renderer,root:$('#battle-root'),initialState:initial,quality:slowMode()?'low':'medium',onReturn:ended=>{settleBattle(ended);battleView.dispose();battleView=null;$('#battle-root').hidden=true;$('#battle-pause-panel').hidden=true;$('#voyage-ui').hidden=false;ui.update();}});
+  battleView=createFleetBattleView(THREE,{renderer,root:$('#battle-root'),initialState:initial,quality:slowMode()?'low':'medium',onReturn:ended=>{settleBattle(ended);if(pendingLoot)showNpcLoot();battleView.dispose();battleView=null;$('#battle-root').hidden=true;$('#battle-pause-panel').hidden=true;$('#voyage-ui').hidden=!!pendingLoot;ui.update();}});
  }else{
   let next=initial;
   for(let i=0;i<6&&next.phase==='running';i++)next=resolveQuickNpcBattle(next,{encounterKind:'npc',mode:'quick-npc',tickBudget:600}).state;
@@ -250,30 +257,68 @@ function startNpcBattle(mode){
   $('#battle-quick-summary').textContent=words[result.outcome]+' · 게임 시간 '+elapsedHours.toFixed(1)+'시간 · 생존 '+result.playerFleet.filter(x=>x.hullMilli>0).length+'척 / '+result.playerFleet.length+'척';
   $('#battle-quick-result').hidden=false;
  }
- battleChoosing=false;$('#battle-choice').hidden=true;
+ npcLoot=registeredLoot;battleChoosing=false;$('#battle-choice').hidden=true;
  }catch(e){$('#battle-root').hidden=true;$('#battle-pause-panel').hidden=true;$('#voyage-ui').hidden=false;$('#battle-choice-message').textContent='전투를 시작하지 못했습니다: '+String(e.code||'전투 준비 오류');}
 }
+function lootContext(settlementClock,settledBattleIds,voyageFleet,partsById,at){return {actorId:actor,nowMs:at,settlementClock,settledBattleIds,voyageFleet,partsById};}
 function settleBattle(ended){
- // The local game clock runs at CLOCK_RATE. Construct its equivalent
- // synthetic duration contract for the common manual/quick settlement.
  const localEnd=Math.floor(match.endsAtMs/CLOCK_RATE);
- const plan=planFleetBattleSettlement(ended,weather.ships,{timeline:'solo_frozen_clock',worldStartAtMs:0,worldEndAtMs:localEnd,battleStartedAtMs:battleStartLocal,virtualDays:match.durationDays,trustedNowMs:battleStartLocal,appliedBattleIds:battleReceipts});
+ const settlementClock={timeline:'solo_frozen_clock',worldStartAtMs:0,worldEndAtMs:localEnd,battleStartedAtMs:battleStartLocal,virtualDays:match.durationDays,trustedNowMs:battleStartLocal};
+ const plan=planFleetBattleSettlement(ended,weather.ships,{...settlementClock,appliedBattleIds:battleReceipts,partsById:battlePartsById});
  if(plan.alreadyApplied)return;
- // Frame clock can be fractional; the authoritative tick charge is exact
- // and never advanced twice. Preserve the original weather cursor and fields.
+ // Compute all effects before replacing authoritative local references.
  const nextClock=Math.min(match.endsAtMs,battleStartClock+plan.time.advanceVirtualMs);
- weather={...weather,ships:plan.fleet};
- wx=evaluateWeather(weather,{region,navigation:nav(),nowMs:weather.cursorMs});
- battleReceipts.push(plan.settlementKey);gameClock=nextClock;publishFleetSnapshot();
+ const at=Math.floor(nextClock),nextWeather={...weather,ships:plan.fleet};
+ const nextWx=evaluateWeather(nextWeather,{region,navigation:nav(),nowMs:nextWeather.cursorMs});
+ const nextReceipts=[...battleReceipts,plan.settlementKey];
+ let nextMatch=advanceVictory(match,at),nextLoot=npcLoot,claim=null;
+ if(nextMatch.phase==='running'){
+  const p=nextMatch.players.find(x=>x.id===actor);
+  const fleet=plan.fleet.map(x=>({shipId:x.id,classId:'caravel',hullBps:Math.floor(x.hullMilli/10),active:x.hullMilli>0}));
+  if(JSON.stringify(p.fleet)!==JSON.stringify(fleet))nextMatch=applyVerifiedVictoryEvent(nextMatch,{seq:nextMatch.eventSeq+1,kind:'fleet',revision:p.fleetRevision+1,ships:fleet},{actorId:actor,nowMs:at});
+ }
+ const ctx=lootContext(settlementClock,nextReceipts,plan.fleet,plan.partsById,at);
+ if(plan.outcome!=='victory')nextLoot=closeNpcLootEncounter(nextLoot,portEconomy,nextMatch,ended,ctx);
+ else if(nextMatch.phase==='running'){
+  const quote=quoteNpcLoot(nextLoot,portEconomy,nextMatch,ended,ctx);
+  if(quote.eligible)claim={ended,settlementClock,quote};
+ }
+ // Commit damage, time, battle receipt, and encounter state together. Pending loot is not yet owned.
+ weather=nextWeather;wx=nextWx;battlePartsById=plan.partsById;match=nextMatch;npcLoot=nextLoot;battleReceipts=nextReceipts;gameClock=nextClock;pendingLoot=claim;
  navWarning='NPC 전투 결과 적용 · '+({victory:'승리',defeat:'패배',retreat:'후퇴',draw:'무승부',timeout:'시간 종료'}[plan.outcome]||plan.outcome);
+ if(plan.outcome==='victory'&&!claim)navWarning+=' · 경기 종료로 획득물 없음';
  sailing=false;steer=0;state.speed=0;
  if(!weatherFleetStatus(weather).some(x=>x.hull>0))navWarning='함대 전멸 · 운항 불가';
+}
+function showNpcLoot(){
+ if(!pendingLoot||npcLootView)return;
+ const pending=pendingLoot;
+ // One frozen encounter only. Re-derive quote from actual committed fleet and receipt.
+ const ctx=lootContext(pending.settlementClock,battleReceipts,weather.ships,battlePartsById,clockMs());
+ const quote=quoteNpcLoot(npcLoot,portEconomy,match,pending.ended,ctx);
+ if(!quote.eligible)throw Error('loot_not_eligible');
+ npcLootView=mountNpcLootView($('#npc-loot-root'),{quote,
+  onCommit:selection=>{
+   if(pendingLoot!==pending)throw Error('loot_not_pending');
+   const r=commitNpcLoot(npcLoot,portEconomy,match,pending.ended,selection,lootContext(pending.settlementClock,battleReceipts,weather.ships,battlePartsById,clockMs()));
+   // Reducer validates selection and both ledgers before any global write.
+   npcLoot=r.state;portEconomy=r.port;match=r.victory;
+   return r.result;
+  },
+  onDone:receipt=>{
+   if(pendingLoot!==pending)return;
+   pendingLoot=null;npcLootView=null;$('#npc-loot-root').hidden=true;$('#voyage-ui').hidden=false;
+   navWarning=receipt.coins||receipt.goods.length?'획득 완료 · 금화 '+receipt.coins+' / 화물 '+receipt.goods.reduce((n,g)=>n+g.qty,0):'획득물을 포기했습니다.';
+   locationRevision++;ui.update();
+  }
+ });
+ $('#npc-loot-root').hidden=false;$('#voyage-ui').hidden=true;
 }
 $('#battle-direct').onclick=()=>startNpcBattle('direct');
 $('#battle-quick').onclick=()=>startNpcBattle('quick');
 $('#battle-cancel').onclick=()=>{battleChoosing=false;$('#battle-choice').hidden=true;};
 $('#battle-pause').onclick=()=>{battlePaused=!battlePaused;$('#battle-pause').textContent=battlePaused?'계속':'일시정지';};
-$('#battle-quick-return').onclick=()=>{if(!quickEnded)return;try{settleBattle(quickEnded);quickEnded=null;$('#battle-quick-result').hidden=true;ui.update();}catch(e){$('#battle-quick-summary').textContent='복귀 실패: '+String(e.code||'결과 적용 오류');}};
+$('#battle-quick-return').onclick=()=>{if(!quickEnded)return;try{settleBattle(quickEnded);if(pendingLoot)showNpcLoot();quickEnded=null;$('#battle-quick-result').hidden=true;ui.update();}catch(e){$('#battle-quick-summary').textContent='복귀 실패: '+String(e.code||'결과 적용 오류');}};
 const ui=mountVoyageUI($('#voyage-ui'),{getSnapshot:snapshot,dispatch},{subtitle:'로컬 싱글 3D 항해 시험 · 가속 게임 시간'});
 
 function loop(now){
@@ -281,7 +326,7 @@ function loop(now){
  if(territoryView){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(battleView){if(!battlePaused)battleView.update(dt);battleView.render();requestAnimationFrame(loop);return;}
  portModalOpen=!$('#port-economy-root .pem-panel').hidden;$('#voyage-ui').inert=portModalOpen||locationMenu.visible;
- if(battleChoosing||quickEnded||portModalOpen||locationMenu.visible){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
+ if(battleChoosing||quickEnded||pendingLoot||portModalOpen||locationMenu.visible){renderer.render(scene,camera);requestAnimationFrame(loop);return;}
  if(match.phase==='running')gameClock=Math.min(match.endsAtMs,gameClock+dt*3600000);
  if(gameClock-lastWeatherAt>=900000||wx.weather.regionId!==region.id){
   const step=advanceWeather(weather,{nowMs:Math.floor(gameClock),region,navigation:nav(),maxSegments:8});

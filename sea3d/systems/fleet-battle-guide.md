@@ -167,3 +167,55 @@ if(!plan.alreadyApplied){
 추가 검증: 기존 13개 테스트를 보존하고 9개 추가, 총 **22/22 통과**. 600 tick 제한/미종료 null, 수동 전투와 같은 tick 비율, 명시 PvP 거절, 진행 중 모드 바꾸기 거절, 빠른 실제 선체 손실과 승패(시드 예시 12개 중 8승/4패), 동일 시드·chunk 재현성, 싱글 1회 시간 비용/영수증 재적용 시 0, persistent 최소 효력 UTC 이전/세계 마감 이후 거절, 동일 활동 tick 공급 소모·바닥 보급 0·종료 후 멈춤·보급/시간 중복 결산 차단.
 
 로컬 가속 세계 1실제초=1게임시간(3600배)을 쓸 경우 시간 입력은 **절대 시각이 아니라** `worldEndAtMs-worldStartAtMs=virtualDays*86400000/3600`의 세계 기간으로 고정합니다. 예: 가상 7일이면 실제 세계 지속 168,000ms. 100ms 전투 tick은 동일한 360,000ms 가상 경과를 뜻하며 수동/빠른 전투 모두 같은 계산입니다. 모드 변경이나 부정확한 반올림으로 자유 시간/자원을 얻지 않도록 보수적 기한과 결산 영수증을 유지해야 합니다.
+
+## 직접 NPC 전투 실시간 자동 지휘
+
+빠른 전투와 별도입니다. 직접 전투 화면에서 다음 버튼을 사용하고, 게임 tick은 항상 기존 수동 루프(100ms)로 실제 진행합니다.
+
+```js
+battle=applyFleetBattleCommand(battle,{type:'auto',seq:battle.commandSeq+1,enabled:true});
+const view=getFleetBattleView(battle); // view.auto === true
+// OFF:
+battle=applyFleetBattleCommand(battle,{type:'auto',seq:battle.commandSeq+1,enabled:false});
+```
+
+ON은 살아 있는 플레이어 함선 모두의 추상 게임 AI 행동을 각 일반 tick에서 처리합니다. 빠른 전투와 동일한 게임 규칙/시간/보급/HP/부위 피해·시드 판정이지만 tick을 건너뛰지 않습니다. 선박 선택(select)만 하면 자동전투를 유지해 정보를 볼 수 있습니다. 유효한 직접 조작(move, helm, attack, defend, retreat, hold, formation)을 입력하거나 OFF하면 자동을 해제하고 기존 자동 명령을 멈춥니다. 선택한 직접 명령 대상 이외의 함선은 hold. 해제는 HP, 부위 조건, 보급, 게임 시각, cooldown을 리셋하지 않습니다. manual NPC 전용, PvP 자동과 실제 서버 멀티는 미지원. 빠른 NPC 모드에서는 자동 토글/수동 조작을 거절합니다.
+
+## 실제 게임 피격 표시, 부위 치명타/파괴 및 이어지는 부위 디버프
+
+모든 부위 판정은 실제 조준/무기/실물 선박 모델이 아닌 시드 기반의 임의 오락 단위입니다.
+
+- action_hit 이벤트: shipId,targetId,damageMilli,hullLossMilli,rolledDamageMilli,zone,critical,partLossMilli,partRemainingMilli. damageMilli와 hullLossMilli는 같은 실제 차감 선체 값(1000분의1 게임포인트). 동시에 여러 공격을 받아 선체가 먼저 고갈된 경우 나머지 event는 0 또는 남은 선체만큼만 표시. rolledDamageMilli는 추상 게임 계산의 상한 전 값입니다.
+- zone: hull(선체)/sail(돛)/steering(조타 장치). 시드로 임의 선택. critical은 오락용 임계 판정 여부. hull zone의 partRemainingMilli는 null, 그 외 0~100000. UI는 실제 차감 값만 표시하고 0 손실의 이벤트를 추가 피해로 표시하지 않습니다.
+- part_destroyed: shipId,zone,conditionMilli:0. sail/steering 조건이 양수→0이 된 바로 그 tick에 1회만 발생. 이후 같은 부위를 다시 피격해도 부위 파괴 이벤트 재생성 없음. UI에서는 파괴 이벤트 우선 강조 및 지속적인 파괴 상태 표시 가능. collision에는 두 함선 각각의 실제 차감 shipAHullLossMilli,shipBHullLossMilli도 있습니다.
+- getFleetBattleView(battle).ships[i].parts = {sailMilli,steeringMilli}; 범위 0~100000, 0=파괴. modifiers = {moveMultiplier,turnMultiplier}, 각각 최소 0.25/최대1의 임의 게임 디버프이며 실제 전투 이동/조타에서 적용합니다. 피격 시 이벤트만 표시하고 움직임은 동일한 가짜 상태가 아닙니다. 부위 0이라도 최소한의 오락용 조작 가능성을 남겨 소프트락 방지.
+- 같은 tick에서 행동을 먼저 결정하고 대상별 이전 선체·부위 조건을 한 번만 차감 예산으로 사용합니다. 각 이벤트에 실제 배분 손실을 기록한 후 대상별 합산 손실 1회 적용. 음수, 초과 차감, 중복 침몰/파괴 없음. 자동·빠른·직접 같은 엔진입니다.
+
+### 항해 복귀 및 다음 전투의 부위 조건
+
+날씨/항해 함선 스키마는 변경하지 않고 별도의 실제 부위 조건 ID 맵을 유지합니다.
+
+```js
+// 최초 전투(모든 함선 intact)만 partsById 생략 가능. 그 뒤 항상 보존 맵을 전달.
+const initialFleet=prepareBattleFleetFromVoyage(weather.ships, partsById);
+battle=createFleetBattle({battleId:crypto.randomUUID(),seed:17,playerFleet:initialFleet});
+// 종료 후 직접/빠른 공통 결산:
+const plan=planFleetBattleSettlement(battle,weather.ships,{
+  timeline:'solo_frozen_clock',...worldClock,trustedNowMs,
+  appliedBattleIds: trustedSettlementLedger,
+  partsById
+});
+if(!plan.alreadyApplied) {
+  // 실제 원자 상태 적용: hull+supplies + 별도 partsById + time + 영수증
+  weather={...weather,ships:plan.fleet};
+  partsById=plan.partsById;
+  // gameWorldVirtualMs += plan.time.advanceVirtualMs;
+  // trustedSettlementLedger.push(plan.settlementKey);
+}
+// 항해에서의 오락용 지속 디버프 표시/적용:
+// const modifiers=fleetBattlePartModifiers(partsById.flagship);
+```
+
+partsById 정확한 형태: {flagship:{sailMilli,steeringMilli},escort_1:{...},escort_2:{...}}. 각 ship ID 일치와 범위 검증. result.playerFleet[i].initialParts/parts와 merge 반환 initialPartsById/partsById를 보존합니다. hull·보급·부위 조건이 전체 최초 조건 또는 전체 완료 조건과 일치해야 합니다. 재결산 영수증이 존재할 때는 최종 세 종류가 모두 일치해야 하며, 파괴 부위가 있는 상태의 재결산은 최종 partsById를 명시해야 합니다. 한 번 부위 파괴 이후 다음 전투 시작 시 이전 partsById를 그대로 전달해야 하며, 기본 정상값으로 새로 초기화하면 안 됩니다. 실제 수리는 별도 검증된 항구 수리/비용/시간 명령을 통해 조건을 올리는 후속 구현입니다. 이 엔진이 자동 복구하지 않습니다. 이전 부위 기능이 없던 로컬 버전의 저장 상태만 호환상 intact 기본값으로 해석합니다. 실제 서버 신뢰 경계에서 임의 client 저장은 허용하지 않습니다.
+
+기존 22개 회귀와 6개 신규 회귀(실시간 auto on/off, 동일 quick tick, 과대피해 표시 방지, 치명타/1회 파괴, 실제 이동·조타 약화, 다음 전투 부위 조건 유지) 총 28/28 통과. PC/모바일 렌더러와 운영 서버는 아직 독립 검증되지 않았습니다.
