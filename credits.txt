@@ -31,3 +31,6 @@ Map: Natural Earth 1:110m (public domain, naturalearthdata.com)
 
 Sound recordings (all CC0 1.0): VSCO 2 Community Edition and VCSL by Versilian Studios; freesound.org sounds
 freesound.org/s/392647 freesound.org/s/275617 freesound.org/s/421168 freesound.org/s/398739 freesound.org/s/186951 freesound.org/s/186925 freesound.org/s/186929 freesound.org/s/183453 freesound.org/s/109359 freesound.org/s/417752 freesound.org/s/393910 freesound.org/s/393911 freesound.org/s/353232 freesound.org/s/332112 freesound.org/s/420105 freesound.org/s/331685 freesound.org/s/240791 
+
+Connections between players
+- trystero 0.27 and @trystero-p2p/ws-relay by Dan Motzenbecker, MIT License. https://github.com/dmotz/trystero
