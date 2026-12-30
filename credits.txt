@@ -34,3 +34,7 @@ freesound.org/s/392647 freesound.org/s/275617 freesound.org/s/421168 freesound.o
 
 Connections between players
 - trystero 0.27 and @trystero-p2p/ws-relay by Dan Motzenbecker, MIT License. https://github.com/dmotz/trystero
+
+Cabins, trade goods and officers: modelled for this game in Blender. Base bodies, skins and hair: MakeHuman core assets, CC0 1.0 (makehumancommunity.org)
+
+Lettering: Noto Serif CJK (KR, SC, TC, JP) by Google and Adobe, SIL Open Font License 1.1, subset for this game. https://github.com/notofonts/noto-cjk https://openfontlicense.org
