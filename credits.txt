@@ -38,3 +38,5 @@ Connections between players
 Cabins, trade goods and officers: modelled for this game in Blender. Base bodies, skins and hair: MakeHuman core assets, CC0 1.0 (makehumancommunity.org)
 
 Lettering: Noto Serif CJK (KR, SC, TC, JP) by Google and Adobe, SIL Open Font License 1.1, subset for this game. https://github.com/notofonts/noto-cjk https://openfontlicense.org
+
+Surface textures (planks, plaster, stone, grass, rock, sand): based on Poly Haven scans (CC0 1.0, polyhaven.com)
